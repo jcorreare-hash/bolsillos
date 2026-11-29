@@ -1,6 +1,6 @@
 /* Cuentas Claras: guarda la app en el celular para que abra sin señal.
    Los datos nunca pasan por aquí: van directo a la hoja de Google. */
-const VERSION = 'cuentas-claras-v15-0';
+const VERSION = 'cuentas-claras-v16-0';
 const ARCHIVOS = [
   './',
   './index.html',
@@ -9,7 +9,9 @@ const ARCHIVOS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/favicon-32.png'
+  './icons/favicon-32.png',
+  './fonts/geist.woff2',
+  './fonts/manrope.woff2'
 ];
 
 self.addEventListener('install', (e) => {
@@ -39,6 +41,6 @@ self.addEventListener('fetch', (e) => {
     );
     return;
   }
-  // Íconos y manifiesto: la copia guardada primero.
+  // Íconos, letras y manifiesto: la copia guardada primero.
   e.respondWith(caches.match(req).then((r) => r || fetch(req)));
 });
