@@ -1329,6 +1329,58 @@ body.cc-hoja-abierta { overflow: hidden; }
 :root[data-cielo] .aviso.entro input { background: var(--surface); }
 :root[data-cielo] .caj-card .acciones, :root[data-cielo] .card-ahorro .acciones { border-color: var(--line); }
 
+/* ---------- v16 · la gráfica de la Cajita ("Si sigue el plan de pagos") ---------- */
+:root[data-cielo] { --caj-l: #5FE0B0; }
+:root[data-luz="clara"] { --caj-l: #0E9F72; }
+.cc-gcaj { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; }
+.cc-gcaj .g1 { stop-color: var(--caj-l, #5FE0B0); stop-opacity: 0.35; }
+.cc-gcaj .g2 { stop-color: var(--caj-l, #5FE0B0); stop-opacity: 0; }
+.cc-gcaj .ln { fill: none; stroke: var(--caj-l, #5FE0B0); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.cc-gcaj .meta { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 5; }
+.cc-gcaj .cero { stroke: var(--line); stroke-width: 1.5; }
+.cc-gcaj .p0 { fill: var(--ink); }
+.cc-gcaj .p { fill: var(--caj-l, #5FE0B0); }
+.cc-gcaj .pneg { fill: var(--coral, #FF6B5B); }
+.cc-gcaj text { font-family: var(--font-body); font-weight: 700; font-size: 11px; }
+.cc-gcaj .k { fill: var(--muted); }
+.cc-gcaj .v { fill: var(--ink); font-family: var(--font-num); font-weight: 600; font-size: 11.5px; }
+.cc-gcaj .vneg { fill: var(--coral, #FF6B5B); font-family: var(--font-num); font-weight: 600; font-size: 11.5px; }
+.cc-gcaj-nota { margin: 6px 2px 2px; font-weight: 600; font-size: 0.8rem; color: var(--muted); }
+
+/* ---------- v16.1 · Mes: líneas en vez de anillo y meses con un toque ---------- */
+.cc-lineas { margin-top: 10px; display: grid; }
+.cc-ln { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.cc-ln:last-child { border-bottom: 0; }
+.cc-ln .pt { width: 10px; height: 10px; border-radius: 4px; flex: none; }
+.cc-ln .t { flex: 1; min-width: 0; display: grid; gap: 6px; font-weight: 700; font-size: 0.88rem; }
+.cc-ln .bar { display: block; height: 4px; border-radius: 2px; background: var(--track); overflow: hidden; }
+.cc-ln .bar i { display: block; height: 100%; border-radius: 2px; }
+.cc-ln .v { font-family: var(--font-num); font-weight: 600; font-size: 0.95rem; letter-spacing: -0.02em; white-space: nowrap; text-align: right; display: grid; }
+.cc-ln .v small { font-family: var(--font-body); font-weight: 700; font-size: 0.72rem; color: var(--muted); letter-spacing: 0; }
+.cc-meses { display: flex; gap: 6px; overflow-x: auto; padding: 4px; border-radius: 16px; background: var(--surface); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); scrollbar-width: none; }
+.cc-meses::-webkit-scrollbar { display: none; }
+.cc-meses button { all: unset; cursor: pointer; flex: 1 0 auto; text-align: center; padding: 9px 12px; border-radius: 12px; font-weight: 800; font-size: 0.86rem; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.cc-meses button small { font-weight: 800; font-size: 0.7rem; padding: 1px 7px; border-radius: 999px; background: var(--track); }
+.cc-meses button[aria-pressed="true"] { background: var(--surface-2); color: var(--ink); }
+.cc-mes-tot { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 0.85rem; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.cc-mes-tot b { color: var(--ink); font-family: var(--font-num); font-weight: 600; }
+button.cc-tot { all: unset; box-sizing: border-box; display: block; cursor: pointer; font-family: var(--font-num); font-weight: 600; font-size: 2.6rem; letter-spacing: -0.045em; line-height: 1; margin-top: 14px; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px; border-radius: 8px; }
+:root[data-cielo] .dona { display: none; }
+
+/* v16 · Reverso de las tarjetas: dos filas compactas (fechas; tasa y manejo) y la opción "La pago completa". */
+.tc .dorso { gap: 6px; padding-top: 52px; }
+.tc .of { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tc .tcmini { margin-top: 0; white-space: nowrap; }
+.tc .tcmini + .tcmini { margin-top: -1px; }
+.tc .tcmini span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tc .dd2 > span:first-child { white-space: nowrap; }
+.tc-check { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 16px; background: var(--surface); cursor: pointer; }
+.tc-check input { margin-top: 2px; }
+.tc-check span { display: grid; gap: 2px; }
+.tc-check b { font-weight: 800; font-size: 0.92rem; }
+.tc-check small { font-weight: 600; font-size: 0.78rem; color: var(--muted); }
+
 </style>
 </head>
 <body>
@@ -1614,7 +1666,7 @@ body.cc-hoja-abierta { overflow: hidden; }
   function tarjetas() { return MEDIOS.filter(function (m) { return m.tarjeta; }); }
   var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-  var VERSION_APP = '16.0';
+  var VERSION_APP = '16.1';
   var TABS = ['hoy', 'plata', 'pago', 'metas', 'mes', 'ajustes'];
   var COLECCIONES = ['gastos', 'ingresos', 'dias', 'deudas', 'pagos', 'config', 'prestamos', 'abonos', 'cuadres', 'retiros'];
   var LS = { conn: 'bolsillos.conexion', datos: 'bolsillos.datos', cola: 'bolsillos.cola', sync: 'bolsillos.sync', navegador: 'bolsillos.navegador', puente: 'bolsillos.puente', discreto: 'bolsillos.discreto', bloqueo: 'bolsillos.bloqueo', cubrir: 'bolsillos.cubrir' };
@@ -2520,7 +2572,7 @@ body.cc-hoja-abierta { overflow: hidden; }
     if (d.tarjeta && fb !== '0000') cobrosSus(d.tarjeta, fb, t).forEach(function (c) { ev.push({ f: c.fecha, o: 0, v: c.monto }); });
     var pagos = pagosDeuda(d);
     pagos.forEach(function (p) { ev.push({ f: p.fecha, o: 1, v: -p.monto }); });
-    var tasa = tasaDe(d), manejo = Number(d.manejo) || 0, cd = diaCorte(d);
+    var tasa = tasaInteres(d), manejo = Number(d.manejo) || 0, cd = diaCorte(d);
     if ((tasa || manejo) && cd && fb !== '0000') cortesDe(d, fb, t).forEach(function (c) { ev.push({ f: c, o: 2, corte: true }); });
     ev.sort(function (a, b) { return a.f < b.f ? -1 : (a.f > b.f ? 1 : a.o - b.o); });
     ev.forEach(function (e) {
@@ -2531,7 +2583,7 @@ body.cc-hoja-abierta { overflow: hidden; }
   }
   function saldoDeuda(d) { return estadoDeuda(d).saldo; }
   function proyectar(d, saldo, extra) {
-    var cuota = Number(d.cuota) || 0, tasa = tasaDe(d), manejo = Number(d.manejo) || 0, cd = diaCorte(d);
+    var cuota = Number(d.cuota) || 0, tasa = tasaInteres(d), manejo = Number(d.manejo) || 0, cd = diaCorte(d);
     if (!cuota || saldo <= 0 || (!tasa && !manejo) || !cd) return null;
     var dp = Number(d.diaPago) || cd, s = Math.max(0, saldo - (extra || 0)), total = 0, filas = [], pagos = 0;
     var corte = proximaFechaDia(cd), uc = ultimoCorte(cd);
@@ -2722,7 +2774,7 @@ body.cc-hoja-abierta { overflow: hidden; }
     var t = hoy(), N = diasEntre(p.desde, p.fin) + 1, k = Math.max(1, Math.min(N, diasEntre(p.desde, t) + 1)), rest = Math.max(1, N - k + 1);
     var q = Math.max(0, b.queda), porDia = q / rest, sh = saldoHoy(), nb = banco() || 'el banco', vista = S.ddVista === 'donde' ? 'donde' : 'para';
     var h = '<div class="asa"></div><div class="h1">Su plata hoy<button type="button" class="cc-cerrar" data-dd="1" aria-label="Cerrar">' + svg('cerrar', 16) + '</button></div>' +
-      '<p class="cc-tot"><small>$</small>' + cifra(sh.total) + '</p><p class="cc-sub">' + esc(banco() || 'Banco') + ' + efectivo · ' + esc(nombreAhorro()) + ' va aparte</p>';
+      '<button type="button" class="cc-tot" data-dd="1" aria-label="Cerrar su plata hoy"><small>$</small>' + cifra(sh.total) + '</button><p class="cc-sub">' + esc(banco() || 'Banco') + ' + Efectivo · ' + esc(nombreAhorro()) + ' va aparte</p>';
     var uc = ultimoCuadreDoc();
     if (uc && uc.fecha === t) h += '<div class="cc-cuad ok">' + icoC('check', '#3DDC97') + '<span class="t">Cuadra con el banco · hoy<small>Diferencia de ' + fmt(Math.abs(Number(uc.diferencia) || 0)) + '</small></span></div>';
     else h += '<div class="cc-cuad">' + icoC('cuadre', '#FFC84A') + '<span class="t">' + (uc ? 'Último cuadre: ' + (diasEntre(uc.fecha, t) === 1 ? 'ayer' : fCorta(uc.fecha)) : 'Todavía no ha cuadrado') +
@@ -2954,6 +3006,8 @@ body.cc-hoja-abierta { overflow: hidden; }
     if (e && a.toLowerCase().indexOf(e.toLowerCase()) < 0 && !/amex|visa|master|american/i.test(a) && a.split(/\s+/).length === 1) return e + ' ' + a;
     return a;
   }
+  /* La tasa que sí cobra intereses: si la tarjeta se paga completa cada mes (d.pagaTotal), la tasa es solo de referencia. */
+  function tasaInteres(d) { return d && d.pagaTotal ? 0 : tasaDe(d); }
   function claseTC(d) {
     var t = ((d.alias || '') + ' ' + (d.nombre || '') + ' ' + (d.oficial || '') + ' ' + (d.entidad || '')).toLowerCase();
     if (/morada|\bnu\b/.test(t)) return 'morada';
@@ -3825,7 +3879,7 @@ body.cc-hoja-abierta { overflow: hidden; }
     if (document.documentElement.hasAttribute('data-cielo')) {
       $('plataResumen').className = 'resumen cc-hub';
       setHTML($('plataResumen'), '<p class="cc-k">Todo lo que tiene</p><p class="cc-big"><small>$</small>' + cifra(totalTiene()) + '</p>' +
-        '<div class="cc-pie"><span>En ' + esc(banco() || 'el banco') + ', ' + esc(entidadNu()) + ' y efectivo · sin restar deudas</span></div>' +
+        '<div class="cc-pie"><span>En ' + esc(banco() || 'el banco') + ', ' + esc(entidadNu()) + ' y Efectivo · sin restar deudas</span></div>' +
         '<div class="cc-acc3"><button type="button" data-cc-plata-accion="ing" aria-pressed="' + (S.plataForm === 'ing') + '">' + svg('ingreso', 22) + 'Me entró</button>' +
         '<button type="button" data-cc-plata-accion="mover" aria-pressed="false">' + svg('flechas', 22) + 'Moví plata</button>' +
         '<button type="button" data-cc-plata-accion="pres" aria-pressed="' + (S.plataForm === 'pres') + '">' + svg('presta', 22) + 'Presté</button></div>');
@@ -4024,7 +4078,7 @@ body.cc-hoja-abierta { overflow: hidden; }
   function eaTxt(t) { return String(Math.round((Math.pow(1 + t, 12) - 1) * 1000) / 10).replace('.', ','); }
   function interesDeuda(d, s) {
     if (d.interesMes != null && d.interesMes !== '') return { v: Number(d.interesMes) || 0, ext: true };
-    return { v: Math.max(0, s) * tasaDe(d), ext: false };
+    return { v: Math.max(0, s) * tasaInteres(d), ext: false };
   }
   function anillo(pct, centro, sub, tam) {
     tam = tam || 116; var c = tam / 2, r = c - 9, L = 2 * Math.PI * r, f = Math.max(0, Math.min(1, pct || 0));
@@ -4098,14 +4152,14 @@ body.cc-hoja-abierta { overflow: hidden; }
       '<div class="botones"><button type="button" class="sec peligro" data-deuda-quitar-si="' + id + '">Sí, quitar</button><button type="button" class="sec" data-deuda-cancelar="1">No</button></div></div>';
   }
   function detalleDeuda(d, est) {
-    var s = est.saldo, tasa = tasaDe(d), cd = diaCorte(d), det = [], manejo = Number(d.manejo) || 0;
+    var s = est.saldo, tasa = tasaInteres(d), cd = diaCorte(d), det = [], manejo = Number(d.manejo) || 0;
     if (d.tarjeta && d.corte) {
       var c = ultimoCorteDe(d) || ultimoCorte(d.corte), carg = sum(S.gastos.filter(function (g) { return g.medio === d.tarjeta && g.fecha > c; }), function (g) { return g.monto; }) + sum(cobrosSus(d.tarjeta, c, hoy()), function (x) { return x.monto; });
       if (carg) det.push(['Compras desde el corte del ' + fCorta(c), fmt(carg)]);
     }
     if (est.cargos) det.push(['Intereses y manejo estimados desde el ' + fCorta(d.fechaBase), fmt(est.cargos)]);
     if (s > 0 && (tasa || manejo) && cd) { var pr = proyectar(d, s, 0), px = pr && pr.filas.length ? pr.filas[0] : { fecha: proximaFechaDia(cd), cargo: s * tasa + manejo }; det.push(['Se suma en el corte del ' + fCorta(px.fecha), '≈ ' + fmt(px.cargo)]); }
-    if (tasa) det.push(['Tasa', pctTxt(tasa) + '% mes · ' + eaTxt(tasa) + '% E.A.']);
+    if (tasaDe(d)) det.push(['Tasa', pctTxt(tasaDe(d)) + '% mes · ' + eaTxt(tasaDe(d)) + '% E.A.' + (d.pagaTotal ? ' · la paga completa: sin intereses' : '')]);
     if (d.corte) det.push(['Día de corte', String(d.corte)]);
     if (Number(d.diaPago)) det.push(['Día de pago', String(d.diaPago)]);
     return '<dl class="kv-dl">' + det.map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd class="num">' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' + (d.nota ? '<p class="hint" style="margin:0">' + esc(d.nota) + '</p>' : '');
@@ -4263,7 +4317,7 @@ body.cc-hoja-abierta { overflow: hidden; }
     var nt = natillera();
     if (nt.entrega) notas.push('<div class="fila"><span>Natillera · ' + fCorta(nt.entrega.fecha) + '</span><b class="num">' + fmt(nt.entrega.monto) + '</b></div>');
     var pj = proyeccionCajita(8);
-    if (pj.length) notas.push('<details data-abre="plan"' + (S.abiertos.plan ? ' open' : '') + '><summary style="font-size:0.95rem">Si sigue el plan de pagos</summary><div class="proy" style="margin-top:8px"><span class="k">Pago</span><span class="k">Aporte</span><span class="k">Cajita</span>' +
+    if (pj.length) notas.push('<details data-abre="plan"' + (S.abiertos.plan ? ' open' : '') + '><summary style="font-size:0.95rem">Si sigue el plan de pagos</summary>' + graficoCajita(pj, saldo, mc) + '<div class="proy" style="margin-top:8px"><span class="k">Pago</span><span class="k">Aporte</span><span class="k">Cajita</span>' +
       pj.map(function (x) { return '<span>' + fCorta(x.fecha) + '</span><span class="num">' + (x.aporte >= 0 ? '+' + fmt(x.aporte) : fmt(x.aporte)) + '</span><span class="num">' + fmt(x.saldo) + '</span>'; }).join('') + '</div></details>');
     var rs = S.retiros.filter(function (r) { return !r.cajita; }).sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
     if (rs.length) notas.push('<details data-abre="retiros"' + (S.abiertos.retiros ? ' open' : '') + '><summary style="font-size:0.95rem">Retiros (' + rs.length + ')</summary>' + rs.map(filaRetiro).join('') + '</details>');
@@ -5853,6 +5907,7 @@ body.cc-hoja-abierta { overflow: hidden; }
       [['dex', 'entidad'], ['dof', 'oficial'], ['dal', 'alias']].forEach(function (x) { var el = $(x[0] + '-' + id); if (el) { var v = el.value.trim(); if (v) nd[x[1]] = v; else delete nd[x[1]]; } });
       [['dk', 'corte'], ['dp', 'diaPago']].forEach(function (x) { var el = $(x[0] + '-' + id); if (el) { var v = num(el.value); if (v >= 1 && v <= 31) nd[x[1]] = v; } });
       var colB = document.querySelector('#deuda-' + id + ' [data-tc-color][aria-pressed="true"]'); if (colB) nd.color = colB.getAttribute('data-tc-color');
+      var ptEl = $('dpt-' + id); if (ptEl) { if (ptEl.checked) nd.pagaTotal = true; else delete nd.pagaTotal; }
       if (manejo) nd.manejo = manejo; else delete nd.manejo;
       var cupoEl = $('dq-' + id); if (cupoEl) { var cupo = num(cupoEl.value); if (cupo) nd.cupo = cupo; else delete nd.cupo; }
       cerrarPanelesDeuda();
@@ -5986,6 +6041,45 @@ body.cc-hoja-abierta { overflow: hidden; }
     setInterval(function () { var a = cielo(); if (window.ccPonerCielo() !== a) render(); }, 60000);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { var a = cielo(); if (window.ccPonerCielo() !== a) render(); } });
   }
+  /* ===================== v16 · Cajita: la gráfica de "Si sigue el plan de pagos" =====================
+     Cómo iría la Cajita quincena a quincena si sigue el plan: la línea menta con su área, la meta punteada, el cero y el
+     punto de hoy. Las cifras respetan el ojo (modo discreto). La tabla de siempre queda debajo. */
+  function graficoCajita(pj, saldo, meta) {
+    var P = [{ f: hoy(), v: saldo, hoy: true }].concat(pj.map(function (x) { return { f: x.fecha, v: x.saldo }; }));
+    if (P.length < 2) return '';
+    var W = 340, H = 190, x0 = 8, x1 = W - 8, top = 18, bot = H - 28, vals = P.map(function (p) { return p.v; });
+    var max = Math.max.apply(null, vals.concat([meta || 0])) * 1.06, min = Math.min(0, Math.min.apply(null, vals)) * 1.08;
+    if (max <= min) max = min + 1;
+    var X = function (i) { return x0 + i * (x1 - x0) / (P.length - 1); }, Y = function (v) { return top + (max - v) / (max - min) * (bot - top); };
+    var pts = P.map(function (p, i) { return [X(i), Y(p.v)]; });
+    var linea = pts.map(function (q, i) { return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' ');
+    var y0 = Y(0), area = linea + ' L' + x1 + ' ' + y0.toFixed(1) + ' L' + x0 + ' ' + y0.toFixed(1) + ' Z';
+    var txt = function (x, y, t, a, cls) { return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + a + '" class="' + cls + '">' + esc(t) + '</text>'; };
+    var h = '<svg class="cc-gcaj" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cómo iría la Cajita si sigue el plan de pagos">' +
+      '<defs><linearGradient id="gCaj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="g1"/><stop offset="1" class="g2"/></linearGradient></defs>';
+    if (meta && meta <= max) h += '<line x1="' + x0 + '" y1="' + Y(meta).toFixed(1) + '" x2="' + x1 + '" y2="' + Y(meta).toFixed(1) + '" class="meta"/>' + txt(x1, Y(meta) + (Y(meta) - top < 14 ? 14 : -6), 'Meta ' + fmt(meta), 'end', 'k');
+    h += '<line x1="' + x0 + '" y1="' + y0.toFixed(1) + '" x2="' + x1 + '" y2="' + y0.toFixed(1) + '" class="cero"/>' +
+      '<path d="' + area + '" fill="url(#gCaj)"/><path d="' + linea + '" class="ln"/>';
+    // Puntos: hoy, el más alto y el último (en coral si queda en rojo).
+    var iMax = vals.indexOf(Math.max.apply(null, vals)), last = P.length - 1, marca = [0];
+    if (iMax !== 0 && iMax !== last) marca.push(iMax); marca.push(last);
+    marca.forEach(function (i) {
+      var neg = P[i].v < 0, q = pts[i], a = i === 0 ? 'start' : (i === last ? 'end' : 'middle'), tx = q[0], ty = q[1] - 10;
+      // Si el punto está muy arriba, la cifra va al lado (no encima de la meta ni cortada).
+      if (q[1] < top + 16) { a = q[0] > W / 2 ? 'end' : 'start'; tx = q[0] + (a === 'start' ? 9 : -9); ty = q[1] + 4; }
+      h += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (i === 0 ? 5 : 4) + '" class="' + (i === 0 ? 'p0' : (neg ? 'pneg' : 'p')) + '"/>' +
+        txt(tx, ty, (neg ? '−$ ' : '$ ') + cifra(P[i].v), a, neg ? 'vneg' : 'v');
+    });
+    // Fechas abajo: hoy, una en la mitad y la última.
+    var mid = Math.round(last / 2);
+    h += txt(X(0), H - 8, 'Hoy', 'start', 'k') + (last > 3 ? txt(X(mid), H - 8, fCorta(P[mid].f), 'middle', 'k') : '') + txt(X(last), H - 8, fCorta(P[last].f), 'end', 'k') + '</svg>';
+    var cruza = null; for (var i = 1; i < P.length; i++) if (P[i].v < 0) { cruza = P[i]; break; }
+    var llega = null; if (meta) for (var j = 1; j < P.length; j++) if (P[j].v >= meta && P[0].v < meta) { llega = P[j]; break; }
+    var ult = P[P.length - 1];
+    var nota = cruza ? 'Con el plan como va, la Cajita quedaría en rojo el ' + fCorta(cruza.f) + ': faltaría plata que hoy no está en el plan.' :
+      (llega ? 'Con el plan, llega a la meta el ' + fCorta(llega.f) + (meta && ult.v < meta ? ' y después baja: el ' + fCorta(ult.f) + ' quedaría en ' + fmt(ult.v) + '.' : '.') : 'Así iría la Cajita con cada pago del plan.');
+    return h + '<p class="cc-gcaj-nota">' + esc(nota) + '</p>';
+  }
   /* ===================== v16 · Metas › Deudas: las tarjetas como plásticos =====================
      Dos tarjetas completas, una debajo de otra, con sus colores reales. Al tocarla gira: al frente el disponible y si está
      al día; atrás el nombre oficial, lo que debe, el cupo y el próximo pago. Debajo, sus botones. */
@@ -6008,12 +6102,16 @@ body.cc-hoja-abierta { overflow: hidden; }
     var fr = '<span class="tc-cara tc-fr"><span class="r"><span class="nm">' + (ent ? '<small>' + esc(ent) + '</small>' : '') + esc(nom) + '</span><span class="chipc" aria-hidden="true"></span></span>' +
       '<span class="mid"><span class="kk">' + (cupo ? 'Disponible' : 'Debe') + '</span><span class="vv">' + fmt(cupo ? disp : s) + '</span></span>' +
       '<span class="pie3">' + (e.txt ? '<span class="okc ' + e.cls + '">' + esc(e.txt) + '</span>' : '<span></span>') + '<span class="gira">' + svg('refrescar', 14) + 'Ver más</span></span></span>';
-    var prox = pp ? '<span class="dd2"><span>Próximo pago <b>' + fCorta(pp.e.pago) + '</b></span><span>' + (pp.falta < pp.v ? 'Faltan ' : '≈ ') + '<b>' + fmt(pp.falta) + '</b></span></span>' : '';
-    var dorso = '<span class="tc-cara tc-dorso"><span class="banda"></span><span class="dorso">' + (d.oficial ? '<span class="of">' + esc(d.oficial) + '</span>' : '') +
-      '<span class="dd2"><span>Debe <b>' + fmt(s) + '</b></span>' + (cupo ? '<span>Cupo <b>' + fmt(cupo) + '</b></span>' : '') + '</span>' +
+    /* v16: el reverso muestra lo mismo en todas las tarjetas: nombre oficial, debe y cupo con su barra, próximo pago,
+       fechas de corte y de pago, tasa y cuota de manejo. */
+    var prox = '<span class="dd2"><span>Próximo pago</span><span>' + (pp ? (pp.falta < pp.v ? 'Faltan ' : (montoExtracto(d, pp.e).real ? '' : '≈ ')) + '<b>' + fmt(pp.falta) + '</b>' : '<b>—</b>') + '</span></span>';
+    var tasaTxt = tasa ? 'Tasa <b>' + pctTxt(tasa) + ' % mes</b>' + (d.pagaTotal ? ' · 0 % a una cuota' : '') : 'Tasa <b>sin anotar</b>';
+    var dorso = '<span class="tc-cara tc-dorso"><span class="banda"></span><span class="dorso">' + '<span class="of">' + esc(d.oficial || nombreTC(d)) + '</span>' +
+      '<span class="dd2"><span>Debe <b>' + fmt(s) + '</b></span>' + (cupo ? '<span>Cupo <b>' + fmt(cupo) + '</b></span>' : '<span>Cupo <b>—</b></span>') + '</span>' +
       (cupo ? '<span class="br"><i style="flex:' + Math.max(1, Math.round(s)) + ';background:#FF6B5B"></i><i style="flex:' + Math.max(1, Math.round(disp)) + ';background:#3DDC97"></i></span>' : '') +
       '<span class="linea"></span>' + prox +
-      '<span class="tcmini"><span>Corte <b>' + (pp ? fCorta(pp.e.corte) : 'día ' + (d.corte || '—')) + '</b></span><span>' + (tasa ? 'Tasa <b>' + pctTxt(tasa) + ' %</b>' : 'Manejo <b>' + fmt(manejo) + '</b>') + '</span><span class="gira">' + svg('refrescar', 13) + 'Volver</span></span></span></span>';
+      '<span class="tcmini"><span>Corte <b>' + (pp ? fCorta(pp.e.corte) : 'día ' + (d.corte || '—')) + '</b></span><span>Pago <b>' + (pp ? fCorta(pp.e.pago) : 'día ' + (d.diaPago || '—')) + '</b></span><span class="gira">' + svg('refrescar', 13) + 'Volver</span></span>' +
+      '<span class="tcmini"><span>' + tasaTxt + '</span><span>Manejo <b>' + fmt(manejo) + '</b></span></span></span></span>';
     var h = '<section class="tc-wrap" id="deuda-' + id + '">' +
       '<button type="button" class="tc tc-' + col + (girada ? ' girada' : '') + '" data-tc-girar="' + id + '" aria-pressed="' + girada + '" aria-label="' + esc(nombreTC(d)) + ': ' + (girada ? 'toque para volver' : 'toque para ver más') + '"><span class="tc-in">' + fr + dorso + '</span></button>' +
       '<div class="tc-acc">' + [['check', 'Pagar', 'data-deuda-pagar', pn === 'pagar'], ['factura', 'Extracto', 'data-extracto', pn === 'extracto', !!ext], ['historial', 'Pagos', 'data-deuda-pagos', pn === 'pagos'], ['puntos', '', 'data-deuda-mas', pn === 'mas' || pn === 'editar' || pn === 'quitar']]
@@ -6049,7 +6147,7 @@ body.cc-hoja-abierta { overflow: hidden; }
       if (m.manejo) filas.push(['Cuota de manejo', fCorta(e.corte), m.manejo]);
     }
     h += '<p class="cc-h3">Así se arma</p><div class="cc-cta">' + filas.map(function (f) { return '<div class="c1"><span class="t">' + esc(f[0]) + (f[1] ? '<small>' + esc(f[1]) + '</small>' : '') + '</span><span class="v">' + fmt(f[2]) + '</span></div>'; }).join('') + '</div>';
-    if (!m.real && !cu && !tasaDe(d)) h += '<p class="cc-nota">La paga completa en cada extracto: sin intereses. Si compra algo más con ella antes del ' + fCorta(e.corte) + ', se suma aquí.</p>';
+    if (!m.real && !cu && (d.pagaTotal || !tasaDe(d))) h += '<p class="cc-nota">La paga completa en cada extracto: sin intereses. Si compra algo más con ella antes del ' + fCorta(e.corte) + ', se suma aquí.</p>';
     if (cu) {
       var l = extractosDe(d, 24).slice(1), filasG = [];
       for (var i = 0; i < l.length; i++) { var mm = montoExtracto(d, l[i]); if (!mm.capital && filasG.length) break; filasG.push({ e: l[i], m: mm }); }
@@ -6095,6 +6193,7 @@ body.cc-hoja-abierta { overflow: hidden; }
       '<div class="row2">' + campo('dk', 'Día de corte', d.corte || '', 'inputmode="numeric" maxlength="2"') + campo('dp', 'Día de pago', d.diaPago || '', 'inputmode="numeric" maxlength="2"') + '</div>' +
       '<p class="hint" style="margin:0">Si cae domingo o festivo, pasa al siguiente día hábil. Si su banco tiene calendario (como el ciclo 15 de Bancolombia), cambie las fechas en "Fechas de corte y pago".</p>' +
       '<div class="row2">' + campo('dt', 'Tasa (% mes)', d.tasa != null && d.tasa !== '' ? String(d.tasa).replace('.', ',') : '', 'inputmode="decimal" placeholder="Ej: 2,1"') + campo('dm', 'Cuota de manejo', miles(d.manejo), 'inputmode="numeric" placeholder="$ 0"') + '</div>' +
+      '<label class="tc-check"><input type="checkbox" id="dpt-' + id + '"' + (d.pagaTotal ? ' checked' : '') + '><span><b>La pago completa cada mes</b><small>Sin intereses: la tasa queda solo de referencia (las compras a una cuota van al 0 %).</small></span></label>' +
       campo('dc', 'Pago del último extracto', miles(d.cuota), 'inputmode="numeric"', 'El que anotó al revisar el extracto. Los que vienen los calcula la app.') +
       '<div><span class="lbl">Color</span><div class="tc-colores" role="group" aria-label="Color">' + Object.keys(COLORES_TC).map(function (k) { return '<button type="button" class="tcc tcc-' + k + '" data-tc-color="' + k + '" aria-pressed="' + (k === col) + '" aria-label="' + COLORES_TC[k] + '"></button>'; }).join('') + '</div></div>' +
       '<div class="botones"><button type="button" class="sec accent" data-deuda-guardar="' + id + '">Guardar</button><button type="button" class="link" data-deuda-cancelar="1">Cancelar</button></div></div>';
@@ -6152,6 +6251,48 @@ body.cc-hoja-abierta { overflow: hidden; }
       toast('Fechas guardadas'); return;
     }
   });
+  /* ===================== v16.1 · Mes =====================
+     Gráficos: "En qué se fue" con líneas (barra de colores y una línea por categoría), sin anillo.
+     Lo que viene: los meses van en botones; se ve uno a la vez (el de hoy primero) y se cambia con un toque. */
+  function dona(rows) {
+    var tot = sum(rows, function (r) { return r.v; }); if (!tot) return '';
+    var max = Math.max.apply(null, rows.map(function (r) { return r.v; }).concat([1]));
+    return '<p class="cc-tot" style="margin-top:6px;font-size:2rem"><small>$</small>' + cifra(tot) + '</p><p class="cc-sub" style="margin-top:2px">Gastado en el mes</p>' +
+      '<div class="cc-stack">' + rows.map(function (x) { return '<i style="background:' + x.c + ';flex:' + Math.round(x.v) + '"></i>'; }).join('') + '</div>' +
+      '<div class="cc-lineas">' + rows.map(function (x) {
+        return '<div class="cc-ln"><span class="pt" style="background:' + x.c + '"></span><span class="t">' + esc(x.k) + '<span class="bar"><i style="width:' + Math.max(2, Math.round(x.v / max * 100)) + '%;background:' + x.c + '"></i></span></span>' +
+          '<span class="v">' + fmt(x.v) + '<small>' + Math.round(x.v / tot * 100) + ' %</small></span></div>';
+      }).join('') + '</div>';
+  }
+  function htmlViene() {
+    var r = eventosViene(), t = hoy(), pr = porRepartirHoy();
+    var entra = sum(r.ev.filter(function (e) { return e.v > 0; }), function (e) { return e.v; }), sale = -sum(r.ev.filter(function (e) { return e.v < 0; }), function (e) { return e.v; });
+    var margen = pr + entra - sale, alc = margen >= 0, pct = (pr + entra) > 0 ? Math.max(0, Math.min(100, Math.round(sale / (pr + entra) * 100))) : 100;
+    var h = '<section class="resumen"><div class="hero-top"><p class="eyebrow">¿Le alcanza hasta el ' + esc(fCorta(r.fin)) + '?</p>' + infoBtn('viene', true) + '</div>' +
+      '<p class="big num" style="font-size:clamp(1.5rem,7vw,1.9rem)">' + (alc ? '✓ Sí · le sobran ' + fmt(margen) : 'Le faltan ' + fmt(-margen)) + '</p>' +
+      '<div class="hero-bar' + (alc ? '' : ' neg') + '"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="mini2"><div><span>' + svg('ingreso', 15) + 'Tiene + le llega</span><b>' + fmt(pr + entra) + '</b></div><div><span>' + svg('tarjeta', 15) + 'Pagos y quincenas</span><b>' + fmt(sale) + '</b></div></div>' +
+      infoTxt('viene', 'Suma ' + esc(nombrePR()) + ' y lo que espera que le llegue; resta los pagos fijos y la plata del día y bolsillos de las quincenas que vienen. No cuenta la Cajita ni lo que ya apartó. Lo esperado va en gris hasta que llegue.') + '</section>';
+    var meses = [];
+    r.ev.forEach(function (e) { var mm = mesDe(e.f); if (meses.indexOf(mm) < 0) meses.push(mm); });
+    if (!meses.length) return h + '<p class="vacio">No hay nada previsto.</p>';
+    var sel = meses.indexOf(S.vieneMes) >= 0 ? S.vieneMes : meses[0];
+    h += '<div class="cc-meses" role="group" aria-label="Mes">' + meses.map(function (mm) {
+      var n = r.ev.filter(function (e) { return mesDe(e.f) === mm; }).length;
+      return '<button type="button" data-viene-mes="' + mm + '" aria-pressed="' + (mm === sel) + '">' + esc(MESES[+mm.slice(5) - 1].charAt(0).toUpperCase() + MESES[+mm.slice(5) - 1].slice(1)) + '<small>' + n + '</small></button>';
+    }).join('') + '</div>';
+    var evs = r.ev.filter(function (e) { return mesDe(e.f) === sel; });
+    var en = sum(evs.filter(function (e) { return e.v > 0; }), function (e) { return e.v; }), sa = -sum(evs.filter(function (e) { return e.v < 0; }), function (e) { return e.v; });
+    var out = '<section class="card viene"><div class="cc-mes-tot"><span>Entra <b>' + fmt(en) + '</b></span><span>Sale <b>' + fmt(sa) + '</b></span></div>';
+    evs.forEach(function (e) {
+      var d = parseF(e.f), cls = e.tipo === 'ing' ? 'esperado' : (e.tipo === 'nota' || e.tipo === 'apartado' ? 'nota' : '');
+      var val = e.v > 0 ? '+ ' + fmt(e.v) : (e.v < 0 ? '− ' + fmt(-e.v) : (e.monto ? fmt(e.monto) : ''));
+      var sub = e.tipo === 'ing' ? 'Esperado' : e.tipo === 'fijo' ? 'Por apartar' : e.tipo === 'apartado' ? 'Ya apartado' : e.tipo === 'quincena' ? 'Se reparte al empezar' : (e.sub || '');
+      out += '<div class="viene-fila ' + cls + '"><span class="viene-dia">' + DIAS3[d.getDay()] + '<b>' + d.getDate() + '</b></span><span class="n">' + esc(e.n) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span><span class="v num">' + val + '</span></div>';
+    });
+    return h + out + '</section>';
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-viene-mes]'); if (b) { S.vieneMes = b.getAttribute('data-viene-mes'); render(); } });
   /* ===================== v16 · Pago y Cajita sin anillos =====================
      El ritual: arriba lo que queda por repartir en grande y, si falta algo, cuál es el paso que falta. La Cajita: el saldo
      en grande y una barra hacia la meta. */
