@@ -39,7 +39,7 @@ window.ccPonerCielo = function () {
   if (h.getAttribute('data-cielo') !== c) {
     var clara = c === 'dia' || c === 'sol';
     h.setAttribute('data-cielo', c); h.setAttribute('data-luz', clara ? 'clara' : 'oscura'); h.setAttribute('data-tema', clara ? 'claro' : 'oscuro');
-    var tc = { noche: '#10285A', madrugada: '#0A1636', atardecer: '#1C1A4E', dia: '#78B4F2', sol: '#F4B63C' }[c];
+    var tc = { noche: '#10285A', madrugada: '#0A1636', atardecer: '#1C1A4E', dia: '#78B4F2', sol: '#5C9EE8' }[c];
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', tc);
   }
   return c;
@@ -860,29 +860,31 @@ body.discreto input[inputmode="numeric"]:not(:focus) { -webkit-text-security: di
 :root[data-cielo="atardecer"] { --surface: rgba(40, 20, 66, 0.58); --surface-2: rgba(58, 32, 90, 0.74); --surf-solida: #2E1F58; --tab-bg: rgba(40, 20, 62, 0.86); --bg: #1C1A4E;
   --hoja-bg: linear-gradient(180deg, #33276A 0%, #261C52 45%, #1A1540 100%); }
 :root[data-cielo="dia"] {
-  --ink: #0E1A33; --muted: rgba(14, 26, 51, 0.62); --line: rgba(14, 26, 51, 0.08);
+  --ink: #0E1A33; --muted: rgba(14, 26, 51, 0.8); --line: rgba(14, 26, 51, 0.08);
   --surface: rgba(255, 255, 255, 0.74); --surface-2: rgba(255, 255, 255, 0.94); --surf-solida: #FFFFFF;
   --accent: #946300; --accent-ink: #FFFFFF; --accent-soft: rgba(217, 142, 0, 0.14);
-  --hero-bg: rgba(255, 255, 255, 0.74); --hero-ink: #0E1A33; --hero-muted: rgba(14, 26, 51, 0.62); --hero-neg: #D2402E;
+  --hero-bg: rgba(255, 255, 255, 0.74); --hero-ink: #0E1A33; --hero-muted: rgba(14, 26, 51, 0.8); --hero-neg: #D2402E;
   --hero-line: rgba(14, 26, 51, 0.1); --hero-accent: #946300;
-  --ok: #0C8F5E; --warn: #B57200; --over: #D2402E; --ok-soft: rgba(15, 163, 107, 0.12);
+  --ok: #0A7A50; --warn: #8F5A00; --over: #B8321F; --ok-soft: rgba(15, 163, 107, 0.12);
   --track: rgba(14, 26, 51, 0.09); --velo: rgba(14, 26, 51, 0.32);
   --hoja-bg: linear-gradient(180deg, #F7FAFE 0%, #EEF3FA 100%);
   --tab-bg: rgba(255, 255, 255, 0.9);
   --bg: #F4F7FB;
+  --graf: #B07600;
   color-scheme: light;
 }
 :root[data-cielo="sol"] {
-  --ink: #2A1B04; --muted: rgba(42, 27, 4, 0.64); --line: rgba(42, 27, 4, 0.1);
-  --surface: rgba(255, 249, 232, 0.6); --surface-2: rgba(255, 252, 242, 0.86); --surf-solida: #FFF8E6;
-  --accent: #7A4A00; --accent-ink: #FFFFFF; --accent-soft: rgba(217, 142, 0, 0.14);
-  --hero-bg: rgba(255, 249, 232, 0.6); --hero-ink: #2A1B04; --hero-muted: rgba(42, 27, 4, 0.64); --hero-neg: #D2402E;
-  --hero-line: rgba(42, 27, 4, 0.12); --hero-accent: #7A4A00;
-  --ok: #0C8F5E; --warn: #B57200; --over: #D2402E; --ok-soft: rgba(15, 163, 107, 0.12);
-  --track: rgba(42, 27, 4, 0.12); --velo: rgba(42, 27, 4, 0.34);
-  --hoja-bg: linear-gradient(180deg, #FFF7E2 0%, #FCEBC2 100%);
-  --tab-bg: rgba(255, 248, 228, 0.9);
-  --bg: #E9A93A;
+  /* 16.2.1 · Sol «tarde azul y oro»: cielo azul de la tarde que baja a un horizonte dorado (la receta del atardecer, de día). */
+  --ink: #13203D; --muted: rgba(19, 32, 61, 0.8); --line: rgba(19, 32, 61, 0.08);
+  --surface: rgba(255, 255, 255, 0.56); --surface-2: rgba(255, 255, 255, 0.86); --surf-solida: #FFFFFF;
+  --accent: #8F5400; --accent-ink: #FFFFFF; --accent-soft: rgba(240, 160, 40, 0.16);
+  --hero-bg: rgba(255, 255, 255, 0.56); --hero-ink: #13203D; --hero-muted: rgba(19, 32, 61, 0.8); --hero-neg: #D2402E;
+  --hero-line: rgba(19, 32, 61, 0.1); --hero-accent: #8F5400;
+  --ok: #0A7A50; --warn: #8F5A00; --over: #B8321F; --ok-soft: rgba(15, 163, 107, 0.12);
+  --track: rgba(19, 32, 61, 0.10); --velo: rgba(19, 32, 61, 0.32);
+  --hoja-bg: linear-gradient(180deg, #F3F8FE 0%, #FCF2E3 100%);
+  --tab-bg: rgba(255, 255, 255, 0.88);
+  --bg: #F3DDBA;
   color-scheme: light;
 }
 
@@ -895,8 +897,20 @@ body.discreto input[inputmode="numeric"]:not(:focus) { -webkit-text-security: di
 :root[data-cielo="atardecer"] { --cielo-fondo: radial-gradient(130% 30% at 64% 108%, rgba(255, 196, 112, 0.85) 0%, rgba(255, 196, 112, 0) 70%), linear-gradient(180deg, #1C1A4E 0%, #3A2A70 32%, #6B3A7C 60%, #A84E72 82%, #DE7258 94%, #F4A55A 100%); }
 :root[data-cielo="dia"] { --cielo-fondo: radial-gradient(45% 22% at 86% 3%, rgba(255, 246, 214, 0.95) 0%, rgba(255, 246, 214, 0) 70%), linear-gradient(180deg, #78B4F2 0%, #A9D2FA 22%, #DCEBFB 44%, #F1F6FC 62%, #F4F7FB 100%); }
 :root[data-cielo="sol"] { --cielo-fondo: var(--fondo-sol); }
-:root[data-cielo="sol"] { --fondo-sol: radial-gradient(80% 36% at 82% 0%, rgba(255, 246, 210, 0.9) 0%, rgba(255, 246, 210, 0) 65%), radial-gradient(120% 40% at 20% 108%, rgba(255, 150, 60, 0.45) 0%, rgba(255, 150, 60, 0) 70%), linear-gradient(170deg, #FFD36E 0%, #F7B23B 30%, #EE9A2E 62%, #E5862C 100%);
-  --surface: rgba(255, 246, 225, 0.55); --surface-2: rgba(255, 250, 238, 0.82); --tab-bg: rgba(255, 244, 222, 0.88); --sol: #A34A00; --sol-ink: #FFF6E2; --coral: #B3261E; }
+:root[data-cielo="sol"] { --fondo-sol: radial-gradient(60% 24% at 88% 0%, rgba(255, 251, 232, 0.95) 0%, rgba(255, 251, 232, 0) 70%), radial-gradient(140% 32% at 45% 108%, rgba(255, 190, 110, 0.8) 0%, rgba(255, 190, 110, 0) 72%), linear-gradient(180deg, #5C9EE8 0%, #8BBCF2 20%, #BCD8F5 40%, #E4E2EE 58%, #FADCC0 78%, #FFC98A 100%);
+  --sol: #FFB547; --sol-ink: #2A1B04; --coral: #C2412D; --graf: #A8620A; }
+/* Sol: lo que queda sobre el azul de arriba necesita más contraste (textos grises, estados y el «$» pequeño). */
+:root[data-cielo="sol"] .cc-estado { background: rgba(255, 255, 255, 0.78); }
+:root[data-cielo="sol"] .cc-big small { opacity: 0.8; }
+:root[data-cielo="sol"][data-luz] .avatar { color: #08606F; }
+:root[data-cielo="sol"][data-luz] .ah-plan .ok { color: #0A6B47; }
+:root[data-cielo="sol"] .aj-volver { color: var(--ink); }
+/* 16.2.1 · Día: las mismas correcciones de contraste donde no llegaba a 4,5:1 (paleta y fondo sin cambios). */
+:root[data-cielo="dia"] .cc-estado { background: rgba(255, 255, 255, 0.78); }
+:root[data-cielo="dia"] .cc-big small { opacity: 0.8; }
+:root[data-cielo="dia"][data-luz] .avatar { color: #08606F; }
+:root[data-cielo="dia"][data-luz] .ah-plan .ok { color: #0A6B47; }
+:root[data-cielo="dia"] .aj-volver { color: var(--ink); }
 :root[data-cielo] body::after {
   content: ""; position: fixed; left: 0; right: 0; top: 0; height: 52vh; z-index: -1; pointer-events: none; opacity: 0;
   background: var(--estrellas, none) top center / 390px 380px repeat-x;
@@ -1033,8 +1047,8 @@ body.discreto input[inputmode="numeric"]:not(:focus) { -webkit-text-security: di
 .cc-it .bar { height: 4px; border-radius: 2px; background: var(--track); margin-top: 7px; overflow: hidden; max-width: 170px; }
 .cc-it .bar i { display: block; height: 100%; border-radius: 2px; background: var(--c); }
 :root[data-luz="clara"] .cc-it .bar i { background: color-mix(in srgb, var(--c) 75%, #0E1A33); }
-.cc-caj { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; margin-top: 10px; border-radius: 24px; padding: 14px 16px; background: var(--surface); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); display: flex; align-items: center; gap: 13px; position: relative; overflow: hidden; --c: var(--menta); color: var(--ink); }
-.cc-caj::after { content: ""; position: absolute; width: 170px; height: 170px; border-radius: 50%; right: -70px; bottom: -90px; background: var(--menta); filter: blur(50px); opacity: 0.22; }
+.cc-caj { --tono: #9B4DFF; all: unset; box-sizing: border-box; cursor: pointer; width: 100%; margin-top: 10px; border-radius: 24px; padding: 14px 16px; background: var(--surface); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); display: flex; align-items: center; gap: 13px; position: relative; overflow: hidden; --c: var(--menta); color: var(--ink); }
+.cc-caj::after { content: ""; position: absolute; width: 170px; height: 170px; border-radius: 50%; right: -70px; bottom: -90px; background: var(--tono); filter: blur(50px); opacity: 0.22; }
 .cc-caj > * { position: relative; z-index: 1; }
 .cc-caj .t { flex: 1; min-width: 0; display: grid; }
 .cc-caj .t b { font-weight: 800; font-size: 0.92rem; }
@@ -1247,7 +1261,8 @@ body.cc-hoja-abierta { overflow: hidden; }
 /* ---------- v16 · Plata: sus cuentas ---------- */
 :root[data-cielo] #plataSeg { display: none; }
 #plataResumen.cc-hub { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0 2px; gap: 0; }
-.cc-hub .cc-big { font-size: clamp(2.6rem, 13vw, 3.4rem); cursor: default; }
+/* 16.3 · La cifra grande mide lo mismo en Hoy y en Plata; solo se achica si de verdad no cabe (ajustarCifras). */
+.cc-hub .cc-big { cursor: default; }
 .cc-acc3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 16px; padding: 6px; border-radius: 24px; background: var(--surface); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .cc-acc3 button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center; gap: 5px; padding: 10px 0 9px; border-radius: 18px; font-weight: 800; font-size: 0.8rem; color: var(--ink); }
 .cc-acc3 button[aria-pressed="true"] { background: var(--surface-2); }
@@ -1328,6 +1343,11 @@ body.cc-hoja-abierta { overflow: hidden; }
 :root[data-cielo] .aviso { background: var(--surface-2); border-left: 3px solid var(--sol); }
 :root[data-cielo] .aviso.entro input { background: var(--surface); }
 :root[data-cielo] .caj-card .acciones, :root[data-cielo] .card-ahorro .acciones { border-color: var(--line); }
+/* 16.3 · Plata: cada bolsillo con su lápiz para editarlo */
+.cc-fc-ed { display: flex; align-items: center; gap: 4px; }
+.cc-fc-ed > .cc-fc { flex: 1; min-width: 0; }
+.cc-ed { all: unset; cursor: pointer; width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; color: var(--muted); flex: 0 0 auto; }
+.cc-ed:focus-visible { outline: 2px solid var(--sol); }
 
 /* ===================== 16.2 · Metas en vidrio: ahorros, otras deudas y planes ===================== */
 :root[data-cielo] .ah-sum { padding: 4px 4px 2px; }
@@ -1345,7 +1365,7 @@ body.cc-hoja-abierta { overflow: hidden; }
 .ah-vino { background: radial-gradient(110% 75% at 100% 0%, rgba(214,64,102,.42), transparent 62%), linear-gradient(160deg, rgba(200,57,92,.12), rgba(200,57,92,.03)), var(--surface); box-shadow: inset 0 0 0 1px rgba(255,150,175,.16), inset 0 1px 0 rgba(255,255,255,.18), 0 14px 34px rgba(10,8,40,.28); }
 .ah-azul { background: radial-gradient(110% 75% at 100% 0%, rgba(110,160,255,.38), transparent 62%), linear-gradient(160deg, rgba(110,160,255,.10), rgba(110,160,255,.03)), var(--surface); box-shadow: inset 0 0 0 1px rgba(150,190,255,.16), inset 0 1px 0 rgba(255,255,255,.18), 0 14px 34px rgba(10,8,40,.28); }
 .ah-verde { background: radial-gradient(110% 75% at 100% 0%, rgba(125,242,160,.26), transparent 62%), linear-gradient(160deg, rgba(125,210,110,.10), rgba(125,210,110,.03)), var(--surface); box-shadow: inset 0 0 0 1px rgba(160,240,170,.14), inset 0 1px 0 rgba(255,255,255,.16), 0 14px 34px rgba(10,8,40,.24); }
-.ah-esm { background: radial-gradient(110% 75% at 100% 0%, rgba(90,220,190,.30), transparent 62%), var(--surface); box-shadow: inset 0 0 0 1px rgba(125,242,200,.14), inset 0 1px 0 rgba(255,255,255,.16), 0 14px 34px rgba(10,8,40,.24); }
+.ah-esm { background: radial-gradient(110% 75% at 100% 0%, rgba(155,77,255,.30), transparent 62%), var(--surface); box-shadow: inset 0 0 0 1px rgba(180,140,255,.16), inset 0 1px 0 rgba(255,255,255,.16), 0 14px 34px rgba(10,8,40,.24); }
 .ah-oro { background: radial-gradient(110% 75% at 100% 0%, rgba(245,200,76,.34), transparent 62%), linear-gradient(160deg, rgba(245,200,76,.10), rgba(245,200,76,.02)), var(--surface); box-shadow: inset 0 0 0 1px rgba(255,220,130,.16), inset 0 1px 0 rgba(255,255,255,.18), 0 14px 34px rgba(10,8,40,.28); }
 .ah-gris { background: radial-gradient(110% 75% at 100% 0%, rgba(190,200,220,.18), transparent 62%), var(--surface); }
 .ah-gl { padding: 16px 18px; }
@@ -1370,7 +1390,7 @@ body.cc-hoja-abierta { overflow: hidden; }
 .ah-vino .ah-ln i { background: linear-gradient(90deg, #FF8FA8, #FFC2CF); }
 .ah-azul .ah-ln i { background: linear-gradient(90deg, #8FB8FF, #CFE0FF); }
 .ah-oro .ah-ln i, .ah-resp .ah-ln i { background: linear-gradient(90deg, #F5C84C, #FFE6A0); }
-.ah-resp .ah-ln i { background: #5BC9C0; }
+.ah-resp .ah-ln i { background: linear-gradient(90deg, #8E6CF7, #B48CFF); }
 .ah-lt { display: flex; justify-content: space-between; gap: 10px; font-size: .78rem; color: var(--muted); margin-top: 6px; }
 .ah-lt b { color: var(--ink); }
 .ah-lt1 { margin: 6px 0 0; font-size: .78rem; color: var(--muted); }
@@ -1432,7 +1452,7 @@ body.cc-hoja-abierta { overflow: hidden; }
 .ah-tipos button { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: .74rem; font-weight: 700; text-align: center; line-height: 1.2; color: var(--ink); }
 .ah-tipos i { width: 52px; height: 52px; border-radius: 17px; display: grid; place-items: center; color: #fff; }
 .ah-tipos button[aria-pressed="true"] i { box-shadow: 0 0 0 3px var(--sol, #F5C84C); }
-.ah-t-esm { background: linear-gradient(155deg, #0E6B60, #2F2A78); }
+.ah-t-esm { background: linear-gradient(155deg, #7B3FE4, #2F2A78); }
 .ah-t-vino { background: linear-gradient(155deg, #9B2442, #5A1026); color: #FFD27A !important; }
 .ah-t-azul { background: linear-gradient(155deg, #2E5BBA, #182F66); }
 .ah-t-verde { background: linear-gradient(155deg, #5E8A3A, #34561E); }
@@ -1551,9 +1571,11 @@ body.cc-hoja-abierta { overflow: hidden; }
 :root[data-luz="clara"] .ah-vino .ah-ic { color: #8E1F3A; background: rgba(214,64,102,.16); }
 :root[data-luz="clara"] .ah-azul .ah-ic { color: #21418C; background: rgba(110,160,255,.18); }
 
+.ah-gana { white-space: nowrap; }
+
 /* ---------- v16 · la gráfica de la Cajita ("Si sigue el plan de pagos") ---------- */
-:root[data-cielo] { --caj-l: #5FE0B0; }
-:root[data-luz="clara"] { --caj-l: #0E9F72; }
+:root[data-cielo] { --caj-l: #B48CFF; }
+:root[data-luz="clara"] { --caj-l: #7440E0; }
 .cc-gcaj { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; }
 .cc-gcaj .g1 { stop-color: var(--caj-l, #5FE0B0); stop-opacity: 0.35; }
 .cc-gcaj .g2 { stop-color: var(--caj-l, #5FE0B0); stop-opacity: 0; }
@@ -1568,6 +1590,23 @@ body.cc-hoja-abierta { overflow: hidden; }
 .cc-gcaj .v { fill: var(--ink); font-family: var(--font-num); font-weight: 600; font-size: 11.5px; }
 .cc-gcaj .vneg { fill: var(--coral, #FF6B5B); font-family: var(--font-num); font-weight: 600; font-size: 11.5px; }
 .cc-gcaj-nota { margin: 6px 2px 2px; font-weight: 600; font-size: 0.8rem; color: var(--muted); }
+/* 16.3 · Escenario del fondo, cuánto alcanza y las fechas para probar */
+.cc-gcaj .esc { fill: none; stroke: var(--sol); stroke-width: 2.2; stroke-dasharray: 5 5; stroke-linecap: round; stroke-linejoin: round; }
+.cc-gcaj .pesc { fill: var(--sol); }
+.cc-gcaj-ley { display: flex; gap: 14px; margin: 4px 14px 0; font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+.cc-gcaj-ley span { display: inline-flex; align-items: center; gap: 6px; }
+.cc-gcaj-ley i { width: 16px; height: 0; border-top: 2.5px solid var(--caj-l, #5FE0B0); }
+.cc-gcaj-ley i.e { border-top: 2.5px dashed var(--sol); }
+.pf-tit { margin: 12px 0 6px; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.pf-dur { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+.pf-dur > div { background: var(--surface-2); border-radius: 14px; padding: 9px 11px; display: grid; gap: 2px; }
+.pf-dur span { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+.pf-dur b { font-size: 0.92rem; font-weight: 800; color: var(--ink); }
+.pf-esc { margin: 10px 14px 14px; }
+.pf-esc p { margin: 0 0 7px; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.pf-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.pf-chip { border: 0; border-radius: 999px; padding: 7px 12px; font: 700 0.82rem var(--font-body); background: var(--surface-2); color: var(--ink); }
+.pf-chip[aria-pressed="true"] { background: var(--sol); color: var(--sol-ink, #1A1206); }
 
 /* ---------- v16.1 · Mes: líneas en vez de anillo y meses con un toque ---------- */
 .cc-lineas { margin-top: 10px; display: grid; }
@@ -1590,6 +1629,18 @@ button.cc-tot { all: unset; box-sizing: border-box; display: block; cursor: poin
 button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px; border-radius: 8px; }
 :root[data-cielo] .dona { display: none; }
 
+/* 16.3 · Deudas pagadas: una línea de vidrio plegada y, abierta, la lista con su último pago */
+:root[data-cielo] .pg-cab > svg { color: var(--ok); }
+.pg-lista { background: var(--surface); border-radius: 22px; padding: 6px 16px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); margin-top: -4px; }
+.pg-fila { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 0; }
+.pg-fila + .pg-fila, .pg-lista .confirma-quitar + .pg-fila { border-top: 1px solid var(--line); }
+.pg-ic { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; color: var(--ok); background: var(--ok-soft); }
+.pg-t { min-width: 0; display: grid; gap: 2px; }
+.pg-t b { font-weight: 800; font-size: 0.95rem; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-t small { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+.pg-q { border: 0; background: transparent; color: var(--over); font: 700 0.85rem var(--font-body); padding: 6px 2px; cursor: pointer; }
+.pg-lista .confirma-quitar { margin: 0 0 12px; }
+
 /* v16 · Reverso de las tarjetas: dos filas compactas (fechas; tasa y manejo) y la opción "La pago completa". */
 .tc .dorso { gap: 6px; padding-top: 52px; }
 .tc .of { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1606,6 +1657,12 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
 :root[data-cielo] .kv-dl { grid-template-columns: auto minmax(0, 1fr); }
 :root[data-cielo] .kv-dl dt { white-space: nowrap; }
 :root[data-cielo] .kv-dl dd { overflow-wrap: anywhere; }
+/* 16.2.1 · Detalle de deudas y tarjetas: filas independientes, el valor siempre en una línea. */
+.kv-filas { display: grid; gap: 8px; margin: 0; font-size: 0.9rem; }
+.kv-filas > div { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.kv-filas dt { color: var(--muted); min-width: 0; }
+.kv-filas dd { margin: 0; text-align: right; font-weight: 600; white-space: nowrap; }
+.kv-filas + .hint { padding-top: 10px; border-top: 1px solid var(--line); }
 
 </style>
 </head>
@@ -1892,7 +1949,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
   function tarjetas() { return MEDIOS.filter(function (m) { return m.tarjeta; }); }
   var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-  var VERSION_APP = '16.2';
+  var VERSION_APP = '16.3';
   var TABS = ['hoy', 'plata', 'pago', 'metas', 'mes', 'ajustes'];
   var COLECCIONES = ['gastos', 'ingresos', 'dias', 'deudas', 'pagos', 'config', 'prestamos', 'abonos', 'cuadres', 'retiros'];
   var LS = { conn: 'bolsillos.conexion', datos: 'bolsillos.datos', cola: 'bolsillos.cola', sync: 'bolsillos.sync', navegador: 'bolsillos.navegador', puente: 'bolsillos.puente', discreto: 'bolsillos.discreto', bloqueo: 'bolsillos.bloqueo', cubrir: 'bolsillos.cubrir' };
@@ -1920,8 +1977,8 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     ojoNo: '<path d="M4 4l16 16M10 6c.7-.2 1.3-.3 2-.3C18 5.7 21.5 12 21.5 12a17 17 0 0 1-3 3.7M14.1 14.2A2.8 2.8 0 0 1 9.8 10M6.7 7.3C4 9 2.5 12 2.5 12S6 18.3 12 18.3c1.6 0 3-.4 4.2-1"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/>',
     mas: '<path d="M12 5v14M5 12h14"/>',
-    gasto: '<path d="M12 5v13M6.5 12.5 12 18l5.5-5.5"/>',
-    ingreso: '<path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/>',
+    gasto: '<path d="M12 14V3M7.5 7.5L12 3l4.5 4.5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+    ingreso: '<path d="M12 3v11M7.5 9.5L12 14l4.5-4.5"/><path d="M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
     cuadre: '<path d="M4 7h16M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0zM12 4v16M8 20h8"/>',
     pago: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>',
     hoy: '<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"/>',
@@ -2940,15 +2997,15 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     var ax = function (i, txt, a) { return '<text x="' + X(i).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="' + a + '" style="font:700 11px var(--font-body);fill:var(--muted)">' + esc(txt) + '</text>'; };
     var hoyI = Math.min(N, diasEntre(p.desde, t) + 1);
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Cómo va bajando su plata del día en la quincena">' +
-      '<defs><linearGradient id="ccMa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sol);stop-opacity:.3"/><stop offset="1" style="stop-color:var(--sol);stop-opacity:0"/></linearGradient></defs>' +
+      '<defs><linearGradient id="ccMa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--graf, var(--sol));stop-opacity:.3"/><stop offset="1" style="stop-color:var(--graf, var(--sol));stop-opacity:0"/></linearGradient></defs>' +
       '<path d="' + ideal + ' L' + X(N) + ' ' + (yb + 4) + ' L' + X(0) + ' ' + (yb + 4) + ' Z" fill="url(#ccMa)"/>' +
-      '<path d="' + ideal + '" fill="none" style="stroke:var(--sol)" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round" opacity=".85"/>' +
+      '<path d="' + ideal + '" fill="none" style="stroke:var(--graf, var(--sol))" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round" opacity=".85"/>' +
       '<line x1="' + X(0) + '" y1="' + (yb + 4) + '" x2="' + X(N) + '" y2="' + (yb + 4) + '" style="stroke:var(--line)" stroke-width="1.5"/>' +
       (k ? '<path d="' + linea + '" fill="none" style="stroke:var(--ink)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>' : '') +
       ev +
       '<line class="cc-guia" x1="0" y1="' + yt + '" x2="0" y2="' + (yb + 4) + '" style="stroke:var(--ink);opacity:0" stroke-width="1"/>' +
       '<circle class="cc-guia-p" cx="0" cy="0" r="5" style="fill:var(--ink);opacity:0"/>' +
-      (k ? '<circle cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="11" style="fill:var(--sol);opacity:.25"/><circle cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="6" style="fill:var(--sol)"/>' : '') +
+      (k ? '<circle cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="11" style="fill:var(--graf, var(--sol));opacity:.25"/><circle cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="6" style="fill:var(--graf, var(--sol))"/>' : '') +
       ax(0, fCorta(p.desde), 'start') + (hoyI > 2 && hoyI < N - 2 ? ax(hoyI, 'Hoy', 'middle') : '') + ax(N, fCorta(p.fin), 'end') + '</svg>';
   }
   /* Pagos de la quincena con fecha (fijos de deudas): se marcan en la marea. */
@@ -2974,7 +3031,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
         '<div class="cc-pie"><span>Hoy puede gastar <b>' + fmt(Math.max(0, queda) / rest) + '</b></span>' + (er ? '<span class="cc-estado ' + er.cls + '"><i></i>' + er.txt + '</span>' : '') + '</div>';
       var sh = saldoHoy(), nb = banco() || 'Banco', sc = saldoCajita();
       var cel = [['banco', nb, sh.disponible, '#FDDA24', 'data-dd-donde="1"'], sh.aps.length ? ['plata', 'Bolsillos', sh.bolsillos, '#45D6E8', 'data-dd-donde="1"'] : null,
-        ['billete', 'Efectivo', sh.efectivo, '#A6E36B', 'data-dd-donde="1"'], ['cajita', nombreAhorro(), sc + saldoCajitasExtra(), '#5FE0B0', 'data-ir="metas"']].filter(Boolean);
+        ['billete', 'Efectivo', sh.efectivo, '#A6E36B', 'data-dd-donde="1"'], ['cajita', nombreAhorro(), sc + saldoNuExtra(), MORADO, 'data-ir="metas"']].filter(Boolean);
       h += '<div class="cc-saldos">' + cel.map(function (c) { return '<button type="button" class="cc-sd" ' + c[4] + '>' + icoC(c[0], c[3], 16) + '<span class="t"><small>' + esc(c[1]) + '</small><b>' + fmt(c[2]) + '</b></span></button>'; }).join('') + '</div>';
       if (b.pres > 0) h += '<div class="cc-marea" data-marea="' + esc(p.inicio) + '">' + mareaSVG(p, b) + '<p class="ayuda">La línea es cómo debería bajar su plata del día. Deslice el dedo para ver cada día.</p></div>';
       return h;
@@ -3064,7 +3121,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
   /* El logo de Las dos C con los colores del cielo de ese momento (pantalla de Face ID y cubierta de privacidad). */
   function logoCielo(c) {
     var P = { noche: ['#1E428C', '#060C1C', '#FFC84A', '#EEF3FF'], madrugada: ['#3A5BA8', '#0A1636', '#FFC84A', '#F6E9F2'], dia: ['#8EC3F7', '#2F6BEA', '#FFC84A', '#FFFFFF'],
-      sol: ['#FFD36E', '#E5862C', '#FFF4D2', '#6B3300'], atardecer: ['#A84E72', '#1C1A4E', '#FFB25C', '#FBE9F2'] }[c || cielo()] || ['#1E428C', '#060C1C', '#FFC84A', '#EEF3FF'];
+      sol: ['#8BBCF2', '#FFC98A', '#FFB547', '#13203D'], atardecer: ['#A84E72', '#1C1A4E', '#FFB25C', '#FBE9F2'] }[c || cielo()] || ['#1E428C', '#060C1C', '#FFC84A', '#EEF3FF'];
     return '<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="lgC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + P[0] + '"/><stop offset="1" stop-color="' + P[1] + '"/></linearGradient></defs>' +
       '<rect width="100" height="100" fill="url(#lgC)"/><path d="M50 31 A 21 21 0 1 0 50 69" fill="none" stroke="' + P[2] + '" stroke-width="10" stroke-linecap="round"/><path d="M76 31 A 21 21 0 1 0 76 69" fill="none" stroke="' + P[3] + '" stroke-width="10" stroke-linecap="round"/></svg>';
   }
@@ -3092,8 +3149,8 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
       html += filaPlata(x, x.attr || (x.billetera ? 'data-billetera="1"' : 'data-baldosa="' + esc(x.c.id) + '"'));
     });
     var sc = saldoCajita(), mc = metaColchon();
-    var caj = '<button type="button" class="cc-caj" data-ir="metas">' + icoC('cajita', '#5FE0B0') + '<span class="t"><b>' + esc(nombreAhorro()) + '</b><small>Fondo de ahorro · meta ' + fmt(mc) + '</small></span><span class="v">' + fmt(sc) + '</span></button>';
-    cajitasExtra().forEach(function (cj) { var v = saldoCaj('caj:' + cj.id), mt = Number(cj.meta) || 0; caj += '<button type="button" class="cc-caj" data-ir="metas">' + icoC('cajita', '#5FE0B0') + '<span class="t"><b>' + esc(cj.nombre) + '</b><small>' + (mt ? 'Meta ' + fmt(mt) : 'Cajita') + '</small></span><span class="v">' + fmt(v) + '</span></button>'; });
+    var caj = '<button type="button" class="cc-caj" data-ir="metas">' + icoC('cajita', MORADO) + '<span class="t"><b>' + esc(nombreAhorro()) + '</b><small>Fondo de ahorro · meta ' + fmt(mc) + '</small></span><span class="v">' + fmt(sc) + '</span></button>';
+    cajitasExtra().forEach(function (cj) { var v = saldoCaj('caj:' + cj.id), mt = Number(cj.meta) || 0; caj += '<button type="button" class="cc-caj' + (esNuTipo(cj) ? '' : ' fuera') + '" data-ir="metas" style="--tono:' + esc(colorTipo(cj.tipo || 'cajita')) + '">' + icoTipo(cj.tipo) + '<span class="t"><b>' + esc(cj.nombre) + '</b><small>' + esc(subTipo(cj)) + '</small></span><span class="v">' + fmt(v) + '</span></button>'; });
     setHTML($('plataCab'), rep + '<div class="cc-sec" style="margin-top:' + (rep ? '18px' : '4px') + '"><h2>Su plata</h2><span>Toque una bolsa para anotar ahí</span></div>');
     setHTML($('mosaico'), html);
     var mz = $('mosaico'), cx = $('ccCajitas');
@@ -4106,7 +4163,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     if (document.documentElement.hasAttribute('data-cielo')) {
       $('plataResumen').className = 'resumen cc-hub';
       setHTML($('plataResumen'), '<p class="cc-k">Todo lo que tiene</p><p class="cc-big"><small>$</small>' + cifra(totalTiene()) + '</p>' +
-        '<div class="cc-pie"><span>En ' + esc(banco() || 'el banco') + ', ' + esc(entidadNu()) + ' y Efectivo · sin restar deudas</span></div>' +
+        '<div class="cc-pie"><span>Sin restar deudas</span></div>' +
         '<div class="cc-acc3"><button type="button" data-cc-plata-accion="ing" aria-pressed="' + (S.plataForm === 'ing') + '">' + svg('ingreso', 22) + 'Me entró</button>' +
         '<button type="button" data-cc-plata-accion="mover" aria-pressed="false">' + svg('flechas', 22) + 'Moví plata</button>' +
         '<button type="button" data-cc-plata-accion="pres" aria-pressed="' + (S.plataForm === 'pres') + '">' + svg('presta', 22) + 'Presté</button></div>');
@@ -4386,10 +4443,11 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     }
     if (est.cargos) det.push(['Intereses y manejo estimados desde el ' + fCorta(d.fechaBase), fmt(est.cargos)]);
     if (s > 0 && (tasa || manejo) && cd) { var pr = proyectar(d, s, 0), px = pr && pr.filas.length ? pr.filas[0] : { fecha: proximaFechaDia(cd), cargo: s * tasa + manejo }; det.push(['Se suma en el corte del ' + fCorta(px.fecha), '≈ ' + fmt(px.cargo)]); }
-    if (tasaDe(d)) det.push(['Tasa', pctTxt(tasaDe(d)) + '% mes · ' + eaTxt(tasaDe(d)) + '% E.A.' + (d.pagaTotal ? ' · la paga completa: sin intereses' : '')]);
-    if (d.corte) det.push(['Día de corte', String(d.corte)]);
-    if (Number(d.diaPago)) det.push(['Día de pago', String(d.diaPago)]);
-    return '<dl class="kv-dl">' + det.map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd class="num">' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' + (d.nota ? '<p class="hint" style="margin:0">' + esc(d.nota) + '</p>' : '');
+    if (tasaDe(d)) det.push(['Tasa', pctTxt(tasaDe(d)) + ' % mes · ' + eaTxt(tasaDe(d)) + ' % E.A.']);
+    if (d.tarjeta && d.pagaTotal) det.push(['A una cuota', 'Sin intereses']);
+    if (d.corte && !d.tarjeta) det.push(['Día de corte', String(d.corte)]);
+    if (Number(d.diaPago) && !d.tarjeta) det.push(['Día de pago', String(d.diaPago)]);
+    return '<dl class="kv-filas">' + det.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd class="num">' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' + (d.nota ? '<p class="hint" style="margin:0">' + esc(d.nota) + '</p>' : '');
   }
   function proyeccionDeuda(d, s) {
     var id = esc(d.id), pr = s > 0 ? proyectar(d, s, 0) : null;
@@ -4694,7 +4752,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
   }
   function tarjetaPatrimonio() {
     var pt = patrimonio();
-    return '<section class="card">' + cab('Lo que tiene menos lo que debe', 'patrimonio') +
+    return '<section class="card">' + cab('Patrimonio', 'patrimonio') +
       infoTxt('patrimonio', 'Cajita + bolsillos + plata del día, menos las deudas. Debe ir subiendo cada mes.') +
       '<p class="grande' + (pt.neto < 0 ? ' delta-mal' : '') + '">' + fmt(pt.neto) + '</p>' +
       '<div class="kv"><span>Tiene <b>' + fmt(pt.tiene) + '</b></span><span>Debe <b>' + fmt(pt.debe) + '</b></span></div>' +
@@ -5057,7 +5115,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     }
     var h = historial(), meses = Object.keys(h).sort().slice(-6), pt = patrimonio();
     var hist = meses.map(function (k) { var e = h[k]; var v = (Number(e.tiene) || 0) - (Number(e.debe) || 0); return { k: MESES[+k.slice(5) - 1].slice(0, 3), v: v, t: cortoNum(v) }; });
-    html += '<section class="card">' + cab('Lo que tiene menos lo que debe', 'grafPat') + infoTxt('grafPat', 'Una foto por mes: la Cajita, sus bolsillos y la plata del día, menos las deudas registradas en la app. Hoy: tiene ' + fmt(pt.tiene) + ' y debe ' + fmt(pt.debe) + '.') +
+    html += '<section class="card">' + cab('Patrimonio mes a mes', 'grafPat') + infoTxt('grafPat', 'Una foto por mes: la Cajita, sus bolsillos y la plata del día, menos las deudas registradas en la app. Hoy: tiene ' + fmt(pt.tiene) + ' y debe ' + fmt(pt.debe) + '.') +
       (hist.length ? columnas(hist) + (hist.length < 2 ? '<p class="hint">Cada mes se suma una barra.</p>' : '') : '<p class="vacio">La primera foto se guarda al sincronizar.</p>') + '</section>';
     html += graficoFinDeudas();
     var pj = proyeccionCajita(8);
@@ -5231,6 +5289,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
         '<label class="mini">Del 1 al 14<input type="text" id="bc-q-' + i + '" class="e-primera" inputmode="numeric" value="' + (c.primera != null ? (miles(c.primera) || '0') : '') + '" placeholder="Mitad"></label>') +
         '<label class="mini">Solo en el mes<select id="bc-s-' + i + '" class="e-solo">' + opcMesAj(c.soloMeses && c.soloMeses[0], 'Todos los meses') + '</select></label>' +
         '<label class="mini">Tipo<select id="bc-t-' + i + '" class="e-tipo">' + [['dia', 'Del día'], ['reserva', 'Acumula (disponible)'], ['apartado', 'Bolsillo del banco'], ['fondo', 'Fondo fijo']].map(function (o) { return '<option value="' + o[0] + '"' + (tipo === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+        (tipo !== 'dia' ? camposBolsa(c, i) : '') +
         '<label class="chk"><input type="checkbox" id="bc-a-' + i + '" class="e-activo"' + (activo(c) ? ' checked' : '') + '> Activo</label>' +
         '<label class="chk"><input type="checkbox" id="bc-r-' + i + '" class="e-reemb"' + (c.reembolsable ? ' checked' : '') + '> Reembolsable</label>' +
         (tipo === 'dia' && !c.bolsa && c.id ? '<label class="chk"><input type="checkbox" id="bc-x-' + i + '" class="e-aparte"' + (c.aparte ? ' checked' : '') + '> Aparte de ' + esc(nombreBolsa()) + '</label>' : '') +
@@ -5296,6 +5355,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
       if (eq) { var q = eq.value.trim(); if (q === '') delete c.primera; else c.primera = num(q); }
       var solo = f.querySelector('.e-solo').value;
       if (solo) c.soloMeses = [solo]; else delete c.soloMeses;
+      leerCamposBolsa(f, c, prev);
       cats.push(c);
     });
     function leer(sel, lista) {
@@ -6278,7 +6338,10 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     efectivo: { n: 'Efectivo guardado', s: 'Alcancía o plata en la casa, con meta si quiere.', c: 'verde' }
   };
   function tipoAh(cj) { return (cj && TIPOS_AH[cj.tipo]) ? cj.tipo : 'cajita'; }
-  function ahActivas() { return cajitasExtra().filter(function (c) { return !c.cerrada; }); }
+  /* Las natilleras ya entregadas (cerradas) salen de las listas, pero se siguen encontrando por su id para el historial. */
+  function cajitasExtra() { return planL('cajitas').filter(function (c) { return !c.cerrada; }); }
+  function cajExtra(id) { var l = planL('cajitas'); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
+  function ahActivas() { return cajitasExtra(); }
   function ganaDia(saldo, t) { return saldo > 0 && t > 0 ? saldo * (Math.pow(1 + t / 100, 1 / 365) - 1) : 0; }
   function pesos(v) { return '$ ' + miles(Math.round(v)); }
   function icoAh(tipo, w) {
@@ -6314,14 +6377,14 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
   }
 
   /* ---------- Resumen: total ahorrado con una barra por tipo ---------- */
-  function colorTipo(t) { return { cajita: '#5BC9C0', natillera: '#E0577A', cdt: '#6F9BFF', efectivo: '#9BD06A' }[t] || '#5BC9C0'; }
+  function colorTipo(t) { return { cajita: '#9B4DFF', natillera: '#E0577A', cdt: '#6F9BFF', efectivo: '#9BD06A' }[t] || '#9B4DFF'; }
   function resumenAhorro() {
     var items = [{ n: 'Cajita', v: Math.max(0, saldoCajita()), t: 'cajita', libre: true }];
     ahActivas().forEach(function (c) { var tp = tipoAh(c); items.push({ n: c.nombre, v: Math.max(0, saldoCaj('caj:' + c.id)), t: tp, libre: tp === 'cajita' || tp === 'efectivo' }); });
     var tot = sum(items, function (x) { return x.v; }), libre = sum(items.filter(function (x) { return x.libre; }), function (x) { return x.v; });
-    var bar = items.filter(function (x) { return x.v > 0; }).map(function (x, i) { return '<i style="flex:' + Math.max(1, Math.round(x.v)) + ';background:' + (i === 0 ? 'linear-gradient(90deg,#3FD9B0,#8E6CF7)' : colorTipo(x.t)) + '"></i>'; }).join('');
+    var bar = items.filter(function (x) { return x.v > 0; }).map(function (x, i) { return '<i style="flex:' + Math.max(1, Math.round(x.v)) + ';background:' + (i === 0 ? 'linear-gradient(90deg,#8E6CF7,#B48CFF)' : colorTipo(x.t)) + '"></i>'; }).join('');
     return '<section class="ah-sum"><p class="k">Ahorrado en total</p><p class="v num">' + fmt(tot) + '</p>' + (tot > 0 ? '<div class="ah-bar">' + bar + '</div>' : '') +
-      '<div class="ah-ley">' + items.map(function (x, i) { return '<span><i style="background:' + (i === 0 ? '#5BC9C0' : colorTipo(x.t)) + '"></i>' + esc(x.n) + ' <b class="num">' + fmt(x.v) + '</b></span>'; }).join('') + '</div>' +
+      '<div class="ah-ley">' + items.map(function (x, i) { return '<span><i style="background:' + colorTipo(x.t) + '"></i>' + esc(x.n) + ' <b class="num">' + fmt(x.v) + '</b></span>'; }).join('') + '</div>' +
       (libre < tot ? '<p class="h">Puede sacar ya ' + fmt(libre) + '</p>' : '') + '</section>';
   }
 
@@ -6363,19 +6426,20 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
   function fichaCajita() {
     var ec = estadoCajita(), saldo = ec.saldo, mc = metaColchon(), tz = ec.tasa, ab = !!S.cajAbierta, pct = mc ? Math.min(100, Math.round(saldo / mc * 100)) : 0;
     var gd = ganaDia(saldo, tz), cae = S.cajMoneda && Date.now() - S.cajMoneda < 1500;
-    var h = '<section class="ah-v ah-caj" id="ahCajita"><div class="ah-top"><div><p class="ah-nm">' + esc(nombreAhorro()) + '<b>Fondo</b></p>' +
+    var h = '<section class="ah-v ah-caj" id="ahCajita"><div class="ah-top"><div><p class="ah-nm">' + esc(nombreAhorro()) + (tz ? ' · ' + tasaCajTxt(tz) + ' % E.A.' : '') + '<b>Fondo</b></p>' +
       '<p class="ah-big num" data-ah-saldo="' + saldo + '">' + fmt(saldo) + '</p></div>' +
       '<button type="button" class="ah-cj' + (cae ? ' cae' : '') + '" data-caj-tapa="1" aria-label="' + (ab ? 'Cerrar la cajita' : 'Abrir la cajita: lo ganado y los movimientos') + '">' + cajitaSvg(104, ab) + '<small>' + (ab ? 'toque para cerrar' : 'toque para abrir') + '</small></button>' +
-      (tz ? '<p class="ah-gana"><i></i><span>Hoy va ganando <b class="num" data-ah-hoy="' + gd.toFixed(4) + '">' + hoyGanado(gd) + '</b> · ≈ ' + fmt(gd) + ' al día · ' + tasaCajTxt(tz) + ' % E.A.</span></p>' : '<p class="ah-gana">Sin rendimiento: anote la tasa en Más › Corregir</p>') + '</div>';
+      (tz ? '<p class="ah-gana"><i></i><span>Rinde hoy + <b class="num" data-ah-hoy="' + gd.toFixed(4) + '">' + hoyGanado(gd) + '</b> de ' + fmt(gd) + '</span></p>' : '<p class="ah-gana">Sin rendimiento: anote la tasa en Más › Corregir</p>') + '</div>';
     if (!ab) {
       h += '<div class="ah-meta"><div class="ah-ln"><i style="width:' + pct + '%"></i></div><div class="ah-lt"><span><b>' + pct + ' %</b> de la meta de ' + fmt(mc) + '</span><span>' + (saldo >= mc ? '¡Meta lista!' : 'Faltan ' + fmt(mc - saldo)) + '</span></div></div>';
-      var pj = proyeccionCajita(8);
-      if (pj.length) h += '<div class="ah-plan"><div class="t"><b>Si sigue el plan</b>' + (cajAlDia() ? '<span class="ok">● Al día</span>' : '<span class="av">● Falta marcar el aporte en Pago</span>') + '</div>' + graficoCajita(pj, saldo, mc) + '</div>';
+      h += seccionPlanFondo(saldo, mc);
       if (saldo >= mc) { var sig = escalera().filter(function (x) { return x.id !== 'colchon' && !x.listo; })[0]; h += '<p class="ah-nota">Llegó a la meta. ' + (saldo > mc ? 'Los ' + fmt(saldo - mc) + ' de más van a: ' + esc(sig ? sig.nombre : 'sus planes') + '.' : 'Lo que entre de más va a: ' + esc(sig ? sig.nombre : 'sus planes') + '.') + '</p>'; }
     } else {
       var rm = tz ? crecerT(saldo, 30, tz) - saldo : 0, mv = movsCajDet('cajita').slice(0, 6);
-      h += '<div class="ah-dentro"><p class="cab">Lo que ha ganado</p>' +
-        (ec.desde ? '<div class="f"><span>Rendimientos desde el ' + fCorta(ec.desde) + '</span><b class="up num">+ ' + fmt(ec.rend) + '</b></div>' : '') +
+      var rt = rendTotal('cajita');
+      h += '<div class="ah-dentro"><p class="cab">Rendimientos</p>' +
+        (rt != null ? '<div class="f"><span>Desde que creó la Cajita</span><b class="up num">+ ' + fmt(rt) + '</b></div>' :
+          (ec.desde ? '<div class="f"><span>Desde el ' + fCorta(ec.desde) + '</span><b class="up num">+ ' + fmt(ec.rend) + '</b></div>' : '')) +
         '<div class="f"><span>En un mes, al ritmo de hoy</span><b class="num">≈ ' + fmt(rm) + '</b></div>' +
         '<p class="cab">Últimos movimientos</p>' + (mv.length ? mv.map(filaMov).join('') : '<p class="ah-nota">Todavía no hay movimientos desde el último saldo real.</p>') + '</div>';
     }
@@ -6392,6 +6456,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
       '<p class="hint" style="margin:0">Un mes normal le cuesta ≈ ' + fmt(costoMes(false)) + ': ' + fmt(mc) + ' son ' + mesesTxt(mc / Math.max(1, costoMes(false))) + '.</p></div>';
     else if (pn === 'corregir') panel = '<div class="editor" style="margin:0"><h3 style="margin:0">Corregir con la app de ' + esc(entidadAhorro()) + '</h3><div class="row2"><div><label for="cajReal" class="lbl">Saldo real de hoy</label><input id="cajReal" type="text" inputmode="numeric" placeholder="' + esc(miles(saldoCajita())) + '"></div>' +
       '<div><label for="cajTasa" class="lbl">Tasa (% E.A.)</label><input id="cajTasa" type="text" inputmode="decimal" value="' + esc(tasaCajTxt(tasaCajita())) + '"></div></div>' +
+      '<div><label for="cajRend" class="lbl">Rendimientos totales (opcional)</label><input id="cajRend" type="text" inputmode="decimal" placeholder="' + esc(rendTotal('cajita') != null ? miles(rendTotal('cajita')) : 'Lo que dice «Así ha crecido tu dinero»') + '"></div>' +
       '<p class="hint" style="margin:0">Si solo cambió la tasa (Nu Plus), deje el saldo en blanco: rige desde hoy.</p><div class="botones"><button type="button" class="sec accent" data-cajreal="1">Actualizar</button><button type="button" class="link" data-cajp="cajita|corregir">Cancelar</button></div></div>';
     else if (pn === 'saque') panel = formRetiro();
     return panel ? '<section class="card">' + panel + '</section>' : '';
@@ -6406,7 +6471,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
       var n = Number(cj.aportes) || 0, ap = Number(cj.aporte) || 0, ent = cj.entrega || '';
       var meses = 0; if (cj.desde && ent) { var m = mesDe(cj.desde); while (m <= mesDe(ent) && meses < 60) { meses++; m = addMes(m, 1); } }
       var pctN = meses && ap ? Math.min(100, Math.round(saldo / (meses * ap) * 100)) : 0;
-      linea = '<div class="ah-ln"><i style="width:' + pctN + '%"></i></div><div class="ah-lt"><span>' + (ap ? fmt(ap) + ' al mes' : 'Sin aporte fijo') + (cj.extra ? ' · ' + fmt(cj.extra) + ' de pollas' : '') + '</span><span>' + (ent ? (ent === t ? 'Entrega hoy' : (ent < t ? 'Entregada el ' + fCorta(ent) : 'Entrega el ' + fCorta(ent))) : '') + '</span></div>';
+      linea = '<div class="ah-ln"><i style="width:' + pctN + '%"></i></div><div class="ah-lt"><span>' + (ap ? fmt(ap) + ' al mes' : 'Sin aporte fijo') + (cj.extra ? ' · ' + fmt(cj.extra) + ' de pollas' : '') + '</span><span>' + (ent ? (ent === t ? 'Entrega hoy' : (ent < t ? 'Terminó el ' + fCorta(ent) + ' · falta la entrega' : 'Entrega el ' + fCorta(ent))) : '') + '</span></div>';
       var dl = cj.deuda ? deudaPorId(cj.deuda) : null;
       if (dl && saldoDeuda(dl) > 0) sub = '<div class="ah-cru"><span>Le prestó <b class="num">' + fmt(saldoDeuda(dl)) + '</b> · se cruza en la entrega</span></div>';
       acs = botonCirc('agregar', 'Aporte', 'data-ah-hoja="agregar|' + key + '"', true) + botonCirc('entrega', 'Entrega', 'data-ah-hoja="entrega|' + key + '"') + botonCirc('libreta', 'Libreta', 'data-ah-libreta="' + id + '"', false, S.ahLibreta === cj.id) + botonCirc('mas', 'Más', 'data-ah-mas="' + id + '"', false, S.ahMas === cj.id);
@@ -6453,8 +6518,8 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
   function fichaRespaldo() {
     var r = respaldoCalc(), pr = proteccion(), pct = r.metaMeses ? Math.min(100, Math.round(r.meses / r.metaMeses * 100)) : 0;
     var h = '<section class="ah-v ah-resp"><div class="ah-top2"><div><p class="ah-k">Meses de respaldo</p><p class="ah-big2">' + (r.cP > 0 ? mesesCorto(r.meses) + ' meses' : '—') + '</p></div><span class="ah-pill">Si no entra plata</span></div>' +
-      '<div class="ah-ln"><i style="width:' + pct + '%"></i></div><p class="ah-lt1">Con la meta del fondo: ' + mesesCorto(r.metaMeses) + ' meses · un mes en modo protección ≈ ' + fmt(r.cP) + '</p>' +
-      '<div class="ah-cu"><span><i style="background:#5BC9C0"></i>Cajita · cuenta ya</span><b class="num">' + fmt(r.caj) + '</b></div>';
+      '<div class="ah-ln"><i style="width:' + pct + '%"></i></div><p class="ah-lt1">Con lo que tiene hoy, a ≈ ' + fmt(r.cP) + ' al mes en modo protección. Con la meta: ' + mesesCorto(r.metaMeses) + ' meses.</p>' + duracionFondo() +
+      '<div class="ah-cu"><span><i style="background:#9B4DFF"></i>Cajita · cuenta ya</span><b class="num">' + fmt(r.caj) + '</b></div>';
     ahActivas().forEach(function (c) {
       var tp = tipoAh(c); if (tp === 'cajita') return;
       var v = saldoCaj('caj:' + c.id), cuando = tp === 'efectivo' ? 'cuenta ya' : 'cuenta desde ' + (tp === 'cdt' ? 'que venza' : 'la entrega');
@@ -6484,6 +6549,45 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     el.textContent = hoyGanado(Number(el.getAttribute('data-ah-hoy')) || 0);
   }
   setInterval(tickCajita, 1000);
+
+  /* ---------- 16.3 · Rendimientos desde que creó la Cajita ----------
+     La app solo conoce lo que rindió desde el último saldo real. El total sale del dato del banco (Nu: «Así ha crecido tu
+     dinero») guardado en plan.cajita.rendTotal con su fecha (rendFecha), más lo que la app cuenta desde ese día.
+     Nu suma el rendimiento del día hacia las 2:30 a. m.; la app, a las 12:01: un dato tomado antes de las 3 a. m. es de ayer.
+     Al corregir el saldo, el total se vuelve a anclar solo, para no perder lo ganado antes. */
+  function rendHasta(key, t) {
+    var cj = cfgCaj(key), tz = tasaDeCaj(key), s = Number(cj.saldoBase) || 0, fb = cj.fechaBase || '0000';
+    if (fb === '0000' || t <= fb) return 0;
+    var d = fb, rend = 0;
+    movsCaj(key).filter(function (e) { return e.f <= t; }).map(function (e) { return { f: e.f < d ? d : e.f, v: e.v }; })
+      .sort(function (a, b) { return a.f < b.f ? -1 : (a.f > b.f ? 1 : 0); })
+      .forEach(function (e) { var n = crecerT(s, diasEntre(d, e.f), tz); rend += n - s; s = n + e.v; d = e.f; });
+    var fin = crecerT(s, diasEntre(d, t), tz); rend += fin - s;
+    return rend;
+  }
+  function rendTotal(key) {
+    var cj = cfgCaj(key);
+    if (cj.rendTotal == null || !cj.rendFecha) return null;
+    var f = cj.rendFecha > (cj.fechaBase || '0000') ? cj.rendFecha : (cj.fechaBase || cj.rendFecha);
+    return Math.round(Number(cj.rendTotal) + rendHasta(key, hoy()) - rendHasta(key, f));
+  }
+  function leerDecimal(x) {
+    var s = String(x == null ? '' : x).replace(/[$\s]/g, '');
+    if (!s) return null;
+    if (s.indexOf(',') >= 0) s = s.replace(/\./g, '').replace(',', '.'); else if ((s.match(/\./g) || []).length > 1 || /\.\d{3}$/.test(s)) s = s.replace(/\./g, '');
+    var v = parseFloat(s); return isFinite(v) && v >= 0 ? v : null;
+  }
+  // Antes de que se guarde la corrección (fase de captura): el total queda anclado en el plan que se va a guardar.
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('[data-cajreal]') || !S.plan) return;
+    var el = $('cajRend'), rv = el ? leerDecimal(el.value) : null, v = num(($('cajReal') || {}).value), cj = S.plan.cajita = Object.assign({}, S.plan.cajita || {});
+    var tsRaw = String(($('cajTasa') || {}).value || '').trim(), ts = leerTasa(tsRaw), cambiaTasa = ts != null && Math.abs(ts - tasaCajita()) > 0.001;
+    if (rv != null) {
+      var rf = new Date().getHours() < 3 ? addDias(hoy(), -1) : hoy();
+      if (!v && !cambiaTasa) { e.stopPropagation(); planCon(function (pl) { pl.cajita = Object.assign({}, pl.cajita || {}, { rendTotal: Math.round(rv * 100) / 100, rendFecha: rf }); }); toast('Rendimientos de la Cajita actualizados'); return; }
+      cj.rendTotal = Math.round(rv * 100) / 100; cj.rendFecha = rf;
+    } else if ((v || cambiaTasa) && rendTotal('cajita') != null) { cj.rendTotal = rendTotal('cajita'); cj.rendFecha = hoy(); }
+  }, true);
   /* ===================== 16.2 · Hojas de Ahorro: agregar, retirar, entrega de la natillera y ahorro nuevo ===================== */
   function lugaresBanco() { return lugaresPlata().filter(function (x) { return x.banco; }); }
   function hojaAgregar(key) {
@@ -6552,7 +6656,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
         '<div><label class="lbl" for="nwExtra">Extra (pollas, rifas)</label><input id="nwExtra" type="text" inputmode="numeric" value="' + esc(N.extra || '') + '" placeholder="$ 0"></div></div>' +
         '<label class="lbl">Con el pago del</label><div class="ah-chips iz">' + ['15', '30'].map(function (d) { return '<button type="button" data-ah-ndia="' + d + '" aria-pressed="' + ((N.dia || '30') === d) + '">' + d + '</button>'; }).join('') + '</div>' +
         '<label class="ah-sw"><input type="checkbox" id="nwRitual"' + (N.ritual !== false ? ' checked' : '') + '><span><b>Regla automática</b><small>La cuota sale sola en el ritual de cada pago; el extra cuenta como gasto.</small></span></label></div></div>' +
-        '<div class="ah-paso"><span class="nu">4</span><div><b>Hasta cuándo</b><div class="row2"><div><label class="lbl" for="nwEntrega">Entrega</label><select id="nwEntrega">' + opcMeses(N.entrega || addMes(mesDe(t), 11), 1, 24) + '</select></div>' +
+        '<div class="ah-paso"><span class="nu">4</span><div><b>Hasta cuándo</b><div class="row2"><div><label class="lbl" for="nwEntrega">Entrega</label><select id="nwEntrega">' + opcMeses(N.entrega || addMes(mesDe(t), 11), -1, 26) + '</select></div>' +
         '<div><label class="lbl" for="nwYa">Ya llevo</label><input id="nwYa" type="text" inputmode="numeric" value="' + esc(N.ya || '') + '" placeholder="$ 0"></div></div>' +
         '<label class="lbl" for="nwDeuda">¿Le prestó? (se cruza en la entrega)</label><select id="nwDeuda"><option value="">No me ha prestado</option>' + S.deudas.filter(function (d) { return !d.tarjeta && saldoDeuda(d) > 0; }).map(function (d) { return '<option value="' + esc(d.id) + '"' + (N.deuda === d.id ? ' selected' : '') + '>' + esc(d.nombre) + ' · ' + fmt(saldoDeuda(d)) + '</option>'; }).join('') + '</select></div></div>';
     } else if (tp === 'cdt') {
@@ -6660,7 +6764,8 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     var A = leerAh(), rec = num(A.monto), cj = cajExtra(key.slice(4)), f = hoy(); if (!cj || rec <= 0) { toast('Escriba lo que le reconocieron.'); return; }
     var aporto = Math.max(0, saldoCaj(key)), gan = rec - aporto, dl = cj.deuda ? deudaPorId(cj.deuda) : null, deb = dl ? Math.max(0, saldoDeuda(dl)) : 0, dif = rec - deb;
     if (gan !== 0) guardar('ingresos', nuevoId(), { fecha: f, mes: mesDe(f), monto: gan, tipo: gan > 0 ? 'otro' : 'ajuste', destino: key, concepto: gan > 0 ? 'Ganancia de ' + cj.nombre : 'Descuento de ' + cj.nombre, creado: ahoraISO() });
-    if (dl && deb > 0) guardar('abonos', nuevoId(), { deuda: dl.id, monto: deb, fecha: f, mes: mesDe(f), origen: key, nota: 'Cruce con ' + cj.nombre, creado: ahoraISO() });
+    var fAb = dl && dl.fechaBase && dl.fechaBase >= f ? addDias(dl.fechaBase, 1) : f;
+    if (dl && deb > 0) guardar('abonos', nuevoId(), { deuda: dl.id, monto: deb, fecha: fAb, mes: mesDe(fAb), origen: key, nota: 'Cruce con ' + cj.nombre, creado: ahoraISO() });
     if (dif < 0) { var de = lugarPlata(A.a) || lugaresPlata().filter(function (x) { return !x.nu; })[0]; guardar('ingresos', nuevoId(), { fecha: f, mes: mesDe(f), monto: -dif, tipo: 'mover', origen: de.v, destino: key, concepto: 'Diferencia del cruce con ' + cj.nombre, creado: ahoraISO() }); }
     else if (dif > 0) { var a = lugarPlata(A.a) || lugarPlata('cajita'); guardar('ingresos', nuevoId(), { fecha: f, mes: mesDe(f), monto: dif, tipo: 'mover', origen: key, destino: a.v, concepto: 'Entrega de ' + cj.nombre, creado: ahoraISO() }); }
     planCon(function (pl) {
@@ -6702,16 +6807,6 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     S.abonos.forEach(function (a) { if (a.origen === key && despuesDeBase(a.fecha, a.creado, cj)) out.push({ f: a.fecha, v: -(Number(a.monto) || 0) }); });
     S.retiros.forEach(function (r) { if ((r.cajita || '') === rid && despuesDeBase(r.fecha, r.creado, cj)) out.push({ f: r.fecha, v: -(Number(r.monto) || 0) }); });
     return out;
-  }
-  /* El efectivo guardado y la natillera no son de Nu: moverlos no cobra 4x1000. */
-  function lugaresPlata() {
-    var pa = catPorAsignar(), l = [];
-    if (pa) l.push({ v: 'bol:' + pa.id, n: 'Disponible ' + (banco() || 'del banco'), sub: pa.nombre, s: porRepartirHoy(), banco: true });
-    apartadosVisibles().forEach(function (c) { l.push({ v: 'bol:' + c.id, n: 'Bolsillo ' + c.nombre, s: saldoApartado(c), banco: true }); });
-    l.push({ v: 'cajita', n: nombreAhorro(), s: saldoCajita(), nu: true });
-    cajitasExtra().forEach(function (c) { if (c.cerrada) return; var tp = c.tipo || 'cajita'; l.push({ v: 'caj:' + c.id, n: c.nombre, s: saldoCaj('caj:' + c.id), nu: tp === 'cajita' || tp === 'cdt', ah: tp }); });
-    l.push({ v: 'efectivo', n: 'Efectivo', s: saldoHoy().efectivo, efe: true });
-    return l;
   }
   /* ===================== 16.2 · Ajustes en dos grupos y Mi plan con su flujo ===================== */
   function renderSeguridad() {
@@ -6784,14 +6879,64 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     S.mpAntes = null; var el = $('mpGuardado'); if (el) el.hidden = true;
     renderAjustes(); toast('Listo: volvió a como estaba.');
   }
+  /* ===================== 16.3 · Bolsas editables =====================
+     En Ajustes › Mi plan › Lo que guardo, cada bolsillo deja cambiar su meta (cuánto, para cuándo y para qué), hasta qué
+     mes va (después no recibe más plata; si le queda saldo sigue a la vista hasta que lo mueva) y quitar los montos
+     especiales por mes. Desde Plata, cada bolsillo tiene "Editar" que abre esa fila. */
+  function activaEn(c, mes) { return !(c.soloMeses && c.soloMeses.length && c.soloMeses.indexOf(mes) < 0) && !(c.hasta && mes > c.hasta); }
+  function apartadosVisibles() {
+    var mes = mesDe(hoy());
+    return (S.cats || []).filter(esApartado).filter(function (c) {
+      if (c.anual) return provisionesMes(c.id, mes) > 0 || planL('anuales').some(function (a) { return (a.bolsillo || 'gastos-anio') === c.id; }) || Math.round(saldoApartado(c)) !== 0;
+      return activo(c) && ((tipoDe(c) === 'fondo' && !(c.hasta && mes > c.hasta)) || activaEn(c, mes)) || Math.round(saldoApartado(c)) !== 0;
+    });
+  }
+  function resumenPorMes(c) {
+    var ks = Object.keys(c.porMes || {}).sort(), out = [], i = 0;
+    while (i < ks.length) {
+      var j = i, v = Number(c.porMes[ks[i]]) || 0;
+      while (j + 1 < ks.length && Number(c.porMes[ks[j + 1]]) === v && ks[j + 1] === addMes(ks[j], 1)) j++;
+      var m = function (k) { return mesLabel(k).slice(0, 3).toLowerCase(); };
+      out.push((i === j ? m(ks[i]) : m(ks[i]) + '–' + m(ks[j])) + ' ' + fmt(v));
+      i = j + 1;
+    }
+    return out.join(' · ');
+  }
+  function camposBolsa(c, i) {
+    var mt = c.meta || {};
+    return '<label class="mini">Meta<input type="text" id="bc-mm-' + i + '" class="e-meta-m" inputmode="numeric" value="' + (mt.monto ? miles(mt.monto) : '') + '" placeholder="Sin meta"></label>' +
+      '<label class="mini">Para cuándo<input type="date" id="bc-mf-' + i + '" class="e-meta-f" value="' + esc(mt.fecha || '') + '"></label>' +
+      '<label class="mini ancho">Para qué<input type="text" id="bc-mt-' + i + '" class="e-meta-t" maxlength="60" value="' + esc(mt.texto || '') + '" placeholder="Opcional"></label>' +
+      '<label class="mini">Hasta<select id="bc-h-' + i + '" class="e-hasta-c">' + opcMesAj(c.hasta, 'Sin fin') + '</select></label>' +
+      (c.porMes && Object.keys(c.porMes).length ? '<p class="mini hint ancho">Montos especiales: ' + esc(resumenPorMes(c)) + '. Mandan sobre "Al mes".</p><label class="chk ancho"><input type="checkbox" class="e-pormes-quitar"> Quitar los montos especiales</label>' : '');
+  }
+  function leerCamposBolsa(f, c, prev) {
+    var emm = f.querySelector('.e-meta-m'); if (!emm) return;
+    var mm = num(emm.value), mf = (f.querySelector('.e-meta-f') || {}).value || '', mt = String((f.querySelector('.e-meta-t') || {}).value || '').trim();
+    if (mm) { c.meta = Object.assign({}, prev.meta || {}, { monto: mm }); if (mf) c.meta.fecha = mf; else delete c.meta.fecha; if (mt) c.meta.texto = mt; else delete c.meta.texto; }
+    else delete c.meta;
+    var eh = (f.querySelector('.e-hasta-c') || {}).value || ''; if (eh) c.hasta = eh; else delete c.hasta;
+    var pq = f.querySelector('.e-pormes-quitar'); if (pq && pq.checked) delete c.porMes;
+  }
+  // Abrir Mi plan en la fila de un bolsillo.
+  function editarBolsa(id) {
+    irA('ajustes'); S.ajVista = 'plan'; S.abiertos['cp-gua'] = true; renderAjustes(); render(); window.scrollTo(0, 0);
+    setTimeout(function () { var d = document.querySelector('#edGuarda .ed-fila[data-id="' + id + '"]'); if (d) { d.open = true; d.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }, 80);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-editar-bolsa]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation(); editarBolsa(b.getAttribute('data-editar-bolsa'));
+  }, true);
   /* ===================== v16 · Cajita: la gráfica de "Si sigue el plan de pagos" =====================
      Cómo iría la Cajita quincena a quincena si sigue el plan: la línea menta con su área, la meta punteada, el cero y el
      punto de hoy. Las cifras respetan el ojo (modo discreto). La tabla de siempre queda debajo. */
-  function graficoCajita(pj, saldo, meta) {
+  function graficoCajita(pj, saldo, meta, o) {
+    o = o || {};
     var P = [{ f: hoy(), v: saldo, hoy: true }].concat(pj.map(function (x) { return { f: x.fecha, v: x.saldo }; }));
+    var E = o.esc ? [saldo].concat(o.esc.map(function (x) { return x.saldo; })) : null;
     if (P.length < 2) return '';
-    var W = 340, H = 190, x0 = 8, x1 = W - 8, top = 18, bot = H - 28, vals = P.map(function (p) { return p.v; });
-    var max = Math.max.apply(null, vals.concat([meta || 0])) * 1.06, min = Math.min(0, Math.min.apply(null, vals)) * 1.08;
+    var W = 340, H = 190, x0 = 8, x1 = W - 8, top = 18, bot = H - 28, vals = P.map(function (p) { return p.v; }), todos = E ? vals.concat(E) : vals;
+    var max = Math.max.apply(null, todos.concat([meta || 0])) * 1.06, min = Math.min(0, Math.min.apply(null, todos)) * 1.08;
     if (max <= min) max = min + 1;
     var X = function (i) { return x0 + i * (x1 - x0) / (P.length - 1); }, Y = function (v) { return top + (max - v) / (max - min) * (bot - top); };
     var pts = P.map(function (p, i) { return [X(i), Y(p.v)]; });
@@ -6802,7 +6947,9 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
       '<defs><linearGradient id="gCaj" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="g1"/><stop offset="1" class="g2"/></linearGradient></defs>';
     if (meta && meta <= max) h += '<line x1="' + x0 + '" y1="' + Y(meta).toFixed(1) + '" x2="' + x1 + '" y2="' + Y(meta).toFixed(1) + '" class="meta"/>' + txt(x1, Y(meta) + (Y(meta) - top < 14 ? 14 : -6), 'Meta ' + fmt(meta), 'end', 'k');
     h += '<line x1="' + x0 + '" y1="' + y0.toFixed(1) + '" x2="' + x1 + '" y2="' + y0.toFixed(1) + '" class="cero"/>' +
-      '<path d="' + area + '" fill="url(#gCaj)"/><path d="' + linea + '" class="ln"/>';
+      '<path d="' + area + '" fill="url(#gCaj)"/><path d="' + linea + '" class="ln"/>'
+    // El escenario (16.3): la misma escala, punteado y sin área; termina con su cifra.
+    if (E) { var pe = E.map(function (v, i) { return [X(i), Y(v)]; }); h += '<path d="' + pe.map(function (q, i) { return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' ') + '" class="esc"/>'; var qe = pe[pe.length - 1]; h += '<circle cx="' + qe[0].toFixed(1) + '" cy="' + qe[1].toFixed(1) + '" r="4" class="pesc"/>'; }
     // Puntos: hoy, el más alto y el último (en coral si queda en rojo).
     var iMax = vals.indexOf(Math.max.apply(null, vals)), last = P.length - 1, marca = [0];
     if (iMax !== 0 && iMax !== last) marca.push(iMax); marca.push(last);
@@ -6821,7 +6968,8 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     var ult = P[P.length - 1];
     var nota = cruza ? 'Con el plan como va, la Cajita quedaría en rojo el ' + fCorta(cruza.f) + ': faltaría plata que hoy no está en el plan.' :
       (llega ? 'Con el plan, llega a la meta el ' + fCorta(llega.f) + (meta && ult.v < meta ? ' y después baja: el ' + fCorta(ult.f) + ' quedaría en ' + fmt(ult.v) + '.' : '.') : 'Así iría la Cajita con cada pago del plan.');
-    return h + '<p class="cc-gcaj-nota">' + esc(nota) + '</p>';
+    if (o.nota != null) nota = o.nota;
+    return h + (E ? '<p class="cc-gcaj-ley"><span><i></i>Plan (confirmado)</span><span><i class="e"></i>' + esc(o.ley || 'Escenario') + '</span></p>' : '') + (nota ? '<p class="cc-gcaj-nota">' + esc(nota) + '</p>' : '');
   }
   /* ===================== v16 · Metas › Deudas: las tarjetas como plásticos =====================
      Dos tarjetas completas, una debajo de otra, con sus colores reales. Al tocarla gira: al frente el disponible y si está
@@ -7243,6 +7391,58 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     return '<div class="asa"></div><div class="h1">Primeros pasos<button type="button" class="cc-cerrar" data-cc-cerrar="1" aria-label="Cerrar">' + svg('cerrar', 16) + '</button></div>' +
       sec.map(function (x) { return '<div class="ah-ayu"><b>' + esc(x[0]) + '</b><p>' + esc(x[1]) + '</p></div>'; }).join('');
   }
+  /* ===================== 16.3 · Deudas pagadas: salen de la lista y quedan en un historial plegado =====================
+     Una deuda (que no sea tarjeta) con saldo en $ 0 deja de ocupar una ficha: pasa a "Pagadas · N" al final de Deudas.
+     Abierto, cada una muestra su último pago y un "Quitar" con la misma confirmación de siempre. Las tarjetas son
+     rotativas: en $ 0 siguen en su lista. (Redefine renderMetas de zz_metas.js: si se cambia allá, pasarlo aquí.) */
+  function deudaPagada(d) { return !d.tarjeta && saldoDeuda(d) <= 0; }
+  function ultimoPagoDeuda(d) {
+    var l = estadoDeuda(d).pagos;
+    if (l.length) { var u = l[l.length - 1]; return 'Último pago el ' + fCortaA(u.fecha) + ' · ' + fmt(u.monto); }
+    return d.fechaBase ? 'En $ 0 desde el ' + fCortaA(d.fechaBase) : 'Sin pagos registrados';
+  }
+  function fCortaA(f) { return fCorta(f) + (f.slice(0, 4) !== hoy().slice(0, 4) ? ' ' + f.slice(0, 4) : ''); }
+  function bloquePagadas(l) {
+    if (!l.length) return '';
+    var conf = l.some(function (d) { return S.confirmDeuda === d.id; }), ab = !!S.abiertos.pagadas || conf;
+    var nombres = l.map(function (d) { return d.nombre; }), sub = nombres.length > 2 ? nombres.slice(0, 2).join(', ') + ' y ' + (nombres.length - 2) + ' más' : nombres.join(' y ');
+    var h = '<button type="button" class="fila-card pg-cab" data-abre-toggle="pagadas" aria-expanded="' + ab + '">' + svg('check', 22) +
+      '<span><b>Pagadas · ' + l.length + '</b><small>' + esc(sub) + '</small></span><span class="f">' + (ab ? '⌃' : '›') + '</span></button>';
+    if (!ab) return h;
+    h += '<section class="pg-lista">' + l.map(function (d) {
+      var id = esc(d.id);
+      return '<div class="pg-fila"><span class="pg-ic">' + svg('check', 16) + '</span><span class="pg-t"><b>' + esc(d.nombre) + '</b><small>' + esc(ultimoPagoDeuda(d)) + '</small></span>' +
+        (S.confirmDeuda === d.id ? '' : '<button type="button" class="pg-q" data-deuda-quitar="' + id + '">Quitar</button>') + '</div>' +
+        (S.confirmDeuda === d.id ? panelQuitar(d) : '');
+    }).join('') + '</section>';
+    return h;
+  }
+  function renderMetas() {
+    var box = $('metasBody'), vista = S.metasVista === 'deudas' || S.metasVista === 'planes' ? S.metasVista : 'ahorro', html = '';
+    document.querySelectorAll('[data-metasvista]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-metasvista') === vista)); });
+    if (vista === 'ahorro') html = vistaAhorro();
+    else if (vista === 'planes') html = vistaPlanes();
+    else {
+      var activas = S.deudas.filter(function (d) { return saldoDeuda(d) > 0; });
+      var totalD = sum(S.deudas, function (d) { return Math.max(0, saldoDeuda(d)); }), cuotas = sum(activas, function (d) { return d.tarjeta && diaCorte(d) ? cuotaDe(d) : (Number(d.cuota) || 0); });
+      var intMes = sum(activas, function (d) { return interesDeuda(d, saldoDeuda(d)).v; });
+      html += '<section class="resumen"><div class="hero-top"><p class="eyebrow">Debe en total</p>' + infoBtn('deudas', true) + '</div><p class="big num">' + fmt(totalD) + '</p>' +
+        '<div class="mini2"><div><span>' + svg('calendario', 15) + 'Cuotas del mes</span><b>' + fmt(cuotas) + '</b></div><div><span>' + svg('grafico', 15) + 'Intereses al mes</span><b>≈ ' + fmt(intMes) + '</b></div></div>' +
+        infoTxt('deudas', 'Cada tarjeta suma sus compras y suscripciones, y en cada corte los intereses y el manejo; resta los pagos. Después de cada corte, Extracto deja el saldo igual al del banco.') + '</section>';
+      var dTc = S.deudas.filter(function (d) { return !!d.tarjeta; }), dOt = S.deudas.filter(function (d) { return !d.tarjeta && !deudaPagada(d); }), dPg = S.deudas.filter(deudaPagada);
+      if (!S.deudas.length) html += '<p class="vacio">No tiene deudas registradas.</p>';
+      if (dTc.length) html += '<p class="grupo-tit">Tarjetas de crédito</p>' + dTc.map(tarjetaDeuda).join('');
+      if (dOt.length) html += '<p class="grupo-tit">Otras deudas</p>' + dOt.map(fichaOtraDeuda).join('');
+      html += bloquePagadas(dPg);
+      html += S.nuevaDeuda ? formNuevaDeuda() : '<button type="button" class="agregar" data-deuda-nueva="1">' + svg('mas', 18) + 'Nueva deuda</button>';
+      var sus = planL('suscripciones').filter(function (x) { return x.activa !== false; }), ab = !!S.abiertos.susGen || (S.editSus && S.susDonde === 'general') || String(S.confirmSus || '').indexOf('general|') === 0;
+      html += '<button type="button" class="fila-card" data-abre-toggle="susGen" aria-expanded="' + ab + '">' + svg('play', 22) + '<span><b>Suscripciones</b><small>' + sus.length + ' · ' + fmt(sum(sus, function (x) { return precioSus(x, hoy()); })) + ' al mes</small></span><span class="f">' + (ab ? '⌃' : '›') + '</span></button>';
+      if (ab) html += tarjetaSuscripciones();
+      var deben = totalMeDeben();
+      if (deben) html += '<button type="button" class="fila-card" data-ir-plata="1">' + svg('personas', 22) + '<span><b>Le deben</b><small>Ver en Plata</small></span><span class="f num">' + fmt(deben) + ' ›</span></button>';
+    }
+    setHTML(box, html);
+  }
   /* ===================== v16 · Pago y Cajita sin anillos =====================
      El ritual: arriba lo que queda por repartir en grande y, si falta algo, cuál es el paso que falta. La Cajita: el saldo
      en grande y una barra hacia la meta. */
@@ -7278,6 +7478,19 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
   function exentaBanco() { var a = (S.plan && S.plan.app) || {}; return a.exenta !== false; }
   function entidadNu() { return entidadAhorro() || 'Nu'; }
   function totalTiene() { var sh = saldoHoy(); return sh.total + saldoCajita() + saldoCajitasExtra(); }
+  /* 16.3 · La Cajita es morada en toda la app. En Nu van solo las Cajitas y los CDT; la natillera y el efectivo guardado
+     son ahorro por fuera del banco: tienen su propia cuenta en Plata y no se suman a la Cajita en Hoy. */
+  var MORADO = '#9B4DFF';
+  function esNuTipo(c) { var tp = c.tipo || 'cajita'; return tp === 'cajita' || tp === 'cdt'; }
+  function saldoNuExtra() { return sum(cajitasExtra().filter(esNuTipo), function (c) { return saldoCaj('caj:' + c.id); }); }
+  function icoTipo(tp, s) { return tp === 'cajita' || !tp ? icoC('cajita', MORADO, s) : '<span class="cc-ic" style="--c:' + esc(vivo(colorTipo(tp))) + '">' + icoAh(tp, s || 19) + '</span>'; }
+  function subTipo(cj) {
+    var tp = cj.tipo || 'cajita';
+    if (tp === 'natillera') return 'Natillera · ' + (cj.entrega ? (cj.entrega < hoy() ? 'falta la entrega' : 'se entrega el ' + fCorta(cj.entrega)) : 'sin fecha de entrega');
+    if (tp === 'efectivo') return 'Efectivo guardado';
+    if (tp === 'cdt') return 'CDT' + (cj.vence ? ' · vence el ' + fCorta(cj.vence) : '');
+    return Number(cj.meta) ? 'Meta ' + fmt(cj.meta) : 'Cajita';
+  }
   function filaCta(punto, nombre, sub, v, attr) {
     return '<button type="button" class="cc-fc" ' + (attr || '') + '><span class="pt" style="background:' + punto + '"></span><span class="t">' + esc(nombre) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span><span class="v">' + (v == null ? '' : fmt(v)) + '</span></button>';
   }
@@ -7286,14 +7499,17 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     if (!cont) { cont = document.createElement('div'); cont.id = 'ccCuentas'; cont.className = 'tab'; $('meDeben').parentNode.insertBefore(cont, $('meDeben')); }
     var sh = saldoHoy(), nb = banco() || 'Banco', uc = ultimoCuadreDoc(), cuad = uc ? 'Cuadrado el ' + fCorta(uc.fecha) : 'Sin cuadrar todavía';
     var ok = function (c) { return uc ? '#3DDC97' : '#FFC84A'; };
-    var h = '<section class="cc-cuenta"><div class="cc-cab">' + icoC('banco', '#FDDA24') + '<span class="t"><b>' + esc(nb) + '</b><small>Ahorros' + (exentaBanco() ? ' · cuenta exenta del 4x1000' : '') + '</small></span><span class="v">' + fmt(sh.banco) + '</span></div>' +
+    var h = '<section class="cc-cuenta"><div class="cc-cab">' + icoC('banco', '#FDDA24') + '<span class="t"><b>' + esc(nb) + '</b><small>' + (exentaBanco() ? 'Exenta del 4x1000' : 'Ahorros') + '</small></span><span class="v">' + fmt(sh.banco) + '</span></div>' +
       filaCta(ok(), 'Disponible', cuad, sh.disponible, 'data-dd-donde="1" data-ir-hoy="1"') +
-      sh.aps.map(function (c) { var v = saldoApartado(c); return filaCta(vivo(estiloCat(c).c), 'Bolsillo ' + c.nombre, v < 0 && tipoDe(c) === 'fondo' ? 'Le deben' : (c.meta && Number(c.meta.monto) ? 'Meta ' + fmt(c.meta.monto) : ''), v, 'data-cc-mover="bol:' + esc(c.id) + '"'); }).join('') + '</section>';
+      sh.aps.map(function (c) { var v = saldoApartado(c), mes = mesDe(hoy()), sub = v < 0 && tipoDe(c) === 'fondo' ? 'Le deben' : (c.hasta && mes > c.hasta ? 'Cerrado: mueva lo que queda' : (c.meta && Number(c.meta.monto) ? 'Meta ' + fmt(c.meta.monto) + (c.meta.fecha ? ' · ' + fCorta(c.meta.fecha) : '') : (c.hasta ? 'Hasta ' + mesLabel(c.hasta).toLowerCase() : ''))); return '<div class="cc-fc-ed">' + filaCta(vivo(estiloCat(c).c), 'Bolsillo ' + c.nombre, sub, v, 'data-cc-mover="bol:' + esc(c.id) + '"') + '<button type="button" class="cc-ed" data-editar-bolsa="' + esc(c.id) + '" aria-label="Editar ' + esc(c.nombre) + '">' + svg('lapiz', 16) + '</button></div>'; }).join('') + '</section>';
     var ec = estadoCajita(), tz = tasaCajita();
-    h += '<section class="cc-cuenta"><div class="cc-cab">' + icoC('cajita', '#9B4DFF') + '<span class="t"><b>' + esc(entidadNu()) + '</b><small>Cajita · cobra 4x1000 al sacar</small></span><span class="v">' + fmt(saldoCajita() + saldoCajitasExtra()) + '</span></div>' +
-      filaCta('#5FE0B0', nombreAhorro(), (tz ? tasaCajTxt(tz) + ' % E.A.' : 'Sin rendimiento') + (ec.desde ? ' · corregida el ' + fCorta(ec.desde) : ''), saldoCajita(), 'data-ir="metas"') +
-      cajitasExtra().map(function (cj) { return filaCta('#5FE0B0', cj.nombre, 'Cajita', saldoCaj('caj:' + cj.id), 'data-ir="metas"'); }).join('') +
+    h += '<section class="cc-cuenta"><div class="cc-cab">' + icoC('cajita', '#9B4DFF') + '<span class="t"><b>' + esc(entidadNu()) + '</b><small>Cobra 4x1000 al sacar</small></span><span class="v">' + fmt(saldoCajita() + saldoNuExtra()) + '</span></div>' +
+      filaCta(MORADO, nombreAhorro(), (tz ? tasaCajTxt(tz) + ' % E.A.' : 'Sin rendimiento') + (ec.desde ? ' · corregida el ' + fCorta(ec.desde) : ''), saldoCajita(), 'data-ir="metas"') +
+      cajitasExtra().filter(esNuTipo).map(function (cj) { return filaCta(MORADO, cj.nombre, subTipo(cj), saldoCaj('caj:' + cj.id), 'data-ir="metas"'); }).join('') +
       filaCta('rgba(238,243,255,.35)', 'Cuenta ' + entidadNu(), 'De paso: la plata solo pasa por ahí', null, 'disabled') + '</section>';
+    cajitasExtra().filter(function (c) { return !esNuTipo(c); }).forEach(function (cj) {
+      h += '<section class="cc-cuenta"><div class="cc-cab" data-ir="metas" style="cursor:pointer">' + icoTipo(cj.tipo) + '<span class="t"><b>' + esc(cj.nombre) + '</b><small>' + esc(subTipo(cj)) + '</small></span><span class="v">' + fmt(saldoCaj('caj:' + cj.id)) + '</span></div></section>';
+    });
     var be = baseEfectivo();
     h += '<section class="cc-cuenta"><div class="cc-cab" data-dd-donde="1" data-ir-hoy="1" style="cursor:pointer">' + icoC('billete', '#A6E36B') + '<span class="t"><b>Efectivo</b><small>' + (be ? 'Contado el ' + fCorta(be.fechaBase) : 'Sin contar todavía') + '</small></span><span class="v">' + fmt(sh.efectivo) + '</span></div></section>';
     h += '<button type="button" class="cc-fila-ver" data-abrir-cuadre="1" style="margin-top:0">' + svg('cuadre', 18) + ' Cuadrar cada cuenta con el banco ›</button>';
@@ -7315,7 +7531,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     if (pa) l.push({ v: 'bol:' + pa.id, n: 'Disponible ' + (banco() || 'del banco'), sub: pa.nombre, s: porRepartirHoy(), banco: true });
     apartadosVisibles().forEach(function (c) { l.push({ v: 'bol:' + c.id, n: 'Bolsillo ' + c.nombre, s: saldoApartado(c), banco: true }); });
     l.push({ v: 'cajita', n: nombreAhorro(), s: saldoCajita(), nu: true });
-    cajitasExtra().forEach(function (c) { l.push({ v: 'caj:' + c.id, n: c.nombre, s: saldoCaj('caj:' + c.id), nu: true }); });
+    cajitasExtra().forEach(function (c) { var tp = c.tipo || 'cajita'; l.push({ v: 'caj:' + c.id, n: c.nombre, s: saldoCaj('caj:' + c.id), nu: tp === 'cajita' || tp === 'cdt', ah: tp }); });
     l.push({ v: 'efectivo', n: 'Efectivo', s: saldoHoy().efectivo, efe: true });
     return l;
   }
@@ -7409,8 +7625,8 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
       (e.diaPago ? '<p class="aviso">Hoy es día de pago. Si ya le entró la plata, haga primero el ritual en Pago y vuelva al cuadre; si todavía no entra, siga normal.</p>' : avisoPagoCerca()) +
       cajaCuadre('cq-dispo', 'banco', '#FDDA24', 'Disponible ' + nb, shC.disponible) +
       vis.map(function (c) { return cajaCuadre('cq-ap-' + c.id, estiloCat(c).i, vivo(estiloCat(c).c), 'Bolsillo ' + c.nombre, saldoApartado(c)); }).join('') +
-      cajaCuadre('cq-cajita', 'cajita', '#5FE0B0', nombreAhorro(), saldoCajita()) +
-      cajitasExtra().map(function (c) { return cajaCuadre('cq-caj-' + c.id, 'cajita', '#5FE0B0', c.nombre, saldoCaj('caj:' + c.id)); }).join('') +
+      cajaCuadre('cq-cajita', 'cajita', MORADO, nombreAhorro(), saldoCajita()) +
+      cajitasExtra().filter(function (c) { var tp = c.tipo || 'cajita'; return tp === 'cajita' || tp === 'cdt'; }).map(function (c) { return cajaCuadre('cq-caj-' + c.id, 'cajita', MORADO, c.nombre, saldoCaj('caj:' + c.id)); }).join('') +
       cajaCuadre('cq-efectivo', 'billete', '#A6E36B', 'Efectivo', shC.efectivo);
     if (e.pendientes.length) {
       h += '<h3 style="margin:6px 2px 0">¿Ya hizo esto de la quincena?</h3><p class="hint" style="margin:0">Mientras no lo marque, la app cuenta esa plata como si siguiera en el disponible.</p>' +
@@ -7424,6 +7640,125 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     var b = $('cuadreRes'); if (b) b.innerHTML = resultadoCuadre();
     document.querySelectorAll('#cuadre input[data-app]').forEach(function (i) { var d = $('dif-' + i.id); if (d) d.innerHTML = difCuadre(i.id, Number(i.getAttribute('data-app')) || 0); });
   }
+  /* ===================== 16.3 · Proyección del fondo con los pies en la tierra =====================
+     La línea del plan solo cuenta plata confirmada (lo que está en Mi plan). Encima, dos cosas:
+     · Hasta cuándo alcanza: si no entra nada, la fecha en que el fondo ya no cubre la quincena, gastando como hoy y
+       con el modo protección desde que deje de entrar plata.
+     · ¿Y si arranca el…?: un escenario que el usuario escoge (no se guarda ni se suma al plan). Usa el contrato de
+       referencia (el último de Coordinación del plan), proporcional a los días del primer pago, y le resta su PILA.
+       La línea del escenario va punteada; la del plan no cambia. */
+  var ESC_FECHAS = [['22 ene', '-01-22'], ['15 feb', '-02-15'], ['1 mar', '-03-01'], ['1 abr', '-04-01']];
+  function contratoRef() {
+    var l = planL('ingresos').filter(function (i) { return /coordinaci/i.test(i.nombre || ''); });
+    var q = l.filter(function (i) { return String(i.dia) === '15'; }).sort(function (a, b) { return String(b.hasta || '').localeCompare(String(a.hasta || '')); })[0] || l[0];
+    if (!q) return null;
+    var pila = planL('fijos').filter(function (f) { return /pila/i.test(f.id + ' ' + (f.nombre || '')) && /coordinaci/i.test(f.nombre || ''); })[0];
+    return { nombre: String(q.nombre || 'Coordinación'), quincena: Number(q.monto) || 0, pila: pila ? Number(pila.monto) || 0 : 0 };
+  }
+  function anioEsc() { var t = hoy(); return String(Number(t.slice(0, 4)) + (t.slice(5, 7) >= '06' ? 1 : 0)); }
+  /* Lo que entraría en el pago q si el contrato arranca el día "ini": días trabajados de esa quincena (mes de 30 días). */
+  function ingEsc(ref, ini, q) {
+    var mes = q.mesPago, a = q.tipo === '15' ? 1 : 16, b = q.tipo === '15' ? 15 : 30;
+    if (mes < ini.slice(0, 7)) return 0;
+    var d0 = mes === ini.slice(0, 7) ? Math.min(30, +ini.slice(8)) : 1;
+    var dias = Math.max(0, b - Math.max(a, d0) + 1);
+    return Math.round(ref.quincena * dias / 15);
+  }
+  /* La PILA del contrato: se paga el 15 de cada mes trabajado, salvo los meses en que el plan ya trae una PILA. */
+  function pilaEsc(ref, ini, q) {
+    if (q.tipo !== '15' || !ref.pila || q.mesPago < ini.slice(0, 7)) return 0;
+    var ya = planL('fijos').some(function (f) { return /pila/i.test(f.id + ' ' + (f.nombre || '')) && String(f.dia) === '15' && activoItem(f, q.mesPago); });
+    return ya ? 0 : ref.pila;
+  }
+  /* El fondo quincena a quincena. esc = { ref, ini } o null; protDesde = fecha desde la que se simula el modo protección. */
+  function proyFondo(n, sc, protDesde) {
+    var pr0 = S.plan ? S.plan.proteccion : null, r = reparto(), meta = metaColchon(), out = [];
+    if (protDesde && S.plan) S.plan.proteccion = Object.assign({}, pr0 || {}, { activo: true, desde: protDesde });
+    try {
+      var s = saldoCajita(), q = periodoDe(hoy()), ini = inicioApp(), d = hoy();
+      for (var k = 0; k < 80 && out.length < n; k++, q = perSig(q)) {
+        if (q.inicio < ini) continue;
+        var mc = marca(q.inicio, 'cajita');
+        if (mc && mc.hecho) continue;
+        var it = itemsPago(q), v = (mc && mc.monto != null) ? Number(mc.monto) : it.cajDef, entra = it.tIng;
+        if (sc) { var e = ingEsc(sc.ref, sc.ini, q); v += e - pilaEsc(sc.ref, sc.ini, q); entra += e; }
+        if (q.inicio > d) { s = crecer(s, diasEntre(d, q.inicio)); d = q.inicio; }
+        s = Math.round(s + v);
+        // Con el fondo lleno, desde la fase 2 lo de más sigue la escalera (Amex, ICETEX…): el fondo no pasa de la meta.
+        var sobra = 0;
+        if (sc && meta && s > meta && q.inicio >= (r.fase2 || '')) { sobra = s - meta; s = meta; }
+        out.push({ fecha: q.inicio, aporte: v, saldo: s, entra: entra, sobra: sobra });
+      }
+    } finally { if (S.plan) S.plan.proteccion = pr0; }
+    return out;
+  }
+  /* La última fecha de pago en que el fondo todavía cubre la quincena (null si alcanza todo el horizonte). */
+  function alcanzaHasta(l) {
+    for (var i = 0; i < l.length; i++) if (l[i].saldo < 0) return i ? l[i - 1].fecha : hoy();
+    return null;
+  }
+  function aguanta() {
+    var N = 36, base = proyFondo(N), sin = null;
+    for (var i = 0; i < base.length; i++) if (!base[i].entra) { sin = base[i].fecha; break; }
+    var prot = sin ? proyFondo(N, null, sin) : base;
+    return { normal: alcanzaHasta(base), prot: alcanzaHasta(prot), sin: sin, horizonte: base.length ? base[base.length - 1].fecha : hoy() };
+  }
+  // Sin el año, salvo que la fecha quede a más de 11 meses (así no se confunde con la de este año).
+  function fMes(f) { var d = parseF(f); return d.getDate() + ' ' + MESES[d.getMonth()].slice(0, 3) + (diasEntre(hoy(), f) > 330 ? ' ' + f.slice(0, 4) : ''); }
+  /* La sección "Si sigue el plan" de la ficha del fondo. */
+  function seccionPlanFondo(saldo, mc) {
+    var N = 12, base = proyFondo(N);
+    if (!base.length) return '';
+    var ref = contratoRef(), sel = S.escFondo || '', sc = null, lEsc = null;
+    if (sel && ref) { sc = { ref: ref, ini: anioEsc() + sel }; lEsc = proyFondo(N, sc); }
+    var ag = aguanta(), nota;
+    if (lEsc) {
+      var minV = Infinity, minF = '', vuelve = '', amex = '', rojo = '';
+      lEsc.forEach(function (x) {
+        if (x.saldo < minV) { minV = x.saldo; minF = x.fecha; }
+        if (!rojo && x.saldo < 0) rojo = x.fecha;
+        if (!amex && x.sobra > 0) amex = x.fecha;
+      });
+      for (var j = 0; j < lEsc.length; j++) if (lEsc[j].fecha > minF && mc && lEsc[j].saldo >= mc) { vuelve = lEsc[j].fecha; break; }
+      var cab = 'Si arranca el ' + fMes(sc.ini) + ': ', fin = lEsc[lEsc.length - 1];
+      nota = rojo ? cab + 'no alcanza; el fondo quedaría en rojo el ' + fMes(rojo) + '.' :
+        cab + 'baja hasta ' + fmt(minV) + ' (' + fMes(minF) + ')' + (vuelve ? ' y vuelve a la meta el ' + fMes(vuelve) + (amex ? '; de ahí, lo de más va a ' + siguientePaso() : '') + '.' : (fin.saldo > minV ? ' y el ' + fMes(fin.fecha) + ' va en ' + fmt(fin.saldo) + '.' : '.'));
+    } else nota = '';
+    var h = '<div class="ah-plan"><div class="t"><b>Si sigue el plan</b>' + (cajAlDia() ? '<span class="ok">● Al día</span>' : '<span class="av">● Falta marcar el aporte en Pago</span>') + '</div>' +
+      graficoCajita(base, saldo, mc, { esc: lEsc, nota: nota, ley: ref && ref.pila ? 'Escenario (con PILA)' : 'Escenario' });
+    if (ref) h += '<div class="pf-esc"><p>¿Y si el contrato arranca el…?</p><div class="pf-chips">' + ESC_FECHAS.map(function (x) {
+      return '<button type="button" class="pf-chip" data-esc-fondo="' + x[1] + '" aria-pressed="' + (sel === x[1]) + '">' + x[0] + '</button>';
+    }).join('') + '</div></div>';
+    return h + '</div>';
+  }
+  function mesesHorizonte(ag) { return Math.round(diasEntre(hoy(), ag.horizonte) / 30) + ' meses'; }
+  function siguientePaso() { var sig = escalera().filter(function (x) { return x.id !== 'colchon' && !x.listo; })[0]; return sig ? String(sig.nombre).replace(/^Tarjeta\s+/i, 'la ') : 'sus planes'; }
+  /* Para la ficha de Meses de respaldo: con lo que ya está en el plan, hasta cuándo alcanza el fondo. */
+  function duracionFondo() {
+    var ag = aguanta(); if (!ag.sin) return '';
+    var f = function (x) { return x ? 'hasta el ' + fMes(x) : 'más de ' + mesesHorizonte(ag); };
+    return '<p class="pf-tit">Con lo que ya está en el plan, le alcanza:</p><div class="pf-dur"><div><span>Gastando como hoy</span><b>' + f(ag.normal) + '</b></div><div><span>En modo protección</span><b>' + f(ag.prot) + '</b></div></div>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-esc-fondo]'); if (!b) return;
+    var v = b.getAttribute('data-esc-fondo'); S.escFondo = S.escFondo === v ? '' : v;
+    var y = window.scrollY; render(); window.scrollTo(0, y);
+  });
+
+  /* 16.3 · Cifras grandes simétricas: todas parten del mismo tamaño y, si una no cabe en el ancho, se achica solo esa. */
+  function ajustarCifras() {
+    document.querySelectorAll('.cc-big').forEach(function (el) {
+      el.style.fontSize = '';
+      if (!el.clientWidth || el.scrollWidth <= el.clientWidth + 1) return;
+      var fs = parseFloat(getComputedStyle(el).fontSize);
+      el.style.fontSize = Math.floor(fs * el.clientWidth / el.scrollWidth * 0.98) + 'px';
+    });
+  }
+  (function () {
+    var pend = false;
+    new MutationObserver(function () { if (pend) return; pend = true; requestAnimationFrame(function () { pend = false; ajustarCifras(); }); }).observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('resize', ajustarCifras);
+  })();
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
   }
