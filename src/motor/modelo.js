@@ -506,6 +506,10 @@
     return out.sort(function (a, b) { return a.fecha < b.fecha ? -1 : 1; });
   }
   /* Suscripciones: precio según la fecha (promos que suben) y cobros automáticos a la tarjeta. */
+  /* 17.2 · En modo protección se pausan las suscripciones que no son esenciales (plan.proteccion.pausarSus): desde el día
+     en que se activa, la app deja de contarlas en la tarjeta y en lo que viene (y avisa que hay que cancelarlas en cada app). */
+  function susPausada(x, f) { var pr = proteccion(); return !!(pr.activo && pr.desde && f >= pr.desde && (pr.pausarSus || []).indexOf(x.id) >= 0); }
+  function susAPausar() { var ids = proteccion().pausarSus || []; return planL('suscripciones').filter(function (x) { return x.activa !== false && ids.indexOf(x.id) >= 0; }); }
   function precioSus(x, f) { return x.sube && Number(x.sube.monto) && x.sube.fecha && f >= x.sube.fecha ? Number(x.sube.monto) : (Number(x.monto) || 0); }
   function cobrosSus(medioId, desde, hasta) {
     var out = [];
@@ -514,7 +518,7 @@
       var ini = x.desde && x.desde > desde ? x.desde : desde;
       for (var mes = mesDe(ini), n = 0; n < 72; n++, mes = addMes(mes, 1)) {
         var f = fechaDia(mes, Number(x.dia)); if (f > hasta) break;
-        if (f > desde && f >= (x.desde || '0000')) out.push({ fecha: f, monto: precioSus(x, f), sus: x });
+        if (f > desde && f >= (x.desde || '0000') && !susPausada(x, f)) out.push({ fecha: f, monto: precioSus(x, f), sus: x });
       }
     });
     return out;

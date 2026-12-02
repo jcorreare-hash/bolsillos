@@ -1,6 +1,6 @@
 /* Cuentas Claras: guarda la app en el celular para que abra sin señal.
    Los datos nunca pasan por aquí: van directo a la hoja de Google. */
-const VERSION = 'cuentas-claras-v17-1';
+const VERSION = 'cuentas-claras-v17-2';
 const ARCHIVOS = [
   './',
   './index.html',
@@ -15,8 +15,7 @@ const ARCHIVOS = [
 ];
 
 self.addEventListener('install', (e) => {
-  // El cielo de noche se guarda aparte: si falta, la app se instala igual (la noche queda negra, sin nebulosa).
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS).then(() => c.add('./fondos/noche.webp').catch(() => {}))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {

@@ -236,6 +236,7 @@
       var k = donde + '|' + x.id, de = ' data-donde="' + esc(donde) + '"';
       var acc = S.confirmSus === k ? '<span class="hint">¿Quitarla?</span><button type="button" class="link peligro" data-sus-quitar-si="' + esc(x.id) + '">Sí, quitar</button><button type="button" class="link" data-sus-no="1">No</button>' : '<button type="button" class="link" data-sus-editar="' + esc(x.id) + '"' + de + '>Editar</button><button type="button" class="link" data-sus-quitar="' + esc(x.id) + '"' + de + '>Quitar</button>';
       var promo = (x.desde && x.desde > t0 ? ' · empieza el ' + fCorta(x.desde) : '') + (x.sube && Number(x.sube.monto) && t0 < x.sube.fecha ? ' · sube a ' + fmt(x.sube.monto) + ' el ' + fCorta(x.sube.fecha) : '');
+      if ((proteccion().pausarSus || []).indexOf(x.id) >= 0) promo += susPausada(x, t0) ? ' · pausada (modo protección)' : ' · se pausa en modo protección';
       return '<div class="item"><span><b>' + esc(x.nombre) + '</b><br><small>Cada ' + (Number(x.dia) || '—') + (donde === 'general' ? ' · ' + esc(medio(x.medio).nombre) : '') + promo + '</small></span><b class="num">' + fmt(precioSus(x, t0)) + '</b><span class="acc">' + acc + '</span></div>';
     }).join('') : '<p class="vacio">' + (donde === 'general' ? 'No tiene suscripciones registradas.' : 'Ninguna en esta tarjeta.') + '</p>';
   }

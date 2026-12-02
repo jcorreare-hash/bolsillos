@@ -42,7 +42,8 @@
     var h = '<section class="ah-v ah-oro" id="plan-' + id + '"><div class="ah-top2"><div class="e-min-width-0"><p class="ah-nm">Plan<b>' + esc(pl.nombre) + '</b></p><span class="ah-est esp">' + (antes.length ? '⏳ ' : '★ ') + esc(empieza) + '</span></div><span class="ah-foto">' + icoPlan(pl) + '</span></div>' +
       '<p class="ah-big2 num">' + fmt(a.ahorrado) + ' <small>de ' + fmt(a.necesita) + '</small></p><div class="ah-ln"><i style="width:' + a.pct + '%"></i></div>' +
       '<p class="ah-lt1">Cuesta ' + fmt(a.total) + (a.abono ? ' · ' + esc(pl.abonoTexto ? 'la ' + pl.abonoTexto.replace(/^la\s+/i, '') + ' aporta ' : 'ya tiene ') + fmt(a.abono) : '') + (a.conCaj ? ' · se ahorra en ' + esc(nombreCaj(a.dest)) : '') + '</p>';
-    if (a.falta > 0) {
+    if (a.falta > 0 && !S.abiertos['sim-' + pl.id]) h += '<button type="button" class="ah-sim-btn" data-abre-toggle="sim-' + id + '" aria-expanded="false"><span>¿Cuánto aportar al mes?</span><small>' + (meses ? meses + ' meses con ' + fmt(ap) + ' ›' : '›') + '</small></button>';
+    else if (a.falta > 0) {
       h += '<div class="ah-sim"><div class="t"><span>Si le aporta al mes</span><b class="num" id="simV-' + id + '">' + fmt(ap) + '</b></div>' +
         '<input type="range" class="ah-range" min="100000" max="' + maxA + '" step="100000" value="' + ap + '" data-plan-aporte="' + id + '" aria-label="Aporte al mes">' +
         '<p class="res" id="simR-' + id + '">La tendría en <b>' + meses + ' ' + (meses === 1 ? 'mes' : 'meses') + '</b>' + (antes.length ? ' desde que empiece' : '') + '</p>' +

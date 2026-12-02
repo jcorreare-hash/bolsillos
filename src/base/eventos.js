@@ -292,7 +292,8 @@
   });
   $('formPrestamo').addEventListener('click', function (e) { var b = e.target.closest('[data-prestipo]'); if (!b) return; S.presTipo = b.getAttribute('data-prestipo'); render(); });
   $('formPrestamo').addEventListener('input', function () { actualizarCostoPres(); });
-  $('meDeben').addEventListener('click', function (e) { var b = e.target.closest('[data-debenvista]'); if (!b) return; S.debenVista = b.getAttribute('data-debenvista'); render(); });
+  /* 17.2 · Escucha en toda la página: Le deben ahora también vive en una fila de Plata. */
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-debenvista]'); if (!b) return; S.debenVista = b.getAttribute('data-debenvista'); render(); });
   $('formPrestamo').addEventListener('submit', function (e) {
     e.preventDefault();
     if (S.puenteV < 2) { toast('Primero actualice el puente de su hoja.'); return; }
@@ -346,7 +347,9 @@
   /* Metas */
   function leerRetiro() { if ($('rtMonto')) S.retiroDraft = { monto: $('rtMonto').value, fecha: $('rtFecha').value, motivo: $('rtMotivo').value }; }
   function planCon(cambio) { var pl = clone(S.plan || {}); cambio(pl); guardar('config', 'plan', pl); }
-  $('metasBody').addEventListener('click', function (e) {
+  /* 17.1.2 · Los botones de ahorro, deudas, suscripciones y fechas responden donde estén: en Metas y también en Plata,
+     adonde pasaron las deudas en la 17.1 (antes solo escuchaba Metas y en Plata no respondían). */
+  function clicMetas(e) {
     var t = e.target, b;
     /* Gastos del año */
     if (t.closest('[data-anual-nuevo]')) { S.editAnual = 'nuevo'; render(); setTimeout(function () { var i = $('anNombre'); if (i) i.focus(); }, 50); return; }
@@ -633,7 +636,8 @@
       toast('Deuda actualizada'); return;
     }
     if ((b = t.closest('[data-deuda-quitar-si]'))) { cerrarPanelesDeuda(); borrar('deudas', b.getAttribute('data-deuda-quitar-si')); toast('Deuda quitada de la lista'); }
-  });
+  }
+  $('metasBody').addEventListener('click', clicMetas);
 
   /* Los desplegables recuerdan si están abiertos aunque la pantalla se vuelva a dibujar. */
   document.addEventListener('toggle', function (e) {
@@ -655,7 +659,8 @@
     }
   });
 
-  $('mesSeg').addEventListener('click', function (e) { var b = e.target.closest('[data-mesvista]'); if (!b) return; S.mesVista = b.getAttribute('data-mesvista'); render(); });
+  /* 17.2 · Escucha en toda la página: "Renta ›" y "‹ Mes" están dentro de Mes, no en las pestañas de arriba. */
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-mesvista]'); if (!b) return; S.mesVista = b.getAttribute('data-mesvista'); render(); });
   $('mesBody').addEventListener('click', function (e) { var b = e.target.closest('[data-renta-excel]'); if (b) excelRenta(b.getAttribute('data-renta-excel')); });
   $('metasBody').addEventListener('click', function (e) { var b = e.target.closest('[data-metas-ir]'); if (!b) return; S.metasVista = b.getAttribute('data-metas-ir'); render(); window.scrollTo(0, 0); });
   $('metasSeg').addEventListener('click', function (e) { var b = e.target.closest('[data-metasvista]'); if (!b) return; S.metasVista = b.getAttribute('data-metasvista'); render(); window.scrollTo(0, 0); });

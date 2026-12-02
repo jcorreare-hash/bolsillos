@@ -86,7 +86,7 @@
   /* El pago de un extracto: el real si ya lo revisó; si no, el calculado. */
   var MEMO = {};
   function montoExtracto(d, e) {
-    var key = 'me|' + d.id + '|' + e.corte + '|' + e.k; if (MEMO[key]) return MEMO[key];
+    var pr = proteccion(), key = 'me|' + d.id + '|' + e.corte + '|' + e.k + (pr.activo ? '|p' + pr.desde + (pr.pausarSus || []).join(',') : ''); if (MEMO[key]) return MEMO[key]; // 17.2: el modo protección cambia las suscripciones
     var r, manejo = Number(d.manejo) || 0;
     if (e.k === 0 && ((d.revisado || '') >= e.corte || (d.fechaBase || '') >= e.corte || d.cuotasCorte === e.corte) && Number(d.cuota)) r = { v: Number(d.cuota), real: true };
     else if (tieneCuotas(d)) {

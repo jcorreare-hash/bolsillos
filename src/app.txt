@@ -14,6 +14,7 @@ motor/conectar.js
 pantallas/primera-vez.js
 base/eventos.js
 componentes/conducta.js
+componentes/plegables.js
 componentes/escudo-y-mas.js
 seguridad/faceid.js
 base/arranque.js

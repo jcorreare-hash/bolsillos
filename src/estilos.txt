@@ -13,4 +13,5 @@ estilos/pago-cajita.css
 estilos/metas.css
 estilos/grafica-cajita.css
 estilos/mes.css
+estilos/plegables.css
 estilos/utilidades.css

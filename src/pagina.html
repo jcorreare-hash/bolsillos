@@ -51,6 +51,18 @@ window.ccPonerCielo = function () {
   for (var i = 0; i < 38; i++) { var x = rnd() * 390, y = rnd() * 360, o = 0.15 + rnd() * 0.5, z = rnd() < 0.15 ? 1.6 : 1; h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + z + '" fill="#fff" opacity="' + o.toFixed(2) + '"/>'; }
   var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 380">' + h + '</svg>';
   document.documentElement.style.setProperty('--estrellas', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+  // 17.2 · Noche: una capa de estrellas quietas (muchas y pequeñas) y otra de estrellas vivas (pocas y brillantes) que titilan.
+  var capa = function (sem, n, w, al, r0, r1, o0, o1, brillo) {
+    var q = sem, r2 = function () { q = (q * 9301 + 49297) % 233280; return q / 233280; }, out = '';
+    for (var j = 0; j < n; j++) {
+      var x = (r2() * w).toFixed(1), y = (r2() * al).toFixed(1), r = r0 + r2() * (r1 - r0), o = o0 + r2() * (o1 - o0), t = r2(), c = t < 0.2 ? '#D4E2FF' : (t > 0.86 ? '#FFEBC9' : '#FFFFFF');
+      if (brillo) out += '<circle cx="' + x + '" cy="' + y + '" r="' + (r * 2.3).toFixed(1) + '" fill="' + c + '" opacity="' + (o * 0.12).toFixed(2) + '"/>';
+      out += '<circle cx="' + x + '" cy="' + y + '" r="' + r.toFixed(2) + '" fill="' + c + '" opacity="' + o.toFixed(2) + '"/>';
+    }
+    return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + al + '">' + out + '</svg>') + '")';
+  };
+  document.documentElement.style.setProperty('--estrellas-fijas', capa(11, 120, 400, 400, 0.45, 1.15, 0.35, 0.9, false));
+  document.documentElement.style.setProperty('--estrellas-vivas', capa(23, 14, 300, 320, 0.9, 1.5, 0.85, 1, true));
   window.ccPonerCielo();
 })();
 </script>

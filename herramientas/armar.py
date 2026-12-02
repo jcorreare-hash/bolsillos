@@ -92,7 +92,6 @@ def armar():
     shutil.copy(os.path.join(RAIZ, 'manifest.webmanifest'), DIST)
     shutil.copytree(os.path.join(RAIZ, 'icons'), os.path.join(DIST, 'icons'))
     shutil.copytree(os.path.join(RAIZ, 'fonts'), os.path.join(DIST, 'fonts'))
-    shutil.copytree(os.path.join(RAIZ, 'fondos'), os.path.join(DIST, 'fondos'))  # 17.1: el cielo de noche
     # Para la revisión automática: el JavaScript principal tal como corre.
     escribir(os.path.join(DIST, 'app.js'), '(function () {\n  \'use strict\';\n' + js + '})();\n')
     print('dist/ armado: index.html de %d KB%s' % (len(html.encode('utf-8')) // 1024, ' · versión ' + version if version else ''))

@@ -1,0 +1,51 @@
+/* v17.2 (propuesta) · Listas agrupadas que se abren (como Ajustes del iPhone) y carruseles (como Wallet) */
+.pl-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 18px 4px 8px; }
+.pl-cab h2 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+.pl-cab span, .pl-cab .link { color: var(--muted); font-size: 0.86rem; font-weight: 700; }
+.pl-lista { background: var(--surface); border-radius: 22px; margin: 0 0 14px; overflow: hidden; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.pl-item + .pl-item { border-top: 1px solid var(--line); }
+.pl-fila { all: unset; box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 12px; align-items: center; width: 100%; padding: 12px 14px; cursor: pointer; color: var(--ink); }
+.pl-fila:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 16px; }
+.pl-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: color-mix(in srgb, var(--c) 20%, transparent); color: var(--c); }
+.pl-t { min-width: 0; }
+.pl-t b { display: block; font-weight: 700; font-size: 0.98rem; }
+.pl-t small { display: block; color: var(--muted); font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-v { font-family: var(--font-num); font-weight: 700; white-space: nowrap; }
+.pl-ch { color: var(--muted); font-size: 1.25rem; line-height: 1; transition: transform 0.2s; }
+.pl-item.abierto .pl-ch { transform: rotate(90deg); }
+.pl-cuerpo { padding: 0 14px 14px; }
+/* Lo de adentro no repite títulos ni fondos: ya están en la fila */
+.pl-cuerpo .ah-v, .pl-cuerpo section.card, .pl-cuerpo .cc-cuenta, .pl-cuerpo .mp-deseos { background: none !important; box-shadow: none !important; border: 0 !important; margin: 0 !important; padding-left: 0 !important; padding-right: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.pl-cuerpo .ah-v::before, .pl-cuerpo .ah-v::after { display: none; }
+.pl-cuerpo .ah-tt, .pl-cuerpo .ah-sub, .pl-cuerpo .ah-resp .ah-top2, .pl-cuerpo .mp-deseos > h3, .pl-cuerpo .ah-add .t, .pl-cuerpo .ah-add .s, .pl-cuerpo .sec-head { display: none; }
+.pl-cuerpo .cc-cuenta .cc-cab { display: none; }
+/* Carrusel */
+.carr { margin: 0 -16px 16px; }
+.carr-pista { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 16px; scrollbar-width: none; align-items: stretch; }
+.carr-pista::-webkit-scrollbar { display: none; }
+.carr-slide { flex: 0 0 calc(100% - 24px); scroll-snap-align: center; min-width: 0; display: flex; flex-direction: column; }
+.carr-slide > section.card { flex: 1; margin-bottom: 0; }
+.carr[data-carr="tc"] .carr-pista { align-items: flex-start; }
+.carr-slide > section, .carr-slide > .tc-wrap { margin-bottom: 0; }
+.carr-puntos { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+.carr-puntos i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.28); transition: width 0.2s, background 0.2s; }
+.carr-puntos i.on { width: 18px; background: var(--ink); }
+:root:not([data-cielo]) .carr-puntos i { background: rgba(0, 0, 0, 0.2); }
+/* Plata: las tres cuentas como baldosas debajo del total */
+.cc-ctas3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 2px; }
+.cc-ctas3 button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 2px; padding: 10px 10px 9px; border-radius: 16px; background: rgba(255, 255, 255, 0.07); min-width: 0; }
+.cc-ctas3 button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.16); }
+.cc-ctas3 small { display: flex; align-items: center; gap: 5px; font-size: 0.72rem; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-ctas3 small i { width: 7px; height: 7px; border-radius: 4px; flex: none; }
+.cc-ctas3 b { font-family: var(--font-num); font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-cta-det { margin: 10px 0 0; }
+/* Mes: categorías sin gasto, plegadas */
+.cat-mas { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; width: 100%; padding: 10px 2px 2px; color: var(--muted); font-weight: 700; font-size: 0.88rem; }
+/* Plan: el simulador se abre a pedido */
+.ah-sim-btn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 10px; padding: 11px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.07); font-weight: 700; font-size: 0.88rem; }
+.ah-sim-btn small { color: var(--muted); font-weight: 700; }
+.sd-fin-btn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; width: 100%; margin-top: 12px; padding: 10px 0 0; border-top: 1px solid var(--line); font-weight: 700; font-size: 0.88rem; color: var(--muted); }
+/* Cielo claro (día y sol): las baldosas y botones suaves con sombra de tinta en vez de blanco */
+:root[data-luz="clara"] .cc-ctas3 button, :root[data-luz="clara"] .ah-sim-btn { background: rgba(10, 30, 60, 0.06); }
+:root[data-luz="clara"] .cc-ctas3 button[aria-pressed="true"] { background: rgba(10, 30, 60, 0.12); }
+:root[data-luz="clara"] .carr-puntos i { background: rgba(10, 30, 60, 0.2); }

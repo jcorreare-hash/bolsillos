@@ -2,7 +2,7 @@
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-DI0pgoiGuzw8H52LxQyL6LnICEBcx9OuwJ4PYcyqIz0=' 'sha256-UKExom3a9ZX2Ag4jjulYtC66Xk4tg4H55VEGAGTomng='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-roWBHh9EL2PwDsbtsJbzenNc9HePunAD680WYO9n32A=' 'sha256-BF988CAu27U7iIJx+rEfMbtoXAGg75+HeN7QjY3nxUk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cuentas Claras</title>
 <meta name="description" content="Sus finanzas al día: gastos por quincena, ingresos, lo que le deben, el ritual de pago, el colchón y las deudas.">
@@ -51,6 +51,18 @@ window.ccPonerCielo = function () {
   for (var i = 0; i < 38; i++) { var x = rnd() * 390, y = rnd() * 360, o = 0.15 + rnd() * 0.5, z = rnd() < 0.15 ? 1.6 : 1; h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + z + '" fill="#fff" opacity="' + o.toFixed(2) + '"/>'; }
   var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 380">' + h + '</svg>';
   document.documentElement.style.setProperty('--estrellas', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+  // 17.2 · Noche: una capa de estrellas quietas (muchas y pequeñas) y otra de estrellas vivas (pocas y brillantes) que titilan.
+  var capa = function (sem, n, w, al, r0, r1, o0, o1, brillo) {
+    var q = sem, r2 = function () { q = (q * 9301 + 49297) % 233280; return q / 233280; }, out = '';
+    for (var j = 0; j < n; j++) {
+      var x = (r2() * w).toFixed(1), y = (r2() * al).toFixed(1), r = r0 + r2() * (r1 - r0), o = o0 + r2() * (o1 - o0), t = r2(), c = t < 0.2 ? '#D4E2FF' : (t > 0.86 ? '#FFEBC9' : '#FFFFFF');
+      if (brillo) out += '<circle cx="' + x + '" cy="' + y + '" r="' + (r * 2.3).toFixed(1) + '" fill="' + c + '" opacity="' + (o * 0.12).toFixed(2) + '"/>';
+      out += '<circle cx="' + x + '" cy="' + y + '" r="' + r.toFixed(2) + '" fill="' + c + '" opacity="' + o.toFixed(2) + '"/>';
+    }
+    return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + al + '">' + out + '</svg>') + '")';
+  };
+  document.documentElement.style.setProperty('--estrellas-fijas', capa(11, 120, 400, 400, 0.45, 1.15, 0.35, 0.9, false));
+  document.documentElement.style.setProperty('--estrellas-vivas', capa(23, 14, 300, 320, 0.9, 1.5, 0.85, 1, true));
   window.ccPonerCielo();
 })();
 </script>
@@ -942,18 +954,18 @@ body.discreto input[inputmode="numeric"]:not(:focus) { -webkit-text-security: di
 :root[data-cielo] .switch.on { background: var(--ok); }
 
 
-/* v17.1 · Noche: negro de universo con nebulosa (fondos/noche.webp, hecho con herramientas/cielo-noche.py).
-   El vidrio de las tarjetas pasa a neutro para que el color de la nebulosa se asome por detrás. */
+/* 17.2 · Noche "Medianoche violeta": negro arriba y un resplandor violeta abajo (el "atardecer" de la noche), con el mismo
+   estilo de los otros cielos (degradado + brillo). Estrellas en dos capas: las quietas van en el cielo y las vivas titilan. */
 :root[data-cielo="noche"] {
-  --bg: #000; --surface: rgba(30, 26, 44, 0.5); --surface-2: rgba(46, 40, 66, 0.64); --surf-solida: #17141F;
-  --tab-bg: rgba(20, 17, 28, 0.76); --hero-bg: rgba(30, 26, 44, 0.5);
-  --hoja-bg: linear-gradient(180deg, #1B1726 0%, #110E18 55%, #09080D 100%);
-  --cielo-fondo: url("fondos/noche.webp") center top / cover no-repeat, #000;
+  --bg: #000; --surface: rgba(28, 22, 58, 0.55); --surface-2: rgba(44, 36, 86, 0.7); --surf-solida: #1A1538;
+  --tab-bg: rgba(20, 16, 44, 0.84); --hero-bg: rgba(28, 22, 58, 0.55);
+  --hoja-bg: linear-gradient(180deg, #1E1840 0%, #120E2A 55%, #0A0818 100%);
+  --cielo-fondo: var(--estrellas-fijas, none) top center / 400px 400px repeat, radial-gradient(130% 30% at 50% 108%, rgba(124, 92, 255, 0.6) 0%, rgba(124, 92, 255, 0) 70%), linear-gradient(180deg, #000 0%, #05040F 30%, #0D0A2A 56%, #1E1554 80%, #3A2682 100%);
 }
-/* Unas pocas estrellas encima, que titilan lento; quietas si el iPhone tiene «Reducir movimiento». */
-:root[data-cielo="noche"] body::after { opacity: 0.85; height: 100vh; background: var(--estrellas, none) top center / 390px 380px repeat; animation: cc-titilar 5s ease-in-out infinite alternate; }
-@keyframes cc-titilar { from { opacity: 0.2; } to { opacity: 0.85; } }
-@media (prefers-reduced-motion: reduce) { :root[data-cielo="noche"] body::after { animation: none; opacity: 0.55; } }
+:root[data-cielo="noche"] body::after { opacity: 1; height: 100vh; background: var(--estrellas-vivas, none) 40px 30px / 300px 320px repeat; animation: cc-titilar 3.6s ease-in-out infinite alternate; }
+@keyframes cc-titilar { from { opacity: 0.25; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { :root[data-cielo="noche"] body::after { animation: none; opacity: 0.8; } }
+:root[data-cielo="noche"] .cc-escudo { background: rgba(30, 24, 64, 0.72); }
 /* ---------- Encabezado: periodo a la izquierda, ojo y ajustes a la derecha; debajo, el saludo ---------- */
 :root[data-cielo] .app { gap: 16px; padding-top: calc(env(safe-area-inset-top, 0px) + 10px); padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 :root[data-cielo] .top { display: grid; grid-template-columns: auto 1fr auto auto; grid-template-rows: auto auto; align-items: center; gap: 0 8px; }
@@ -1863,6 +1875,57 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
 .mes-regla p { margin: 4px 0 0; }
 .mes-regla label { display: grid; gap: 4px; margin-top: 8px; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
 .mes-regla input { height: 42px; border: 0; border-radius: 12px; padding: 0 12px; background: rgba(255, 255, 255, 0.08); color: var(--ink); font: inherit; }
+/* v17.2 (propuesta) · Listas agrupadas que se abren (como Ajustes del iPhone) y carruseles (como Wallet) */
+.pl-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 18px 4px 8px; }
+.pl-cab h2 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+.pl-cab span, .pl-cab .link { color: var(--muted); font-size: 0.86rem; font-weight: 700; }
+.pl-lista { background: var(--surface); border-radius: 22px; margin: 0 0 14px; overflow: hidden; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.pl-item + .pl-item { border-top: 1px solid var(--line); }
+.pl-fila { all: unset; box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 12px; align-items: center; width: 100%; padding: 12px 14px; cursor: pointer; color: var(--ink); }
+.pl-fila:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 16px; }
+.pl-ic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: color-mix(in srgb, var(--c) 20%, transparent); color: var(--c); }
+.pl-t { min-width: 0; }
+.pl-t b { display: block; font-weight: 700; font-size: 0.98rem; }
+.pl-t small { display: block; color: var(--muted); font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-v { font-family: var(--font-num); font-weight: 700; white-space: nowrap; }
+.pl-ch { color: var(--muted); font-size: 1.25rem; line-height: 1; transition: transform 0.2s; }
+.pl-item.abierto .pl-ch { transform: rotate(90deg); }
+.pl-cuerpo { padding: 0 14px 14px; }
+/* Lo de adentro no repite títulos ni fondos: ya están en la fila */
+.pl-cuerpo .ah-v, .pl-cuerpo section.card, .pl-cuerpo .cc-cuenta, .pl-cuerpo .mp-deseos { background: none !important; box-shadow: none !important; border: 0 !important; margin: 0 !important; padding-left: 0 !important; padding-right: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.pl-cuerpo .ah-v::before, .pl-cuerpo .ah-v::after { display: none; }
+.pl-cuerpo .ah-tt, .pl-cuerpo .ah-sub, .pl-cuerpo .ah-resp .ah-top2, .pl-cuerpo .mp-deseos > h3, .pl-cuerpo .ah-add .t, .pl-cuerpo .ah-add .s, .pl-cuerpo .sec-head { display: none; }
+.pl-cuerpo .cc-cuenta .cc-cab { display: none; }
+/* Carrusel */
+.carr { margin: 0 -16px 16px; }
+.carr-pista { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 16px; scrollbar-width: none; align-items: stretch; }
+.carr-pista::-webkit-scrollbar { display: none; }
+.carr-slide { flex: 0 0 calc(100% - 24px); scroll-snap-align: center; min-width: 0; display: flex; flex-direction: column; }
+.carr-slide > section.card { flex: 1; margin-bottom: 0; }
+.carr[data-carr="tc"] .carr-pista { align-items: flex-start; }
+.carr-slide > section, .carr-slide > .tc-wrap { margin-bottom: 0; }
+.carr-puntos { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+.carr-puntos i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.28); transition: width 0.2s, background 0.2s; }
+.carr-puntos i.on { width: 18px; background: var(--ink); }
+:root:not([data-cielo]) .carr-puntos i { background: rgba(0, 0, 0, 0.2); }
+/* Plata: las tres cuentas como baldosas debajo del total */
+.cc-ctas3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 2px; }
+.cc-ctas3 button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 2px; padding: 10px 10px 9px; border-radius: 16px; background: rgba(255, 255, 255, 0.07); min-width: 0; }
+.cc-ctas3 button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.16); }
+.cc-ctas3 small { display: flex; align-items: center; gap: 5px; font-size: 0.72rem; color: var(--muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-ctas3 small i { width: 7px; height: 7px; border-radius: 4px; flex: none; }
+.cc-ctas3 b { font-family: var(--font-num); font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-cta-det { margin: 10px 0 0; }
+/* Mes: categorías sin gasto, plegadas */
+.cat-mas { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; width: 100%; padding: 10px 2px 2px; color: var(--muted); font-weight: 700; font-size: 0.88rem; }
+/* Plan: el simulador se abre a pedido */
+.ah-sim-btn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 10px; padding: 11px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.07); font-weight: 700; font-size: 0.88rem; }
+.ah-sim-btn small { color: var(--muted); font-weight: 700; }
+.sd-fin-btn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; width: 100%; margin-top: 12px; padding: 10px 0 0; border-top: 1px solid var(--line); font-weight: 700; font-size: 0.88rem; color: var(--muted); }
+/* Cielo claro (día y sol): las baldosas y botones suaves con sombra de tinta en vez de blanco */
+:root[data-luz="clara"] .cc-ctas3 button, :root[data-luz="clara"] .ah-sim-btn { background: rgba(10, 30, 60, 0.06); }
+:root[data-luz="clara"] .cc-ctas3 button[aria-pressed="true"] { background: rgba(10, 30, 60, 0.12); }
+:root[data-luz="clara"] .carr-puntos i { background: rgba(10, 30, 60, 0.2); }
 /* Utilidades del sistema de diseño: los ajustes de espacio y alineación que antes iban en línea. */
 .e-align-items-center { align-items:center !important; }
 .e-align-items-end { align-items:end !important; }
@@ -2236,7 +2299,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
   function tarjetas() { return MEDIOS.filter(function (m) { return m.tarjeta; }); }
   var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-  var VERSION_APP = '17.1';
+  var VERSION_APP = '17.2';
   var TABS = ['hoy', 'plata', 'pago', 'metas', 'mes', 'ajustes'];
   var COLECCIONES = ['gastos', 'ingresos', 'dias', 'deudas', 'pagos', 'config', 'prestamos', 'abonos', 'cuadres', 'retiros'];
   var LS = { conn: 'bolsillos.conexion', datos: 'bolsillos.datos', cola: 'bolsillos.cola', sync: 'bolsillos.sync', navegador: 'bolsillos.navegador', puente: 'bolsillos.puente', discreto: 'bolsillos.discreto', bloqueo: 'bolsillos.bloqueo', cubrir: 'bolsillos.cubrir' };
@@ -3100,6 +3163,10 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     return out.sort(function (a, b) { return a.fecha < b.fecha ? -1 : 1; });
   }
   /* Suscripciones: precio según la fecha (promos que suben) y cobros automáticos a la tarjeta. */
+  /* 17.2 · En modo protección se pausan las suscripciones que no son esenciales (plan.proteccion.pausarSus): desde el día
+     en que se activa, la app deja de contarlas en la tarjeta y en lo que viene (y avisa que hay que cancelarlas en cada app). */
+  function susPausada(x, f) { var pr = proteccion(); return !!(pr.activo && pr.desde && f >= pr.desde && (pr.pausarSus || []).indexOf(x.id) >= 0); }
+  function susAPausar() { var ids = proteccion().pausarSus || []; return planL('suscripciones').filter(function (x) { return x.activa !== false && ids.indexOf(x.id) >= 0; }); }
   function precioSus(x, f) { return x.sube && Number(x.sube.monto) && x.sube.fecha && f >= x.sube.fecha ? Number(x.sube.monto) : (Number(x.monto) || 0); }
   function cobrosSus(medioId, desde, hasta) {
     var out = [];
@@ -3108,7 +3175,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
       var ini = x.desde && x.desde > desde ? x.desde : desde;
       for (var mes = mesDe(ini), n = 0; n < 72; n++, mes = addMes(mes, 1)) {
         var f = fechaDia(mes, Number(x.dia)); if (f > hasta) break;
-        if (f > desde && f >= (x.desde || '0000')) out.push({ fecha: f, monto: precioSus(x, f), sus: x });
+        if (f > desde && f >= (x.desde || '0000') && !susPausada(x, f)) out.push({ fecha: f, monto: precioSus(x, f), sus: x });
       }
     });
     return out;
@@ -3534,7 +3601,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
   /* El pago de un extracto: el real si ya lo revisó; si no, el calculado. */
   var MEMO = {};
   function montoExtracto(d, e) {
-    var key = 'me|' + d.id + '|' + e.corte + '|' + e.k; if (MEMO[key]) return MEMO[key];
+    var pr = proteccion(), key = 'me|' + d.id + '|' + e.corte + '|' + e.k + (pr.activo ? '|p' + pr.desde + (pr.pausarSus || []).join(',') : ''); if (MEMO[key]) return MEMO[key]; // 17.2: el modo protección cambia las suscripciones
     var r, manejo = Number(d.manejo) || 0;
     if (e.k === 0 && ((d.revisado || '') >= e.corte || (d.fechaBase || '') >= e.corte || d.cuotasCorte === e.corte) && Number(d.cuota)) r = { v: Number(d.cuota), real: true };
     else if (tieneCuotas(d)) {
@@ -4392,7 +4459,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     if (document.documentElement.hasAttribute('data-cielo')) {
       $('plataResumen').className = 'resumen cc-hub';
       setHTML($('plataResumen'), '<p class="cc-k">Todo lo que tiene</p><p class="cc-big"><small>$</small>' + cifra(totalTiene()) + '</p>' +
-        '<div class="cc-pie"><span>Sin restar deudas</span></div>' +
+        '<div class="cc-pie"><span>Sin restar deudas</span></div>' + baldosasCuentas() +
         '<div class="cc-acc3"><button type="button" data-cc-plata-accion="ing" aria-pressed="' + (S.plataForm === 'ing') + '">' + svg('ingreso', 22) + 'Me entró</button>' +
         '<button type="button" data-cc-plata-accion="mover" aria-pressed="false">' + svg('flechas', 22) + 'Moví plata</button>' +
         '<button type="button" data-cc-plata-accion="pres" aria-pressed="' + (S.plataForm === 'pres') + '">' + svg('presta', 22) + 'Presté</button></div>' + filaPagoPlata());
@@ -4439,7 +4506,8 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
         return '<div class="fecha-item"><b>' + fCorta(x.fecha) + '</b><span>' + esc(x.persona) + (x.nota && esTrab(x) ? ' · ' + esc(x.nota) : '') + ' · ' + fmt(x.monto) + (ult ? ' · pagó el ' + fCorta(ult.fecha) : '') + (Number(x.costo) ? ' · costo ' + fmt(x.costo) : '') + ' ✓</span></div>';
       }).join('') + '</details>';
     }
-    setHTML($('meDeben'), html);
+    var cielo = document.documentElement.hasAttribute('data-cielo');
+    if (cielo) { S._debenHtml = html; setHTML($('meDeben'), ''); $('meDeben').hidden = true; } else setHTML($('meDeben'), html);
 
     var h2 = '<div class="sec-head e-margin-0" ><h2>Entró esta quincena</h2><span class="num">' + perLabel(p) + '</span></div>';
     if (!ings.length) h2 += '<p class="vacio">Nada extra todavía.</p>';
@@ -4450,7 +4518,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
       var acc = S.confirmIng === i.id ? (grupo > 1 ? '<span class="hint">Se borran las dos partes del reparto.</span>' : '') + '<button type="button" class="link peligro" data-ing-borrar-si="' + esc(i.id) + '">Sí, borrar</button><button type="button" class="link" data-ing-no="1">No</button>' : '<button type="button" class="link" data-ing-borrar="' + esc(i.id) + '">Borrar</button>';
       h2 += '<div class="mov"><span class="que">' + esc(i.concepto || (x ? 'Pago de ' + x.persona : 'Ingreso')) + '</span><span class="valor ' + (i.monto < 0 ? 'menos' : 'mas') + '">' + (i.monto < 0 ? '' : '+') + fmt(i.monto) + '</span><span class="det">' + esc(det) + '</span><span class="acc">' + acc + '</span></div>';
     });
-    setHTML($('ingresosPer'), h2);
+    if (cielo) { S._ingHtml = h2; S._ingTotal = sum(ings.filter(ingresoReal), function (i) { return i.monto; }); setHTML($('ingresosPer'), ''); $('ingresosPer').hidden = true; } else setHTML($('ingresosPer'), h2);
     if (document.documentElement.hasAttribute('data-cielo')) renderCuentasPlata(p);
   }
 
@@ -4820,6 +4888,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
       var k = donde + '|' + x.id, de = ' data-donde="' + esc(donde) + '"';
       var acc = S.confirmSus === k ? '<span class="hint">¿Quitarla?</span><button type="button" class="link peligro" data-sus-quitar-si="' + esc(x.id) + '">Sí, quitar</button><button type="button" class="link" data-sus-no="1">No</button>' : '<button type="button" class="link" data-sus-editar="' + esc(x.id) + '"' + de + '>Editar</button><button type="button" class="link" data-sus-quitar="' + esc(x.id) + '"' + de + '>Quitar</button>';
       var promo = (x.desde && x.desde > t0 ? ' · empieza el ' + fCorta(x.desde) : '') + (x.sube && Number(x.sube.monto) && t0 < x.sube.fecha ? ' · sube a ' + fmt(x.sube.monto) + ' el ' + fCorta(x.sube.fecha) : '');
+      if ((proteccion().pausarSus || []).indexOf(x.id) >= 0) promo += susPausada(x, t0) ? ' · pausada (modo protección)' : ' · se pausa en modo protección';
       return '<div class="item"><span><b>' + esc(x.nombre) + '</b><br><small>Cada ' + (Number(x.dia) || '—') + (donde === 'general' ? ' · ' + esc(medio(x.medio).nombre) : '') + promo + '</small></span><b class="num">' + fmt(precioSus(x, t0)) + '</b><span class="acc">' + acc + '</span></div>';
     }).join('') : '<p class="vacio">' + (donde === 'general' ? 'No tiene suscripciones registradas.' : 'Ninguna en esta tarjeta.') + '</p>';
   }
@@ -4933,15 +5002,19 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
         return '<div class="cat-fila ' + cls + (sub ? ' sub' : '') + '"><span class="ico-cat" style="--c:' + e.c + '">' + svg(e.i, 17) + '</span><span class="e-min-width-0"><span class="e-display-block-overflow-hidden-text-overflow-elli">' + esc(c.nombre) + '</span>' +
           (sub ? '<small class="hint e-margin-0" >dentro de ' + esc(nombreBolsa()) + '</small>' : '<span class="barra"><i style="width:' + pc + '%;background:' + e.c + '"></i></span>') + '</span><b>' + fmt(g) + (pr > 0 && !sub ? '<small class="hint e-display-block-text-align-right-margin-0-font-wei" >de ' + cortoNum(pr) + '</small>' : '') + '</b></div>';
       };
-      html += '<section class="card e-gap-0" ><div class="cab e-margin-bottom-6px" ><h2>Categorías</h2></div>' + vis.map(function (c) {
-        if (deBolsa(c)) return fila(c, u.porCat[c.id] || 0, 0, true);
-        if (conBolsa && c === pcM) return fila(c, sum(cats.filter(function (x) { return x === pcM || deBolsa(x); }), function (x) { return u.porCat[x.id] || 0; }), prM(c));
-        return fila(c, u.porCat[c.id] || 0, prM(c));
-      }).join('') + '</section>';
+      /* v17.2 (propuesta) · Arriba solo las categorías con gastos; las demás quedan plegadas. */
+      var filasC = vis.map(function (c) {
+        var sub = deBolsa(c), g = sub ? (u.porCat[c.id] || 0) : (conBolsa && c === pcM ? sum(cats.filter(function (x) { return x === pcM || deBolsa(x); }), function (x) { return u.porCat[x.id] || 0; }) : (u.porCat[c.id] || 0));
+        return { g: g, fija: c === pcM, h: sub ? fila(c, g, 0, true) : fila(c, g, prM(c)) };
+      });
+      var conG = filasC.filter(function (x) { return x.g > 0 || x.fija; }), sinG = filasC.filter(function (x) { return !(x.g > 0 || x.fija); }), abC = !!S.abiertos.mesCats;
+      html += '<section class="card e-gap-0" ><div class="cab e-margin-bottom-6px" ><h2>Categorías</h2></div>' + conG.map(function (x) { return x.h; }).join('') +
+        (sinG.length ? (abC ? sinG.map(function (x) { return x.h; }).join('') : '') + '<button type="button" class="cat-mas" data-abre-toggle="mesCats" aria-expanded="' + abC + '"><span>' + (abC ? 'Ocultar las que no tienen gastos' : 'Ver las ' + sinG.length + ' sin gastos') + '</span><span>' + (abC ? '⌃' : '›') + '</span></button>' : '') + '</section>';
       html += '<button type="button" class="link e-justify-self-center" data-exportar="1" >' + svg('tabla', 18) + ' Descargar ' + mesLabel(m) + ' para Excel</button>';
     }
-    html += graficosMes(m, a, b, gs, u) + '<button type="button" class="fila-card" data-mesvista="renta">' + svg('factura', 22) + '<span><b>Renta ' + m.slice(0, 4) + '</b><small>Ingresos, PILA y patrimonio para la DIAN</small></span><span class="f">›</span></button>';
+    html += carrusel('mesGraf', secciones(graficosMes(m, a, b, gs, u))) + '<button type="button" class="fila-card" data-mesvista="renta">' + svg('factura', 22) + '<span><b>Renta ' + m.slice(0, 4) + '</b><small>Ingresos, PILA y patrimonio para la DIAN</small></span><span class="f">›</span></button>';
     setHTML(box, html);
+    restaurarCarr();
   }
   /* v15 · Lo que viene: la plata esperada (en gris hasta que llegue), lo que toca pagar y apartar, hasta el fin del mes
      subsiguiente, y la cuenta de si alcanza (sin contar la Cajita). */
@@ -5062,7 +5135,7 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
         var fil = Object.keys(ids).map(function (k) { var c = catPorId(k); return { k: c ? c.nombre : 'Sin categoría', v: u.porCat[k] || 0, d: (u.porCat[k] || 0) - (u0.porCat[k] || 0) }; }).filter(function (x) { return x.v || x.d; }).sort(function (x, y) { return y.v - x.v; });
         var dt = u.gastado - u0.gastado, lab = function (d) { return d > 0 ? '<span class="mas">▲ ' + fmt(d) + '</span>' : (d < 0 ? '<span class="menos">▼ ' + fmt(-d) + '</span>' : '<span class="hint">igual</span>'); };
         html += '<section class="card">' + cab('Comparado con ' + nomAnt, 'grafComp') + infoTxt('grafComp', 'Lo que gastó este mes en cada categoría y cuánto más (▲, en rojo) o menos (▼, en verde) que en ' + nomAnt + '.') +
-          '<div class="comp"><div class="c"><b>Total</b><b class="num">' + fmt(u.gastado) + '</b>' + lab(dt) + '</div>' + fil.map(function (x) { return '<div class="c"><span>' + esc(x.k) + '</span><span class="num">' + fmt(x.v) + '</span>' + lab(x.d) + '</div>'; }).join('') + '</div></section>';
+          '<div class="comp"><div class="c"><b>Total</b><b class="num">' + fmt(u.gastado) + '</b>' + lab(dt) + '</div>' + fil.slice(0, 6).map(function (x) { return '<div class="c"><span>' + esc(x.k) + '</span><span class="num">' + fmt(x.v) + '</span>' + lab(x.d) + '</div>'; }).join('') + '</div>' + (fil.length > 6 ? '<p class="hint">Y ' + (fil.length - 6) + ' categorías más con menos cambio.</p>' : '') + '</section>';
       }
     }
     var desde = mesDe(inicioApp()), lista = [];
@@ -5811,7 +5884,8 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
   });
   $('formPrestamo').addEventListener('click', function (e) { var b = e.target.closest('[data-prestipo]'); if (!b) return; S.presTipo = b.getAttribute('data-prestipo'); render(); });
   $('formPrestamo').addEventListener('input', function () { actualizarCostoPres(); });
-  $('meDeben').addEventListener('click', function (e) { var b = e.target.closest('[data-debenvista]'); if (!b) return; S.debenVista = b.getAttribute('data-debenvista'); render(); });
+  /* 17.2 · Escucha en toda la página: Le deben ahora también vive en una fila de Plata. */
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-debenvista]'); if (!b) return; S.debenVista = b.getAttribute('data-debenvista'); render(); });
   $('formPrestamo').addEventListener('submit', function (e) {
     e.preventDefault();
     if (S.puenteV < 2) { toast('Primero actualice el puente de su hoja.'); return; }
@@ -5865,7 +5939,9 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
   /* Metas */
   function leerRetiro() { if ($('rtMonto')) S.retiroDraft = { monto: $('rtMonto').value, fecha: $('rtFecha').value, motivo: $('rtMotivo').value }; }
   function planCon(cambio) { var pl = clone(S.plan || {}); cambio(pl); guardar('config', 'plan', pl); }
-  $('metasBody').addEventListener('click', function (e) {
+  /* 17.1.2 · Los botones de ahorro, deudas, suscripciones y fechas responden donde estén: en Metas y también en Plata,
+     adonde pasaron las deudas en la 17.1 (antes solo escuchaba Metas y en Plata no respondían). */
+  function clicMetas(e) {
     var t = e.target, b;
     /* Gastos del año */
     if (t.closest('[data-anual-nuevo]')) { S.editAnual = 'nuevo'; render(); setTimeout(function () { var i = $('anNombre'); if (i) i.focus(); }, 50); return; }
@@ -6152,7 +6228,8 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
       toast('Deuda actualizada'); return;
     }
     if ((b = t.closest('[data-deuda-quitar-si]'))) { cerrarPanelesDeuda(); borrar('deudas', b.getAttribute('data-deuda-quitar-si')); toast('Deuda quitada de la lista'); }
-  });
+  }
+  $('metasBody').addEventListener('click', clicMetas);
 
   /* Los desplegables recuerdan si están abiertos aunque la pantalla se vuelva a dibujar. */
   document.addEventListener('toggle', function (e) {
@@ -6174,7 +6251,8 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     }
   });
 
-  $('mesSeg').addEventListener('click', function (e) { var b = e.target.closest('[data-mesvista]'); if (!b) return; S.mesVista = b.getAttribute('data-mesvista'); render(); });
+  /* 17.2 · Escucha en toda la página: "Renta ›" y "‹ Mes" están dentro de Mes, no en las pestañas de arriba. */
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-mesvista]'); if (!b) return; S.mesVista = b.getAttribute('data-mesvista'); render(); });
   $('mesBody').addEventListener('click', function (e) { var b = e.target.closest('[data-renta-excel]'); if (b) excelRenta(b.getAttribute('data-renta-excel')); });
   $('metasBody').addEventListener('click', function (e) { var b = e.target.closest('[data-metas-ir]'); if (!b) return; S.metasVista = b.getAttribute('data-metas-ir'); render(); window.scrollTo(0, 0); });
   $('metasSeg').addEventListener('click', function (e) { var b = e.target.closest('[data-metasvista]'); if (!b) return; S.metasVista = b.getAttribute('data-metasvista'); render(); window.scrollTo(0, 0); });
@@ -6350,6 +6428,88 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
       var ga = null, gid = b.getAttribute('data-asumido'); S.gastos.forEach(function (x) { if (x.id === gid) ga = x; }); if (!ga) return;
       guardar('gastos', gid, Object.assign({}, ga, { asumido: !ga.asumido, cobrado: false })); toast(ga.asumido ? 'Vuelve a quedar por cobrar' : 'Listo: lo asumió usted'); return;
     }
+  });
+  /* v17.2 (propuesta) · Pantallas más cortas, estilo iPhone: lo principal arriba y el detalle a un toque.
+     - listaPl([...]) junta filas en una lista agrupada (como Ajustes del iPhone).
+     - filaPl(...) es una fila que abre su contenido debajo (S.abiertos[clave], el mismo interruptor de data-abre-toggle).
+     - carrusel(...) pone tarjetas una al lado de la otra para deslizar (como Wallet), con puntos abajo. */
+  function filaPl(clave, ico, color, titulo, sub, valor, cuerpo, attr) {
+    var ab = !!(clave && S.abiertos[clave]), abre = clave && cuerpo != null;
+    var btn = '<button type="button" class="pl-fila" ' + (abre ? 'data-abre-toggle="' + esc(clave) + '" aria-expanded="' + ab + '"' : (attr || '')) + '>' +
+      '<span class="pl-ic" style="--c:' + color + '">' + svg(ico, 18) + '</span>' +
+      '<span class="pl-t"><b>' + esc(titulo) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
+      '<span class="pl-v">' + (valor == null ? '' : valor) + '</span><span class="pl-ch" aria-hidden="true">›</span></button>';
+    var dentro = ab ? (typeof cuerpo === 'function' ? cuerpo() : cuerpo) : '';
+    return '<div class="pl-item' + (ab ? ' abierto' : '') + '">' + btn + (ab ? '<div class="pl-cuerpo">' + dentro + '</div>' : '') + '</div>';
+  }
+  function listaPl(filas, tit, extra) {
+    var l = filas.filter(Boolean); if (!l.length) return '';
+    return (tit ? '<div class="pl-cab"><h2>' + esc(tit) + '</h2>' + (extra || '') + '</div>' : '') + '<section class="pl-lista">' + l.join('') + '</section>';
+  }
+  /* Parte un HTML hecho de varias <section> sueltas en una lista de secciones (para el carrusel de gráficos). */
+  function secciones(html) {
+    var out = [], i = 0, prof = 0, ini = -1, re = /<section\b|<\/section>/g, m;
+    while ((m = re.exec(html))) {
+      if (m[0] === '</section>') { prof--; if (prof === 0 && ini >= 0) { out.push(html.slice(ini, m.index + 10)); ini = -1; i = m.index + 10; } }
+      else { if (prof === 0) ini = m.index; prof++; }
+    }
+    return out.length ? out : [html];
+  }
+  function carrusel(clave, slides) {
+    slides = slides.filter(Boolean); if (slides.length < 2) return slides.join('');
+    var k = Math.min((S.carr && S.carr[clave]) || 0, slides.length - 1);
+    return '<div class="carr" data-carr="' + esc(clave) + '"><div class="carr-pista">' + slides.map(function (s) { return '<div class="carr-slide">' + s + '</div>'; }).join('') + '</div>' +
+      '<div class="carr-puntos" aria-hidden="true">' + slides.map(function (s, n) { return '<i' + (n === k ? ' class="on"' : '') + '></i>'; }).join('') + '</div></div>';
+  }
+  /* Al volver a pintar, cada carrusel queda en la tarjeta donde estaba. */
+  function restaurarCarr() {
+    requestAnimationFrame(function () {
+      document.querySelectorAll('[data-carr]').forEach(function (el) {
+        var p = el.querySelector('.carr-pista'), k = (S.carr && S.carr[el.getAttribute('data-carr')]) || 0, s = p && p.children[k];
+        if (s) p.scrollLeft = s.offsetLeft - p.firstElementChild.offsetLeft;
+      });
+    });
+  }
+  document.addEventListener('scroll', function (e) {
+    var p = e.target; if (!p || !p.classList || !p.classList.contains('carr-pista')) return;
+    var el = p.parentNode, w = p.firstElementChild ? p.firstElementChild.offsetWidth + 10 : 1, k = Math.round(p.scrollLeft / w);
+    S.carr = S.carr || {}; S.carr[el.getAttribute('data-carr')] = k;
+    el.querySelectorAll('.carr-puntos i').forEach(function (d, n) { d.classList.toggle('on', n === k); });
+  }, true);
+
+  /* Plata · las cuentas como baldosas bajo el total; al tocar una se abre su detalle (y se cierra al tocarla otra vez). */
+  function baldosasCuentas() {
+    var sh = saldoHoy(), l = [['banco', banco() || 'Banco', '#FDDA24', sh.banco], ['nu', entidadNu(), '#9B4DFF', saldoCajita() + saldoNuExtra()]];
+    cajitasExtra().filter(function (c) { return !esNuTipo(c); }).forEach(function (cj) { l.push(['x' + cj.id, cj.nombre, '#45D6E8', saldoCaj('caj:' + cj.id)]); });
+    l.push(['efe', 'Efectivo', '#A6E36B', sh.efectivo]);
+    return '<div class="cc-ctas3" style="grid-template-columns:repeat(' + (l.length === 4 ? 2 : Math.min(3, l.length)) + ',minmax(0,1fr))">' + l.map(function (x) {
+      return '<button type="button" data-cta-ver="' + esc(x[0]) + '" aria-pressed="' + (S.ctaVer === x[0]) + '"><small><i style="background:' + x[2] + '"></i>' + esc(x[1]) + '</small><b>' + fmt(x[3]) + '</b></button>';
+    }).join('') + '</div>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-cta-ver]'); if (!b) return;
+    var k = b.getAttribute('data-cta-ver'); S.ctaVer = S.ctaVer === k ? null : k; render();
+  });
+
+  /* Metas · lo que no es una meta en sí (respaldo, el camino, las fechas, los deseos, agregar) va en filas que se abren. */
+  function filasMetas() {
+    var r = respaldoCalc(), t = hoy(), pasos = escalera(), act = pasos.filter(function (x) { return !x.listo; })[0];
+    var fs = ((S.plan && S.plan.fechas) || []).filter(function (f) { return !f.hecho && f.fecha >= t; }).sort(function (a, b) { return a.fecha < b.fecha ? -1 : 1; }), fx = fs[0];
+    var ds = deseos(), an = planL('anuales');
+    return listaPl([
+      filaPl('mResp', 'objetivo', '#3DDC97', 'Meses de respaldo', 'Si no entra plata', r.cP > 0 ? mesesCorto(r.meses) + ' meses' : '—', fichaRespaldo),
+      filaPl('mCamino', 'flechas', '#FFC84A', 'El camino', act ? 'Ahora: ' + act.nombre : 'Todo al día', null, caminoHTML),
+      filaPl('mFechas', 'calendario', '#45D6E8', 'Fechas de su plan', fx ? fCorta(fx.fecha) + ' · ' + fx.texto : 'Sin fechas próximas', fs.length ? String(fs.length) : '', fechasHTML),
+      ds.length ? filaPl('mDeseos', 'regalo', '#FF8FC7', 'Lista de deseos', ds.map(function (d) { return d.nombre; }).join(', '), String(ds.length), seccionDeseos) : '',
+      an.length ? filaPl('mAnuales', 'calendario', '#FF8A65', 'Gastos del año', an.length + ' anotados', null, tarjetaAnuales) : '',
+      filaPl('mAgregar', 'mas', '#9B4DFF', 'Agregar ahorro', 'Cajita, natillera, CDT o efectivo', null, tarjetaAgregarAhorro),
+      filaPl(null, 'moto', '#FFC84A', 'Nuevo plan', 'La moto, un viaje, un curso', null, null, 'data-plan-hoja="nuevo"')
+    ], 'Más');
+  }
+  /* Las filas que se abren fuera de Metas y de Plata (por ejemplo en Mes); en esas dos las atiende clicMetas. */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-abre-toggle]'); if (!b || !b.isConnected || b.closest('#metasBody, #ccCuentas')) return; // si ya se volvió a pintar, clicMetas lo atendió
+    var k = b.getAttribute('data-abre-toggle'); S.abiertos[k] = !S.abiertos[k]; render();
   });
   /* ===================== v17 · El escudo del día de pago y el + con menú =====================
      El escudo no está siempre: sale el día de pago (o cuando entra un ingreso) y se va solo al terminar de repartir.
@@ -6771,11 +6931,27 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
   }
 
   /* ---------- Meses de respaldo: lo que se puede usar ya en una emergencia ---------- */
+  /* 17.1.2 · Los meses de respaldo se cuentan con lo que de verdad pide cada quincena en modo protección (fijos, PILA,
+     pagos de las tarjetas y bolsas con sus topes), como las fechas de "le alcanza". Antes se dividía por costoMes(true),
+     que miraba solo esta quincena (las tarjetas ya pagadas daban $0) y dejaba por fuera la PILA: daba casi el doble. */
+  function salidasProteccion() {
+    var pr0 = S.plan ? S.plan.proteccion : null, l = [];
+    if (S.plan) S.plan.proteccion = Object.assign({}, pr0 || {}, { activo: true, desde: hoy() });
+    try { var q = periodoDe(hoy()); for (var k = 0; k < 36; k++) { q = perSig(q); var it = itemsPago(q); l.push(Math.max(0, it.tFij + it.tBol)); } }
+    finally { if (S.plan) S.plan.proteccion = pr0; }
+    return l;
+  }
+  function mesesQueDura(monto, l) {
+    var acc = 0;
+    for (var i = 0; i < l.length; i++) { if (!l[i]) continue; if (acc + l[i] > monto) return i / 2 + (monto - acc) / l[i] / 2; acc += l[i]; }
+    return l.length / 2;
+  }
   function respaldoCalc(menos) {
-    var mc = metaColchon(), cP = costoMes(true), caj = Math.max(0, saldoCajita() - (menos || 0)), efe = 0;
+    var mc = metaColchon(), caj = Math.max(0, saldoCajita() - (menos || 0)), efe = 0, l = salidasProteccion();
     ahActivas().forEach(function (c) { if (tipoAh(c) === 'efectivo') efe += Math.max(0, saldoCaj('caj:' + c.id)); });
-    var col = Math.min(caj, mc) + efe;
-    return { meses: cP > 0 ? col / cP : 0, metaMeses: cP > 0 ? (mc + efe) / cP : 0, caj: caj, efe: efe, cP: cP };
+    var col = Math.min(caj, mc) + efe, meses = mesesQueDura(col, l), metaMeses = mesesQueDura(mc + efe, l);
+    var cP = meses > 0 ? Math.round(col / meses) : sum(l.slice(0, 2), function (x) { return x; });
+    return { meses: meses, metaMeses: metaMeses, caj: caj, efe: efe, cP: cP };
   }
   function mesesCorto(x) { return String(Math.round(x * 10) / 10).replace('.', ','); }
   function fichaRespaldo() {
@@ -6788,8 +6964,9 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
       var v = saldoCaj('caj:' + c.id), cuando = tp === 'efectivo' ? 'cuenta ya' : 'cuenta desde ' + (tp === 'cdt' ? 'que venza' : 'la entrega');
       h += '<div class="ah-cu' + (tp === 'efectivo' ? '' : ' tenue') + '"><span><i style="background:' + colorTipo(tp) + '"></i>' + esc(c.nombre) + ' · ' + cuando + '</span><b class="num">' + fmt(v) + '</b></div>';
     });
-    if (pr.activo) h += '<p class="ah-nota">Modo protección activo desde el ' + fCorta(pr.desde) + '.</p><button type="button" class="ah-btn" data-proteccion="off">Desactivar el modo protección</button>';
-    else if (S.confirmProteccion) h += '<p class="ah-nota">Desde el próximo pago: ' + esc(topesTxt()) + ', y lo extra al fondo. ¿Lo activa?</p><div class="botones"><button type="button" class="sec accent" data-proteccion="on">Sí, activarlo</button><button type="button" class="link" data-proteccion="no">No</button></div>';
+    var sp = susAPausar(), spN = sp.map(function (x) { return x.nombre; }).join(', ').replace(/, ([^,]*)$/, ' y $1'), spV = sum(sp, function (x) { return precioSus(x, '9999'); });
+    if (pr.activo) h += '<p class="ah-nota">Modo protección activo desde el ' + fCorta(pr.desde) + '.' + (sp.length ? ' Cancele en cada app: ' + esc(spN) + '.' : '') + '</p><button type="button" class="ah-btn" data-proteccion="off">Desactivar el modo protección</button>';
+    else if (S.confirmProteccion) h += '<p class="ah-nota">Desde el próximo pago: ' + esc(topesTxt()) + (sp.length ? '; se pausan ' + esc(spN) + ' (' + fmt(spV) + ' menos al mes)' : '') + ', y lo extra al fondo. ¿Lo activa?</p><div class="botones"><button type="button" class="sec accent" data-proteccion="on">Sí, activarlo</button><button type="button" class="link" data-proteccion="no">No</button></div>';
     else h += '<button type="button" class="ah-btn" data-proteccion="pedir">Activar modo protección</button>';
     return h + '</section>';
   }
@@ -7502,7 +7679,8 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
     var h = '<section class="ah-v ah-oro" id="plan-' + id + '"><div class="ah-top2"><div class="e-min-width-0"><p class="ah-nm">Plan<b>' + esc(pl.nombre) + '</b></p><span class="ah-est esp">' + (antes.length ? '⏳ ' : '★ ') + esc(empieza) + '</span></div><span class="ah-foto">' + icoPlan(pl) + '</span></div>' +
       '<p class="ah-big2 num">' + fmt(a.ahorrado) + ' <small>de ' + fmt(a.necesita) + '</small></p><div class="ah-ln"><i style="width:' + a.pct + '%"></i></div>' +
       '<p class="ah-lt1">Cuesta ' + fmt(a.total) + (a.abono ? ' · ' + esc(pl.abonoTexto ? 'la ' + pl.abonoTexto.replace(/^la\s+/i, '') + ' aporta ' : 'ya tiene ') + fmt(a.abono) : '') + (a.conCaj ? ' · se ahorra en ' + esc(nombreCaj(a.dest)) : '') + '</p>';
-    if (a.falta > 0) {
+    if (a.falta > 0 && !S.abiertos['sim-' + pl.id]) h += '<button type="button" class="ah-sim-btn" data-abre-toggle="sim-' + id + '" aria-expanded="false"><span>¿Cuánto aportar al mes?</span><small>' + (meses ? meses + ' meses con ' + fmt(ap) + ' ›' : '›') + '</small></button>';
+    else if (a.falta > 0) {
       h += '<div class="ah-sim"><div class="t"><span>Si le aporta al mes</span><b class="num" id="simV-' + id + '">' + fmt(ap) + '</b></div>' +
         '<input type="range" class="ah-range" min="100000" max="' + maxA + '" step="100000" value="' + ap + '" data-plan-aporte="' + id + '" aria-label="Aporte al mes">' +
         '<p class="res" id="simR-' + id + '">La tendría en <b>' + meses + ' ' + (meses === 1 ? 'mes' : 'meses') + '</b>' + (antes.length ? ' desde que empiece' : '') + '</p>' +
@@ -7683,7 +7861,8 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
      aquí queda solo "Salir de deudas" (cuánto falta, en qué orden y cuánto cuestan al mes). */
   function renderMetas() {
     var box = $('metasBody'), seg = $('metasSeg'); if (seg) seg.hidden = true;
-    setHTML(box, vistaAhorro() + fichaSalirDeudas() + vistaPlanes() + seccionDeseos());
+    /* v17.2 (propuesta) · Las tarjetas grandes arriba (Fondo, natillera, Libre de deudas, planes) y lo demás en filas que se abren. */
+    setHTML(box, resumenAhorro() + fichaCajita() + ahActivas().map(fichaExtra).join('') + fichaSalirDeudas() + planesL().map(fichaPlan).join('') + filasMetas());
   }
   function vistaDeudas() {
     var html = '';
@@ -7706,6 +7885,25 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
       if (deben && S.tab !== 'plata') html += '<button type="button" class="fila-card" data-ir-plata="1">' + svg('personas', 22) + '<span><b>Le deben</b><small>Ver en Plata</small></span><span class="f num">' + fmt(deben) + ' ›</span></button>';
     return html;
   }
+  /* v17.2 (propuesta) · Deudas en Plata, cortas: las tarjetas de crédito completas y las demás
+     deudas en filas que se abren; al abrir una, aparece su ficha completa con sus acciones.
+     Las tarjetas van completas, una debajo de la otra (decidido el 29 nov: sin carrusel ni pila, para que ninguna se pierda). */
+  function vistaDeudasPlata() {
+    var dTc = S.deudas.filter(function (d) { return !!d.tarjeta; }), dOt = S.deudas.filter(function (d) { return !d.tarjeta && !deudaPagada(d); }), dPg = S.deudas.filter(deudaPagada);
+    var h = '';
+    if (dTc.length) h += '<div class="pl-cab"><h2>Tarjetas</h2><span>Deben ' + fmt(sum(dTc, function (d) { return Math.max(0, saldoDeuda(d)); })) + '</span></div>' + dTc.map(tarjetaDeuda).join('');
+    var tonos = { azul: '#4DA3FF', vino: '#E0567A', verde: '#3DDC97', gris: '#A9B3C6' };
+    var filas = dOt.map(function (d) {
+      var s = saldoDeuda(d), tp = tipoDeuda(d), nota = String(d.nota || ''), nat = natDeDeuda(d) || (/natillera/i.test(d.nombre + ' ' + nota) ? {} : null), cu = nota.match(/(\d+)\s*de\s*(\d+)\s*cuotas/i);
+      var tono = /icetex|estudi|universi/i.test(d.nombre || '') ? 'azul' : (nat ? 'vino' : 'gris');
+      var sub = (cu ? cu[1] + ' de ' + cu[2] + ' cuotas · ' : '') + (/mora/i.test(nota) ? 'En mora' : (nat ? 'Se cruza en la entrega' : (Number(d.cuota) ? 'Cuota ' + fmt(d.cuota) : tp.txt)));
+      return filaPl('od-' + d.id, tp.ico, tonos[tono], d.nombre, sub, fmt(Math.max(0, s)), function () { var v = S.verDeuda; S.verDeuda = d.id; var x = fichaOtraDeuda(d); S.verDeuda = v; var i = x.indexOf('<div class="ah-deu-cuerpo">'); return i >= 0 ? x.slice(i, x.lastIndexOf('</section>')) : x; });
+    });
+    if (dPg.length) filas.push(filaPl('odPagadas', 'check', '#3DDC97', 'Pagadas', dPg.map(function (d) { return d.nombre; }).join(', '), String(dPg.length), function () { var v = S.abiertos.pagadas; S.abiertos.pagadas = true; var x = bloquePagadas(dPg).replace(/^<button[\s\S]*?<\/button>/, ''); S.abiertos.pagadas = v; return x; }));
+    filas.push(S.nuevaDeuda ? '<div class="pl-item"><div class="pl-cuerpo e-padding-top-8px">' + formNuevaDeuda() + '</div></div>' : filaPl(null, 'mas', '#FFC84A', 'Nueva deuda', null, null, null, 'data-deuda-nueva="1"'));
+    h += listaPl(filas, dOt.length ? 'Otras deudas' : 'Deudas', dOt.length ? '<span>' + fmt(sum(dOt, function (d) { return Math.max(0, saldoDeuda(d)); })) + '</span>' : '');
+    return h;
+  }
   /* v17.1 · "Libre de deudas": una meta de acercamiento (ir hacia algo), con la fecha en que llega. */
   function fichaSalirDeudas() {
     var activas = S.deudas.filter(function (d) { return saldoDeuda(d) > 0; }); if (!activas.length) return '';
@@ -7717,7 +7915,8 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
       '<p class="sd-sub">Le faltan <b class="num">' + fmt(totalD) + '</b></p>' +
       '<div class="sd-mini"><span><small>Cuotas del mes</small><b>' + fmt(cuotas) + '</b></span><span><small>Intereses al mes</small><b>≈ ' + fmt(intMes) + '</b></span></div>' +
       (sinTasa.length ? '<p class="sd-nota">Falta la tasa de ' + esc(sinTasa.join(' y ')) + ' para calcular sus intereses.</p>' : '') +
-      graficoFinDeudas().replace('<section class="card">', '<div class="sd-fin">').replace(/<\/section>$/, '</div>') +
+      '<button type="button" class="sd-fin-btn" data-abre-toggle="sdFin" aria-expanded="' + !!S.abiertos.sdFin + '"><span>Cuándo termina cada deuda</span><span>' + (S.abiertos.sdFin ? '⌃' : '›') + '</span></button>' +
+      (S.abiertos.sdFin ? graficoFinDeudas().replace('<section class="card">', '<div class="sd-fin">').replace(/<\/section>$/, '</div>') : '') +
       '<div class="ah-acs"><button type="button" class="ah-ac pri" data-ir-plata="1"><i>' + svg('tarjeta', 17) + '</i>Ver y pagar en Plata</button></div></section>';
   }
 
@@ -7768,25 +7967,36 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
   }
   function renderCuentasPlata(p) {
     var cont = $('ccCuentas');
-    if (!cont) { cont = document.createElement('div'); cont.id = 'ccCuentas'; cont.className = 'tab'; $('meDeben').parentNode.insertBefore(cont, $('meDeben')); }
+    if (!cont) { cont = document.createElement('div'); cont.id = 'ccCuentas'; cont.className = 'tab'; $('meDeben').parentNode.insertBefore(cont, $('meDeben')); cont.addEventListener('click', clicMetas); }
     var sh = saldoHoy(), nb = banco() || 'Banco', uc = ultimoCuadreDoc(), cuad = uc ? 'Cuadrado el ' + fCorta(uc.fecha) : 'Sin cuadrar todavía';
     var ok = function (c) { return uc ? '#3DDC97' : '#FFC84A'; };
-    var h = '<section class="cc-cuenta"><div class="cc-cab">' + icoC('banco', '#FDDA24') + '<span class="t"><b>' + esc(nb) + '</b><small>' + (exentaBanco() ? 'Exenta del 4x1000' : 'Ahorros') + '</small></span><span class="v">' + fmt(sh.banco) + '</span></div>' +
+    /* v17.2 (propuesta) · Cada cuenta se arma aparte; arriba solo se ven sus baldosas y el detalle se abre al tocarla. */
+    var det = {};
+    det.banco = '<section class="cc-cuenta"><div class="cc-cab">' + icoC('banco', '#FDDA24') + '<span class="t"><b>' + esc(nb) + '</b><small>' + (exentaBanco() ? 'Exenta del 4x1000' : 'Ahorros') + '</small></span><span class="v">' + fmt(sh.banco) + '</span></div>' +
       filaCta(ok(), 'Disponible', cuad, sh.disponible, 'data-dd-donde="1" data-ir-hoy="1"') +
       sh.aps.map(function (c) { var v = saldoApartado(c), mes = mesDe(hoy()), sub = v < 0 && tipoDe(c) === 'fondo' ? 'Le deben' : (c.hasta && mes > c.hasta ? 'Cerrado: mueva lo que queda' : (c.meta && Number(c.meta.monto) ? 'Meta ' + fmt(c.meta.monto) + (c.meta.fecha ? ' · ' + fCorta(c.meta.fecha) : '') : (c.hasta ? 'Hasta ' + mesLabel(c.hasta).toLowerCase() : ''))); return '<div class="cc-fc-ed">' + filaCta(vivo(estiloCat(c).c), 'Bolsillo ' + c.nombre, sub, v, 'data-cc-mover="bol:' + esc(c.id) + '"') + '<button type="button" class="cc-ed" data-editar-bolsa="' + esc(c.id) + '" aria-label="Editar ' + esc(c.nombre) + '">' + svg('lapiz', 16) + '</button></div>'; }).join('') + '</section>';
     var ec = estadoCajita(), tz = tasaCajita();
-    h += '<section class="cc-cuenta"><div class="cc-cab">' + icoC('cajita', '#9B4DFF') + '<span class="t"><b>' + esc(entidadNu()) + '</b><small>Cobra 4x1000 al sacar</small></span><span class="v">' + fmt(saldoCajita() + saldoNuExtra()) + '</span></div>' +
+    det.nu = '<section class="cc-cuenta"><div class="cc-cab">' + icoC('cajita', '#9B4DFF') + '<span class="t"><b>' + esc(entidadNu()) + '</b><small>Cobra 4x1000 al sacar</small></span><span class="v">' + fmt(saldoCajita() + saldoNuExtra()) + '</span></div>' +
       filaCta(MORADO, nombreAhorro(), (tz ? tasaCajTxt(tz) + ' % E.A.' : 'Sin rendimiento') + (ec.desde ? ' · corregida el ' + fCorta(ec.desde) : ''), saldoCajita(), 'data-ir="metas"') +
       cajitasExtra().filter(esNuTipo).map(function (cj) { return filaCta(MORADO, cj.nombre, subTipo(cj), saldoCaj('caj:' + cj.id), 'data-ir="metas"'); }).join('') +
       filaCta('rgba(238,243,255,.35)', 'Cuenta ' + entidadNu(), 'De paso: la plata solo pasa por ahí', null, 'disabled') + '</section>';
     cajitasExtra().filter(function (c) { return !esNuTipo(c); }).forEach(function (cj) {
-      h += '<section class="cc-cuenta"><div class="cc-cab e-cursor-pointer" data-ir="metas" >' + icoTipo(cj.tipo) + '<span class="t"><b>' + esc(cj.nombre) + '</b><small>' + esc(subTipo(cj)) + '</small></span><span class="v">' + fmt(saldoCaj('caj:' + cj.id)) + '</span></div></section>';
+      det['x' + cj.id] = '<section class="cc-cuenta"><div class="cc-cab e-cursor-pointer" data-ir="metas" >' + icoTipo(cj.tipo) + '<span class="t"><b>' + esc(cj.nombre) + '</b><small>' + esc(subTipo(cj)) + '</small></span><span class="v">' + fmt(saldoCaj('caj:' + cj.id)) + '</span></div></section>';
     });
     var be = baseEfectivo();
-    h += '<section class="cc-cuenta"><div class="cc-cab e-cursor-pointer" data-dd-donde="1" data-ir-hoy="1" >' + icoC('billete', '#A6E36B') + '<span class="t"><b>Efectivo</b><small>' + (be ? 'Contado el ' + fCorta(be.fechaBase) : 'Sin contar todavía') + '</small></span><span class="v">' + fmt(sh.efectivo) + '</span></div></section>';
-    h += '<button type="button" class="cc-fila-ver e-margin-top-0" data-abrir-cuadre="1" >' + svg('cuadre', 18) + ' Cuadrar cada cuenta con el banco ›</button>';
-    h += '<div class="cc-sec"><h2>Deudas</h2></div>' + vistaDeudas();
+    det.efe = '<section class="cc-cuenta"><div class="cc-cab e-cursor-pointer" data-dd-donde="1" data-ir-hoy="1" >' + icoC('billete', '#A6E36B') + '<span class="t"><b>Efectivo</b><small>' + (be ? 'Contado el ' + fCorta(be.fechaBase) : 'Sin contar todavía') + '</small></span><span class="v">' + fmt(sh.efectivo) + '</span></div></section>';
+    var h = S.ctaVer && det[S.ctaVer] ? '<div class="cc-cta-det">' + det[S.ctaVer] + '</div>' : '';
+    var sus = planL('suscripciones').filter(function (x) { return x.activa !== false; });
+    if ((S.editSus && S.susDonde === 'general') || String(S.confirmSus || '').indexOf('general|') === 0) S.abiertos.susGen = true;
+    h += vistaDeudasPlata();
+    h += listaPl([
+      filaPl('susGen', 'play', '#FF8FC7', 'Suscripciones', sus.length + (sus.length === 1 ? ' activa' : ' activas'), fmt(sum(sus, function (x) { return precioSus(x, hoy()); })), tarjetaSuscripciones),
+      totalMeDeben() ? filaPl('plDeben', 'personas', '#45D6E8', 'Le deben', null, fmt(totalMeDeben()), S._debenHtml || '') : '',
+      filaPl('plIng', 'ingreso', '#3DDC97', 'Entró esta quincena', null, S._ingTotal ? '+ ' + fmt(S._ingTotal) : '', S._ingHtml || ''),
+      filaPl(null, 'cuadre', '#FFC84A', 'Cuadrar cada cuenta con el banco', null, null, null, 'data-abrir-cuadre="1"')
+    ], 'Más');
     setHTML(cont, h);
+    restaurarCarr();
   }
 
   /* Mover plata entre sus cuentas: del disponible a un bolsillo o a la Cajita, entre bolsillos, de la Cajita al banco,
@@ -7803,7 +8013,9 @@ button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px
   function lugarPlata(v) { var l = lugaresPlata(); for (var i = 0; i < l.length; i++) if (l[i].v === v) return l[i]; return null; }
   function hojaMover() {
     var m = S.mov || {}, l = lugaresPlata(), de = lugarPlata(m.de) || l[0], destinos = l.filter(function (x) { return x.v !== de.v && !(x.efe && de.v !== l[0].v) && !de.efe; });
-    var a = lugarPlata(m.a); if (!a || a.v === de.v || destinos.indexOf(a) < 0) a = destinos.filter(function (x) { return x.nu; })[0] || destinos[0];
+    /* 17.1.1 · El destino se busca por su valor: lugarPlata() arma objetos nuevos, así que compararlos por identidad
+       siempre fallaba y la lista volvía sola al fondo, sin dejar elegir otra bolsa. */
+    var a = destinos.filter(function (x) { return x.v === m.a; })[0]; if (!a) a = destinos.filter(function (x) { return x.nu; })[0] || destinos[0];
     var monto = num(m.monto), cobra = de.nu && a && !a.nu, gmf = cobra ? Math.round(monto * 0.004) : 0;
     var opt = function (x, sel) { return '<option value="' + esc(x.v) + '"' + (x.v === sel ? ' selected' : '') + '>' + esc(x.n) + ' · ' + fmt(x.s) + '</option>'; };
     var nota = '';

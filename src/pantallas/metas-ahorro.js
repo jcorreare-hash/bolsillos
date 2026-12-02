@@ -199,11 +199,27 @@
   }
 
   /* ---------- Meses de respaldo: lo que se puede usar ya en una emergencia ---------- */
+  /* 17.1.2 · Los meses de respaldo se cuentan con lo que de verdad pide cada quincena en modo protección (fijos, PILA,
+     pagos de las tarjetas y bolsas con sus topes), como las fechas de "le alcanza". Antes se dividía por costoMes(true),
+     que miraba solo esta quincena (las tarjetas ya pagadas daban $0) y dejaba por fuera la PILA: daba casi el doble. */
+  function salidasProteccion() {
+    var pr0 = S.plan ? S.plan.proteccion : null, l = [];
+    if (S.plan) S.plan.proteccion = Object.assign({}, pr0 || {}, { activo: true, desde: hoy() });
+    try { var q = periodoDe(hoy()); for (var k = 0; k < 36; k++) { q = perSig(q); var it = itemsPago(q); l.push(Math.max(0, it.tFij + it.tBol)); } }
+    finally { if (S.plan) S.plan.proteccion = pr0; }
+    return l;
+  }
+  function mesesQueDura(monto, l) {
+    var acc = 0;
+    for (var i = 0; i < l.length; i++) { if (!l[i]) continue; if (acc + l[i] > monto) return i / 2 + (monto - acc) / l[i] / 2; acc += l[i]; }
+    return l.length / 2;
+  }
   function respaldoCalc(menos) {
-    var mc = metaColchon(), cP = costoMes(true), caj = Math.max(0, saldoCajita() - (menos || 0)), efe = 0;
+    var mc = metaColchon(), caj = Math.max(0, saldoCajita() - (menos || 0)), efe = 0, l = salidasProteccion();
     ahActivas().forEach(function (c) { if (tipoAh(c) === 'efectivo') efe += Math.max(0, saldoCaj('caj:' + c.id)); });
-    var col = Math.min(caj, mc) + efe;
-    return { meses: cP > 0 ? col / cP : 0, metaMeses: cP > 0 ? (mc + efe) / cP : 0, caj: caj, efe: efe, cP: cP };
+    var col = Math.min(caj, mc) + efe, meses = mesesQueDura(col, l), metaMeses = mesesQueDura(mc + efe, l);
+    var cP = meses > 0 ? Math.round(col / meses) : sum(l.slice(0, 2), function (x) { return x; });
+    return { meses: meses, metaMeses: metaMeses, caj: caj, efe: efe, cP: cP };
   }
   function mesesCorto(x) { return String(Math.round(x * 10) / 10).replace('.', ','); }
   function fichaRespaldo() {
@@ -216,8 +232,9 @@
       var v = saldoCaj('caj:' + c.id), cuando = tp === 'efectivo' ? 'cuenta ya' : 'cuenta desde ' + (tp === 'cdt' ? 'que venza' : 'la entrega');
       h += '<div class="ah-cu' + (tp === 'efectivo' ? '' : ' tenue') + '"><span><i style="background:' + colorTipo(tp) + '"></i>' + esc(c.nombre) + ' · ' + cuando + '</span><b class="num">' + fmt(v) + '</b></div>';
     });
-    if (pr.activo) h += '<p class="ah-nota">Modo protección activo desde el ' + fCorta(pr.desde) + '.</p><button type="button" class="ah-btn" data-proteccion="off">Desactivar el modo protección</button>';
-    else if (S.confirmProteccion) h += '<p class="ah-nota">Desde el próximo pago: ' + esc(topesTxt()) + ', y lo extra al fondo. ¿Lo activa?</p><div class="botones"><button type="button" class="sec accent" data-proteccion="on">Sí, activarlo</button><button type="button" class="link" data-proteccion="no">No</button></div>';
+    var sp = susAPausar(), spN = sp.map(function (x) { return x.nombre; }).join(', ').replace(/, ([^,]*)$/, ' y $1'), spV = sum(sp, function (x) { return precioSus(x, '9999'); });
+    if (pr.activo) h += '<p class="ah-nota">Modo protección activo desde el ' + fCorta(pr.desde) + '.' + (sp.length ? ' Cancele en cada app: ' + esc(spN) + '.' : '') + '</p><button type="button" class="ah-btn" data-proteccion="off">Desactivar el modo protección</button>';
+    else if (S.confirmProteccion) h += '<p class="ah-nota">Desde el próximo pago: ' + esc(topesTxt()) + (sp.length ? '; se pausan ' + esc(spN) + ' (' + fmt(spV) + ' menos al mes)' : '') + ', y lo extra al fondo. ¿Lo activa?</p><div class="botones"><button type="button" class="sec accent" data-proteccion="on">Sí, activarlo</button><button type="button" class="link" data-proteccion="no">No</button></div>';
     else h += '<button type="button" class="ah-btn" data-proteccion="pedir">Activar modo protección</button>';
     return h + '</section>';
   }

@@ -104,7 +104,7 @@
     if (document.documentElement.hasAttribute('data-cielo')) {
       $('plataResumen').className = 'resumen cc-hub';
       setHTML($('plataResumen'), '<p class="cc-k">Todo lo que tiene</p><p class="cc-big"><small>$</small>' + cifra(totalTiene()) + '</p>' +
-        '<div class="cc-pie"><span>Sin restar deudas</span></div>' +
+        '<div class="cc-pie"><span>Sin restar deudas</span></div>' + baldosasCuentas() +
         '<div class="cc-acc3"><button type="button" data-cc-plata-accion="ing" aria-pressed="' + (S.plataForm === 'ing') + '">' + svg('ingreso', 22) + 'Me entró</button>' +
         '<button type="button" data-cc-plata-accion="mover" aria-pressed="false">' + svg('flechas', 22) + 'Moví plata</button>' +
         '<button type="button" data-cc-plata-accion="pres" aria-pressed="' + (S.plataForm === 'pres') + '">' + svg('presta', 22) + 'Presté</button></div>' + filaPagoPlata());
@@ -151,7 +151,8 @@
         return '<div class="fecha-item"><b>' + fCorta(x.fecha) + '</b><span>' + esc(x.persona) + (x.nota && esTrab(x) ? ' · ' + esc(x.nota) : '') + ' · ' + fmt(x.monto) + (ult ? ' · pagó el ' + fCorta(ult.fecha) : '') + (Number(x.costo) ? ' · costo ' + fmt(x.costo) : '') + ' ✓</span></div>';
       }).join('') + '</details>';
     }
-    setHTML($('meDeben'), html);
+    var cielo = document.documentElement.hasAttribute('data-cielo');
+    if (cielo) { S._debenHtml = html; setHTML($('meDeben'), ''); $('meDeben').hidden = true; } else setHTML($('meDeben'), html);
 
     var h2 = '<div class="sec-head e-margin-0" ><h2>Entró esta quincena</h2><span class="num">' + perLabel(p) + '</span></div>';
     if (!ings.length) h2 += '<p class="vacio">Nada extra todavía.</p>';
@@ -162,7 +163,7 @@
       var acc = S.confirmIng === i.id ? (grupo > 1 ? '<span class="hint">Se borran las dos partes del reparto.</span>' : '') + '<button type="button" class="link peligro" data-ing-borrar-si="' + esc(i.id) + '">Sí, borrar</button><button type="button" class="link" data-ing-no="1">No</button>' : '<button type="button" class="link" data-ing-borrar="' + esc(i.id) + '">Borrar</button>';
       h2 += '<div class="mov"><span class="que">' + esc(i.concepto || (x ? 'Pago de ' + x.persona : 'Ingreso')) + '</span><span class="valor ' + (i.monto < 0 ? 'menos' : 'mas') + '">' + (i.monto < 0 ? '' : '+') + fmt(i.monto) + '</span><span class="det">' + esc(det) + '</span><span class="acc">' + acc + '</span></div>';
     });
-    setHTML($('ingresosPer'), h2);
+    if (cielo) { S._ingHtml = h2; S._ingTotal = sum(ings.filter(ingresoReal), function (i) { return i.monto; }); setHTML($('ingresosPer'), ''); $('ingresosPer').hidden = true; } else setHTML($('ingresosPer'), h2);
     if (document.documentElement.hasAttribute('data-cielo')) renderCuentasPlata(p);
   }
 

@@ -129,15 +129,15 @@
 :root[data-cielo] .switch.on { background: var(--ok); }
 
 
-/* v17.1 · Noche: negro de universo con nebulosa (fondos/noche.webp, hecho con herramientas/cielo-noche.py).
-   El vidrio de las tarjetas pasa a neutro para que el color de la nebulosa se asome por detrás. */
+/* 17.2 · Noche "Medianoche violeta": negro arriba y un resplandor violeta abajo (el "atardecer" de la noche), con el mismo
+   estilo de los otros cielos (degradado + brillo). Estrellas en dos capas: las quietas van en el cielo y las vivas titilan. */
 :root[data-cielo="noche"] {
-  --bg: #000; --surface: rgba(30, 26, 44, 0.5); --surface-2: rgba(46, 40, 66, 0.64); --surf-solida: #17141F;
-  --tab-bg: rgba(20, 17, 28, 0.76); --hero-bg: rgba(30, 26, 44, 0.5);
-  --hoja-bg: linear-gradient(180deg, #1B1726 0%, #110E18 55%, #09080D 100%);
-  --cielo-fondo: url("fondos/noche.webp") center top / cover no-repeat, #000;
+  --bg: #000; --surface: rgba(28, 22, 58, 0.55); --surface-2: rgba(44, 36, 86, 0.7); --surf-solida: #1A1538;
+  --tab-bg: rgba(20, 16, 44, 0.84); --hero-bg: rgba(28, 22, 58, 0.55);
+  --hoja-bg: linear-gradient(180deg, #1E1840 0%, #120E2A 55%, #0A0818 100%);
+  --cielo-fondo: var(--estrellas-fijas, none) top center / 400px 400px repeat, radial-gradient(130% 30% at 50% 108%, rgba(124, 92, 255, 0.6) 0%, rgba(124, 92, 255, 0) 70%), linear-gradient(180deg, #000 0%, #05040F 30%, #0D0A2A 56%, #1E1554 80%, #3A2682 100%);
 }
-/* Unas pocas estrellas encima, que titilan lento; quietas si el iPhone tiene «Reducir movimiento». */
-:root[data-cielo="noche"] body::after { opacity: 0.85; height: 100vh; background: var(--estrellas, none) top center / 390px 380px repeat; animation: cc-titilar 5s ease-in-out infinite alternate; }
-@keyframes cc-titilar { from { opacity: 0.2; } to { opacity: 0.85; } }
-@media (prefers-reduced-motion: reduce) { :root[data-cielo="noche"] body::after { animation: none; opacity: 0.55; } }
+:root[data-cielo="noche"] body::after { opacity: 1; height: 100vh; background: var(--estrellas-vivas, none) 40px 30px / 300px 320px repeat; animation: cc-titilar 3.6s ease-in-out infinite alternate; }
+@keyframes cc-titilar { from { opacity: 0.25; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { :root[data-cielo="noche"] body::after { animation: none; opacity: 0.8; } }
+:root[data-cielo="noche"] .cc-escudo { background: rgba(30, 24, 64, 0.72); }

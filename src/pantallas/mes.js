@@ -67,15 +67,19 @@
         return '<div class="cat-fila ' + cls + (sub ? ' sub' : '') + '"><span class="ico-cat" style="--c:' + e.c + '">' + svg(e.i, 17) + '</span><span class="e-min-width-0"><span class="e-display-block-overflow-hidden-text-overflow-elli">' + esc(c.nombre) + '</span>' +
           (sub ? '<small class="hint e-margin-0" >dentro de ' + esc(nombreBolsa()) + '</small>' : '<span class="barra"><i style="width:' + pc + '%;background:' + e.c + '"></i></span>') + '</span><b>' + fmt(g) + (pr > 0 && !sub ? '<small class="hint e-display-block-text-align-right-margin-0-font-wei" >de ' + cortoNum(pr) + '</small>' : '') + '</b></div>';
       };
-      html += '<section class="card e-gap-0" ><div class="cab e-margin-bottom-6px" ><h2>Categorías</h2></div>' + vis.map(function (c) {
-        if (deBolsa(c)) return fila(c, u.porCat[c.id] || 0, 0, true);
-        if (conBolsa && c === pcM) return fila(c, sum(cats.filter(function (x) { return x === pcM || deBolsa(x); }), function (x) { return u.porCat[x.id] || 0; }), prM(c));
-        return fila(c, u.porCat[c.id] || 0, prM(c));
-      }).join('') + '</section>';
+      /* v17.2 (propuesta) · Arriba solo las categorías con gastos; las demás quedan plegadas. */
+      var filasC = vis.map(function (c) {
+        var sub = deBolsa(c), g = sub ? (u.porCat[c.id] || 0) : (conBolsa && c === pcM ? sum(cats.filter(function (x) { return x === pcM || deBolsa(x); }), function (x) { return u.porCat[x.id] || 0; }) : (u.porCat[c.id] || 0));
+        return { g: g, fija: c === pcM, h: sub ? fila(c, g, 0, true) : fila(c, g, prM(c)) };
+      });
+      var conG = filasC.filter(function (x) { return x.g > 0 || x.fija; }), sinG = filasC.filter(function (x) { return !(x.g > 0 || x.fija); }), abC = !!S.abiertos.mesCats;
+      html += '<section class="card e-gap-0" ><div class="cab e-margin-bottom-6px" ><h2>Categorías</h2></div>' + conG.map(function (x) { return x.h; }).join('') +
+        (sinG.length ? (abC ? sinG.map(function (x) { return x.h; }).join('') : '') + '<button type="button" class="cat-mas" data-abre-toggle="mesCats" aria-expanded="' + abC + '"><span>' + (abC ? 'Ocultar las que no tienen gastos' : 'Ver las ' + sinG.length + ' sin gastos') + '</span><span>' + (abC ? '⌃' : '›') + '</span></button>' : '') + '</section>';
       html += '<button type="button" class="link e-justify-self-center" data-exportar="1" >' + svg('tabla', 18) + ' Descargar ' + mesLabel(m) + ' para Excel</button>';
     }
-    html += graficosMes(m, a, b, gs, u) + '<button type="button" class="fila-card" data-mesvista="renta">' + svg('factura', 22) + '<span><b>Renta ' + m.slice(0, 4) + '</b><small>Ingresos, PILA y patrimonio para la DIAN</small></span><span class="f">›</span></button>';
+    html += carrusel('mesGraf', secciones(graficosMes(m, a, b, gs, u))) + '<button type="button" class="fila-card" data-mesvista="renta">' + svg('factura', 22) + '<span><b>Renta ' + m.slice(0, 4) + '</b><small>Ingresos, PILA y patrimonio para la DIAN</small></span><span class="f">›</span></button>';
     setHTML(box, html);
+    restaurarCarr();
   }
   /* v15 · Lo que viene: la plata esperada (en gris hasta que llegue), lo que toca pagar y apartar, hasta el fin del mes
      subsiguiente, y la cuenta de si alcanza (sin contar la Cajita). */
@@ -196,7 +200,7 @@
         var fil = Object.keys(ids).map(function (k) { var c = catPorId(k); return { k: c ? c.nombre : 'Sin categoría', v: u.porCat[k] || 0, d: (u.porCat[k] || 0) - (u0.porCat[k] || 0) }; }).filter(function (x) { return x.v || x.d; }).sort(function (x, y) { return y.v - x.v; });
         var dt = u.gastado - u0.gastado, lab = function (d) { return d > 0 ? '<span class="mas">▲ ' + fmt(d) + '</span>' : (d < 0 ? '<span class="menos">▼ ' + fmt(-d) + '</span>' : '<span class="hint">igual</span>'); };
         html += '<section class="card">' + cab('Comparado con ' + nomAnt, 'grafComp') + infoTxt('grafComp', 'Lo que gastó este mes en cada categoría y cuánto más (▲, en rojo) o menos (▼, en verde) que en ' + nomAnt + '.') +
-          '<div class="comp"><div class="c"><b>Total</b><b class="num">' + fmt(u.gastado) + '</b>' + lab(dt) + '</div>' + fil.map(function (x) { return '<div class="c"><span>' + esc(x.k) + '</span><span class="num">' + fmt(x.v) + '</span>' + lab(x.d) + '</div>'; }).join('') + '</div></section>';
+          '<div class="comp"><div class="c"><b>Total</b><b class="num">' + fmt(u.gastado) + '</b>' + lab(dt) + '</div>' + fil.slice(0, 6).map(function (x) { return '<div class="c"><span>' + esc(x.k) + '</span><span class="num">' + fmt(x.v) + '</span>' + lab(x.d) + '</div>'; }).join('') + '</div>' + (fil.length > 6 ? '<p class="hint">Y ' + (fil.length - 6) + ' categorías más con menos cambio.</p>' : '') + '</section>';
       }
     }
     var desde = mesDe(inicioApp()), lista = [];

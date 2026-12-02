@@ -23,25 +23,36 @@
   }
   function renderCuentasPlata(p) {
     var cont = $('ccCuentas');
-    if (!cont) { cont = document.createElement('div'); cont.id = 'ccCuentas'; cont.className = 'tab'; $('meDeben').parentNode.insertBefore(cont, $('meDeben')); }
+    if (!cont) { cont = document.createElement('div'); cont.id = 'ccCuentas'; cont.className = 'tab'; $('meDeben').parentNode.insertBefore(cont, $('meDeben')); cont.addEventListener('click', clicMetas); }
     var sh = saldoHoy(), nb = banco() || 'Banco', uc = ultimoCuadreDoc(), cuad = uc ? 'Cuadrado el ' + fCorta(uc.fecha) : 'Sin cuadrar todavía';
     var ok = function (c) { return uc ? '#3DDC97' : '#FFC84A'; };
-    var h = '<section class="cc-cuenta"><div class="cc-cab">' + icoC('banco', '#FDDA24') + '<span class="t"><b>' + esc(nb) + '</b><small>' + (exentaBanco() ? 'Exenta del 4x1000' : 'Ahorros') + '</small></span><span class="v">' + fmt(sh.banco) + '</span></div>' +
+    /* v17.2 (propuesta) · Cada cuenta se arma aparte; arriba solo se ven sus baldosas y el detalle se abre al tocarla. */
+    var det = {};
+    det.banco = '<section class="cc-cuenta"><div class="cc-cab">' + icoC('banco', '#FDDA24') + '<span class="t"><b>' + esc(nb) + '</b><small>' + (exentaBanco() ? 'Exenta del 4x1000' : 'Ahorros') + '</small></span><span class="v">' + fmt(sh.banco) + '</span></div>' +
       filaCta(ok(), 'Disponible', cuad, sh.disponible, 'data-dd-donde="1" data-ir-hoy="1"') +
       sh.aps.map(function (c) { var v = saldoApartado(c), mes = mesDe(hoy()), sub = v < 0 && tipoDe(c) === 'fondo' ? 'Le deben' : (c.hasta && mes > c.hasta ? 'Cerrado: mueva lo que queda' : (c.meta && Number(c.meta.monto) ? 'Meta ' + fmt(c.meta.monto) + (c.meta.fecha ? ' · ' + fCorta(c.meta.fecha) : '') : (c.hasta ? 'Hasta ' + mesLabel(c.hasta).toLowerCase() : ''))); return '<div class="cc-fc-ed">' + filaCta(vivo(estiloCat(c).c), 'Bolsillo ' + c.nombre, sub, v, 'data-cc-mover="bol:' + esc(c.id) + '"') + '<button type="button" class="cc-ed" data-editar-bolsa="' + esc(c.id) + '" aria-label="Editar ' + esc(c.nombre) + '">' + svg('lapiz', 16) + '</button></div>'; }).join('') + '</section>';
     var ec = estadoCajita(), tz = tasaCajita();
-    h += '<section class="cc-cuenta"><div class="cc-cab">' + icoC('cajita', '#9B4DFF') + '<span class="t"><b>' + esc(entidadNu()) + '</b><small>Cobra 4x1000 al sacar</small></span><span class="v">' + fmt(saldoCajita() + saldoNuExtra()) + '</span></div>' +
+    det.nu = '<section class="cc-cuenta"><div class="cc-cab">' + icoC('cajita', '#9B4DFF') + '<span class="t"><b>' + esc(entidadNu()) + '</b><small>Cobra 4x1000 al sacar</small></span><span class="v">' + fmt(saldoCajita() + saldoNuExtra()) + '</span></div>' +
       filaCta(MORADO, nombreAhorro(), (tz ? tasaCajTxt(tz) + ' % E.A.' : 'Sin rendimiento') + (ec.desde ? ' · corregida el ' + fCorta(ec.desde) : ''), saldoCajita(), 'data-ir="metas"') +
       cajitasExtra().filter(esNuTipo).map(function (cj) { return filaCta(MORADO, cj.nombre, subTipo(cj), saldoCaj('caj:' + cj.id), 'data-ir="metas"'); }).join('') +
       filaCta('rgba(238,243,255,.35)', 'Cuenta ' + entidadNu(), 'De paso: la plata solo pasa por ahí', null, 'disabled') + '</section>';
     cajitasExtra().filter(function (c) { return !esNuTipo(c); }).forEach(function (cj) {
-      h += '<section class="cc-cuenta"><div class="cc-cab e-cursor-pointer" data-ir="metas" >' + icoTipo(cj.tipo) + '<span class="t"><b>' + esc(cj.nombre) + '</b><small>' + esc(subTipo(cj)) + '</small></span><span class="v">' + fmt(saldoCaj('caj:' + cj.id)) + '</span></div></section>';
+      det['x' + cj.id] = '<section class="cc-cuenta"><div class="cc-cab e-cursor-pointer" data-ir="metas" >' + icoTipo(cj.tipo) + '<span class="t"><b>' + esc(cj.nombre) + '</b><small>' + esc(subTipo(cj)) + '</small></span><span class="v">' + fmt(saldoCaj('caj:' + cj.id)) + '</span></div></section>';
     });
     var be = baseEfectivo();
-    h += '<section class="cc-cuenta"><div class="cc-cab e-cursor-pointer" data-dd-donde="1" data-ir-hoy="1" >' + icoC('billete', '#A6E36B') + '<span class="t"><b>Efectivo</b><small>' + (be ? 'Contado el ' + fCorta(be.fechaBase) : 'Sin contar todavía') + '</small></span><span class="v">' + fmt(sh.efectivo) + '</span></div></section>';
-    h += '<button type="button" class="cc-fila-ver e-margin-top-0" data-abrir-cuadre="1" >' + svg('cuadre', 18) + ' Cuadrar cada cuenta con el banco ›</button>';
-    h += '<div class="cc-sec"><h2>Deudas</h2></div>' + vistaDeudas();
+    det.efe = '<section class="cc-cuenta"><div class="cc-cab e-cursor-pointer" data-dd-donde="1" data-ir-hoy="1" >' + icoC('billete', '#A6E36B') + '<span class="t"><b>Efectivo</b><small>' + (be ? 'Contado el ' + fCorta(be.fechaBase) : 'Sin contar todavía') + '</small></span><span class="v">' + fmt(sh.efectivo) + '</span></div></section>';
+    var h = S.ctaVer && det[S.ctaVer] ? '<div class="cc-cta-det">' + det[S.ctaVer] + '</div>' : '';
+    var sus = planL('suscripciones').filter(function (x) { return x.activa !== false; });
+    if ((S.editSus && S.susDonde === 'general') || String(S.confirmSus || '').indexOf('general|') === 0) S.abiertos.susGen = true;
+    h += vistaDeudasPlata();
+    h += listaPl([
+      filaPl('susGen', 'play', '#FF8FC7', 'Suscripciones', sus.length + (sus.length === 1 ? ' activa' : ' activas'), fmt(sum(sus, function (x) { return precioSus(x, hoy()); })), tarjetaSuscripciones),
+      totalMeDeben() ? filaPl('plDeben', 'personas', '#45D6E8', 'Le deben', null, fmt(totalMeDeben()), S._debenHtml || '') : '',
+      filaPl('plIng', 'ingreso', '#3DDC97', 'Entró esta quincena', null, S._ingTotal ? '+ ' + fmt(S._ingTotal) : '', S._ingHtml || ''),
+      filaPl(null, 'cuadre', '#FFC84A', 'Cuadrar cada cuenta con el banco', null, null, null, 'data-abrir-cuadre="1"')
+    ], 'Más');
     setHTML(cont, h);
+    restaurarCarr();
   }
 
   /* Mover plata entre sus cuentas: del disponible a un bolsillo o a la Cajita, entre bolsillos, de la Cajita al banco,
@@ -58,7 +69,9 @@
   function lugarPlata(v) { var l = lugaresPlata(); for (var i = 0; i < l.length; i++) if (l[i].v === v) return l[i]; return null; }
   function hojaMover() {
     var m = S.mov || {}, l = lugaresPlata(), de = lugarPlata(m.de) || l[0], destinos = l.filter(function (x) { return x.v !== de.v && !(x.efe && de.v !== l[0].v) && !de.efe; });
-    var a = lugarPlata(m.a); if (!a || a.v === de.v || destinos.indexOf(a) < 0) a = destinos.filter(function (x) { return x.nu; })[0] || destinos[0];
+    /* 17.1.1 · El destino se busca por su valor: lugarPlata() arma objetos nuevos, así que compararlos por identidad
+       siempre fallaba y la lista volvía sola al fondo, sin dejar elegir otra bolsa. */
+    var a = destinos.filter(function (x) { return x.v === m.a; })[0]; if (!a) a = destinos.filter(function (x) { return x.nu; })[0] || destinos[0];
     var monto = num(m.monto), cobra = de.nu && a && !a.nu, gmf = cobra ? Math.round(monto * 0.004) : 0;
     var opt = function (x, sel) { return '<option value="' + esc(x.v) + '"' + (x.v === sel ? ' selected' : '') + '>' + esc(x.n) + ' · ' + fmt(x.s) + '</option>'; };
     var nota = '';
