@@ -1,0 +1,43 @@
+/* ---------- v16 · la gráfica de la Cajita ("Si sigue el plan de pagos") ---------- */
+:root[data-cielo] { --caj-l: #B48CFF; }
+:root[data-luz="clara"] { --caj-l: #7440E0; }
+.cc-gcaj { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; }
+.cc-gcaj .g1 { stop-color: var(--caj-l, #5FE0B0); stop-opacity: 0.35; }
+.cc-gcaj .g2 { stop-color: var(--caj-l, #5FE0B0); stop-opacity: 0; }
+.cc-gcaj .ln { fill: none; stroke: var(--caj-l, #5FE0B0); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.cc-gcaj .meta { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 5; }
+.cc-gcaj .cero { stroke: var(--line); stroke-width: 1.5; }
+.cc-gcaj .p0 { fill: var(--ink); }
+.cc-gcaj .p { fill: var(--caj-l, #5FE0B0); }
+.cc-gcaj .pneg { fill: var(--coral, #FF6B5B); }
+.cc-gcaj text { font-family: var(--font-body); font-weight: 700; font-size: 11px; }
+.cc-gcaj .k { fill: var(--muted); }
+.cc-gcaj .v { fill: var(--ink); font-family: var(--font-num); font-weight: 600; font-size: 11.5px; }
+.cc-gcaj .vneg { fill: var(--coral, #FF6B5B); font-family: var(--font-num); font-weight: 600; font-size: 11.5px; }
+.cc-gcaj-nota { margin: 6px 2px 2px; font-weight: 600; font-size: 0.8rem; color: var(--muted); }
+/* 16.3 · Escenario del fondo, cuánto alcanza y las fechas para probar */
+.cc-gcaj .esc { fill: none; stroke: var(--sol); stroke-width: 2.2; stroke-dasharray: 5 5; stroke-linecap: round; stroke-linejoin: round; }
+.cc-gcaj .pesc { fill: var(--sol); }
+.cc-gcaj-ley { display: flex; gap: 14px; margin: 4px 14px 0; font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+.cc-gcaj-ley span { display: inline-flex; align-items: center; gap: 6px; }
+.cc-gcaj-ley i { width: 16px; height: 0; border-top: 2.5px solid var(--caj-l, #5FE0B0); }
+.cc-gcaj-ley i.e { border-top: 2.5px dashed var(--sol); }
+.pf-tit { margin: 12px 0 6px; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.pf-dur { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+.pf-dur > div { background: var(--surface-2); border-radius: 14px; padding: 9px 11px; display: grid; gap: 2px; }
+.pf-dur span { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+.pf-dur b { font-size: 0.92rem; font-weight: 800; color: var(--ink); }
+
+
+/* v17 · la línea amarilla del escenario se arrastra sobre la gráfica */
+.cc-gcaj .mk line { stroke: var(--sol); stroke-width: 1.6; stroke-dasharray: 3 3; }
+.cc-gcaj .mk rect { fill: var(--sol); }
+.cc-gcaj .mk text { font: 800 11px var(--font-body); fill: var(--sol-ink, #1A1206); }
+.cc-gcaj[data-esc-x] { touch-action: none; cursor: ew-resize; }
+.pf-hint { margin: 2px 14px 12px; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+/* v17 · "Si sigue el plan" plegado: una línea con el estado; al tocar se abre la gráfica */
+.ah-plan.pf-cerrado { display: block; width: 100%; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pf-res { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 6px 14px 14px; font-size: 0.86rem; color: var(--muted); font-weight: 700; }
+.pf-ch { font-size: 1.3rem; color: var(--ink); }
+.pf-cerrar { margin-left: auto; border: 0; background: rgba(255, 255, 255, 0.08); color: var(--ink); width: 30px; height: 30px; border-radius: 15px; font: 800 0.9rem var(--font-body); }
+.ah-plan .t { gap: 10px; }

@@ -1,0 +1,24 @@
+/* ---------- v16 · Pago (sin anillo) y la Cajita ---------- */
+:root[data-cielo] .anillo { display: none; }
+:root[data-cielo] .anillo-fila { display: block; }
+.cc-barra { height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; margin-top: 14px; }
+.cc-barra i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--menta), #9FF0D0); }
+:root[data-luz="clara"] .cc-barra i { background: linear-gradient(90deg, #0E9F72, #3DDC97); }
+:root[data-cielo] .paso { border-color: var(--line); }
+:root[data-cielo] .check { width: 34px; height: 34px; border-radius: 17px; border: 2px solid var(--track); background: transparent; color: transparent; }
+:root[data-cielo] .check[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); color: #05261A; }
+:root[data-cielo] .paso.apartado .check { background: transparent; border-color: var(--sol); color: var(--sol); }
+:root[data-cielo] .paso.esperado .check { border-style: dashed; }
+:root[data-cielo] .paso input { background: var(--surface-2); text-align: right; font-weight: 600; }
+:root[data-cielo] .paso-nota { color: var(--muted); }
+:root[data-cielo] .grupo-paso { color: var(--ink); text-transform: none; letter-spacing: 0; font-weight: 800; font-size: 0.98rem; }
+:root[data-cielo] .grupo-paso .num { color: var(--muted); font-weight: 600; }
+:root[data-cielo] .aviso { background: var(--surface-2); border-left: 3px solid var(--sol); }
+:root[data-cielo] .aviso.entro input { background: var(--surface); }
+:root[data-cielo] .caj-card .acciones, :root[data-cielo] .card-ahorro .acciones { border-color: var(--line); }
+/* 16.3 · Plata: cada bolsillo con su lápiz para editarlo */
+.cc-fc-ed { display: flex; align-items: center; gap: 4px; }
+.cc-fc-ed > .cc-fc { flex: 1; min-width: 0; }
+.cc-ed { all: unset; cursor: pointer; width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; color: var(--muted); flex: 0 0 auto; }
+.cc-ed:focus-visible { outline: 2px solid var(--sol); }
+

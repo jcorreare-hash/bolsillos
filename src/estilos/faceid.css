@@ -1,0 +1,16 @@
+/* ---------- Face ID y la cubierta: el mismo cielo ---------- */
+:root[data-cielo] .bloqueo, :root[data-cielo] .cubierta { background: var(--cielo-fondo); color: var(--ink); }
+:root[data-cielo] .bloqueo { display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: calc(env(safe-area-inset-top, 0px) + 18vh) 24px calc(env(safe-area-inset-bottom, 0px) + 40px); }
+:root[data-cielo] .bloqueo .logo, :root[data-cielo] .cubierta .logo { width: 92px; height: 92px; border-radius: 22px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4); }
+:root[data-cielo] .bloqueo .marca, :root[data-cielo] .cubierta .marca { font-weight: 800; font-size: 1.65rem; letter-spacing: -0.02em; margin: 22px 0 0; color: var(--ink); }
+:root[data-cielo] .bloqueo .marca span, :root[data-cielo] .cubierta .marca span { color: inherit; }
+.bq-arriba { display: grid; justify-items: center; }
+.bq-saludo { font-weight: 600; font-size: 0.95rem; color: var(--muted); margin-top: 6px; }
+.bq-fid { all: unset; cursor: pointer; display: grid; justify-items: center; gap: 16px; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+.bq-fid b { font-weight: 800; font-size: 1rem; }
+.bq-fid svg { stroke-width: 1.2; }
+:root[data-cielo] .bloqueo #btnSinFaceId { color: var(--muted); font-weight: 800; }
+:root[data-cielo] .bloqueo .editor { width: 100%; max-width: 360px; }
+.cc-logo { display: block; overflow: hidden; }
+.cc-logo svg { display: block; }
+

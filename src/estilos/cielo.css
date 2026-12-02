@@ -1,0 +1,130 @@
+/* ===================== v16 · Cielo =====================
+   El fondo es el cielo de Medellín a la hora en que abre la app (madrugada, día, atardecer, noche), calculado con la
+   salida y la puesta del sol de cada día. Números en Geist; texto en Manrope. Superficies de vidrio, sin bordes. */
+@font-face { font-family: "Geist"; src: url(fonts/geist.woff2) format("woff2-variations"), url(fonts/geist.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url(fonts/manrope.woff2) format("woff2-variations"), url(fonts/manrope.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+
+:root[data-cielo] {
+  --font-display: "Manrope", -apple-system, system-ui, sans-serif;
+  --font-body: "Manrope", -apple-system, system-ui, sans-serif;
+  --font-num: "Geist", "Manrope", -apple-system, system-ui, sans-serif;
+  --radius: 22px;
+  --sol: #FFC84A; --coral: #FF6B5B; --menta: #5FE0B0; --perla: #D8E1F7; --nu: #820AD1;
+}
+/* Cielos oscuros: madrugada, atardecer y noche comparten la tinta; cambia el fondo y el vidrio. */
+:root[data-cielo="noche"], :root[data-cielo="madrugada"], :root[data-cielo="atardecer"] {
+  --ink: #EEF3FF; --muted: rgba(238, 243, 255, 0.64); --line: rgba(255, 255, 255, 0.08);
+  --surface: rgba(18, 32, 66, 0.62); --surface-2: rgba(30, 48, 94, 0.74); --surf-solida: #13244B;
+  --accent: #FFC84A; --accent-ink: #1A1405; --accent-soft: rgba(255, 200, 74, 0.16);
+  --hero-bg: rgba(18, 32, 66, 0.62); --hero-ink: #EEF3FF; --hero-muted: rgba(238, 243, 255, 0.64); --hero-neg: #FF8B7E;
+  --hero-line: rgba(255, 255, 255, 0.12); --hero-accent: #FFC84A;
+  --ok: #3DDC97; --warn: #FFC84A; --over: #FF7A6B; --ok-soft: rgba(61, 220, 151, 0.14);
+  --track: rgba(255, 255, 255, 0.11); --velo: rgba(3, 6, 14, 0.58);
+  --hoja-bg: linear-gradient(180deg, #142852 0%, #0C1836 45%, #08112A 100%);
+  --tab-bg: rgba(20, 34, 70, 0.84);
+  --bg: #050A17;
+  color-scheme: dark;
+}
+:root[data-cielo="madrugada"] { --surface: rgba(14, 30, 74, 0.6); --surface-2: rgba(26, 46, 100, 0.74); --surf-solida: #142A63; --tab-bg: rgba(16, 32, 80, 0.86); --bg: #0A1636;
+  --hoja-bg: linear-gradient(180deg, #17336E 0%, #10245A 45%, #0B1A44 100%); }
+:root[data-cielo="atardecer"] { --surface: rgba(40, 20, 66, 0.58); --surface-2: rgba(58, 32, 90, 0.74); --surf-solida: #2E1F58; --tab-bg: rgba(40, 20, 62, 0.86); --bg: #1C1A4E;
+  --hoja-bg: linear-gradient(180deg, #33276A 0%, #261C52 45%, #1A1540 100%); }
+:root[data-cielo="dia"] {
+  --ink: #0E1A33; --muted: rgba(14, 26, 51, 0.8); --line: rgba(14, 26, 51, 0.08);
+  --surface: rgba(255, 255, 255, 0.74); --surface-2: rgba(255, 255, 255, 0.94); --surf-solida: #FFFFFF;
+  --accent: #946300; --accent-ink: #FFFFFF; --accent-soft: rgba(217, 142, 0, 0.14);
+  --hero-bg: rgba(255, 255, 255, 0.74); --hero-ink: #0E1A33; --hero-muted: rgba(14, 26, 51, 0.8); --hero-neg: #D2402E;
+  --hero-line: rgba(14, 26, 51, 0.1); --hero-accent: #946300;
+  --ok: #0A7A50; --warn: #8F5A00; --over: #B8321F; --ok-soft: rgba(15, 163, 107, 0.12);
+  --track: rgba(14, 26, 51, 0.09); --velo: rgba(14, 26, 51, 0.32);
+  --hoja-bg: linear-gradient(180deg, #F7FAFE 0%, #EEF3FA 100%);
+  --tab-bg: rgba(255, 255, 255, 0.9);
+  --bg: #F4F7FB;
+  --graf: #B07600;
+  color-scheme: light;
+}
+:root[data-cielo="sol"] {
+  /* 16.2.1 · Sol «tarde azul y oro»: cielo azul de la tarde que baja a un horizonte dorado (la receta del atardecer, de día). */
+  --ink: #13203D; --muted: rgba(19, 32, 61, 0.8); --line: rgba(19, 32, 61, 0.08);
+  --surface: rgba(255, 255, 255, 0.56); --surface-2: rgba(255, 255, 255, 0.86); --surf-solida: #FFFFFF;
+  --accent: #8F5400; --accent-ink: #FFFFFF; --accent-soft: rgba(240, 160, 40, 0.16);
+  --hero-bg: rgba(255, 255, 255, 0.56); --hero-ink: #13203D; --hero-muted: rgba(19, 32, 61, 0.8); --hero-neg: #D2402E;
+  --hero-line: rgba(19, 32, 61, 0.1); --hero-accent: #8F5400;
+  --ok: #0A7A50; --warn: #8F5A00; --over: #B8321F; --ok-soft: rgba(15, 163, 107, 0.12);
+  --track: rgba(19, 32, 61, 0.10); --velo: rgba(19, 32, 61, 0.32);
+  --hoja-bg: linear-gradient(180deg, #F3F8FE 0%, #FCF2E3 100%);
+  --tab-bg: rgba(255, 255, 255, 0.88);
+  --bg: #F3DDBA;
+  color-scheme: light;
+}
+
+/* El cielo: un fondo fijo detrás de todo (y las estrellas de noche y de madrugada). */
+:root[data-cielo] { background: var(--bg); }
+:root[data-cielo] body { background: transparent; font-family: var(--font-body); }
+:root[data-cielo] { --cielo-fondo: radial-gradient(60% 30% at 88% 4%, rgba(150, 180, 255, 0.2) 0%, transparent 70%), linear-gradient(180deg, #10285A 0%, #0A1A3C 26%, #060E22 52%, #050A17 100%); }
+:root[data-cielo] body::before { content: ""; position: fixed; inset: 0; height: auto; z-index: -2; pointer-events: none; background: var(--cielo-fondo); }
+:root[data-cielo="madrugada"] { --cielo-fondo: radial-gradient(120% 30% at 40% 108%, rgba(255, 200, 205, 0.55) 0%, rgba(255, 200, 205, 0) 72%), linear-gradient(180deg, #0A1636 0%, #16306A 34%, #2C4C8E 62%, #6577B0 84%, #B4A2C6 100%); }
+:root[data-cielo="atardecer"] { --cielo-fondo: radial-gradient(130% 30% at 64% 108%, rgba(255, 196, 112, 0.85) 0%, rgba(255, 196, 112, 0) 70%), linear-gradient(180deg, #1C1A4E 0%, #3A2A70 32%, #6B3A7C 60%, #A84E72 82%, #DE7258 94%, #F4A55A 100%); }
+:root[data-cielo="dia"] { --cielo-fondo: radial-gradient(45% 22% at 86% 3%, rgba(255, 246, 214, 0.95) 0%, rgba(255, 246, 214, 0) 70%), linear-gradient(180deg, #78B4F2 0%, #A9D2FA 22%, #DCEBFB 44%, #F1F6FC 62%, #F4F7FB 100%); }
+:root[data-cielo="sol"] { --cielo-fondo: var(--fondo-sol); }
+:root[data-cielo="sol"] { --fondo-sol: radial-gradient(60% 24% at 88% 0%, rgba(255, 251, 232, 0.95) 0%, rgba(255, 251, 232, 0) 70%), radial-gradient(140% 32% at 45% 108%, rgba(255, 190, 110, 0.8) 0%, rgba(255, 190, 110, 0) 72%), linear-gradient(180deg, #5C9EE8 0%, #8BBCF2 20%, #BCD8F5 40%, #E4E2EE 58%, #FADCC0 78%, #FFC98A 100%);
+  --sol: #FFB547; --sol-ink: #2A1B04; --coral: #C2412D; --graf: #A8620A; }
+/* Sol: lo que queda sobre el azul de arriba necesita más contraste (textos grises, estados y el «$» pequeño). */
+:root[data-cielo="sol"] .cc-estado { background: rgba(255, 255, 255, 0.78); }
+:root[data-cielo="sol"] .cc-big small { opacity: 0.8; }
+:root[data-cielo="sol"][data-luz] .avatar { color: #08606F; }
+:root[data-cielo="sol"][data-luz] .ah-plan .ok { color: #0A6B47; }
+:root[data-cielo="sol"] .aj-volver { color: var(--ink); }
+/* 16.2.1 · Día: las mismas correcciones de contraste donde no llegaba a 4,5:1 (paleta y fondo sin cambios). */
+:root[data-cielo="dia"] .cc-estado { background: rgba(255, 255, 255, 0.78); }
+:root[data-cielo="dia"] .cc-big small { opacity: 0.8; }
+:root[data-cielo="dia"][data-luz] .avatar { color: #08606F; }
+:root[data-cielo="dia"][data-luz] .ah-plan .ok { color: #0A6B47; }
+:root[data-cielo="dia"] .aj-volver { color: var(--ink); }
+:root[data-cielo] body::after {
+  content: ""; position: fixed; left: 0; right: 0; top: 0; height: 52vh; z-index: -1; pointer-events: none; opacity: 0;
+  background: var(--estrellas, none) top center / 390px 380px repeat-x;
+}
+:root[data-cielo="noche"] body::after { opacity: 1; }
+:root[data-cielo="madrugada"] body::after { opacity: 0.45; }
+
+/* Números en Geist */
+:root[data-cielo] :is(.num, .big, .grande, .v, .valor, .cifra, .b-val, .qa-monto, #monto, .mv-val b, .cc-num) { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+:root[data-cielo] input[inputmode="numeric"], :root[data-cielo] input[inputmode="decimal"] { font-family: var(--font-num); }
+:root[data-cielo] h1, :root[data-cielo] h2, :root[data-cielo] h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+:root[data-cielo] h2 { font-weight: 800; }
+:root[data-cielo] .lbl, :root[data-cielo] .eyebrow, :root[data-cielo] .stats .k, :root[data-cielo] .resumen-mes .k { text-transform: none; letter-spacing: 0; font-size: 0.8rem; }
+
+/* Superficies de vidrio, sin bordes */
+:root[data-cielo] .card { background: var(--surface); border: 0; border-radius: 24px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+:root[data-cielo] .resumen { background: var(--surface); color: var(--ink); border-radius: 24px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+:root[data-cielo] .resumen .eyebrow { color: var(--muted); }
+:root[data-cielo] .resumen .meta, :root[data-cielo] .hero-pie { color: var(--muted); }
+:root[data-cielo] .big { font-family: var(--font-num); font-weight: 600; letter-spacing: -0.03em; }
+:root[data-cielo] .chip, :root[data-cielo] .sec, :root[data-cielo] input[type="text"], :root[data-cielo] input[type="date"], :root[data-cielo] input[type="month"], :root[data-cielo] input[type="search"], :root[data-cielo] select, :root[data-cielo] textarea {
+  border: 0; background: var(--surface-2); color: var(--ink); }
+:root[data-cielo] input::placeholder, :root[data-cielo] textarea::placeholder { color: var(--muted); }
+:root[data-cielo] .chip { border-radius: 14px; }
+:root[data-cielo] .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+:root[data-cielo] .sec { border-radius: 14px; font-weight: 800; }
+:root[data-cielo] .sec.accent { background: var(--sol); color: var(--sol-ink, #1A1206); }
+:root[data-cielo] .primary { background: var(--sol); color: var(--sol-ink, #1A1206); border-radius: 18px; font-weight: 800; min-height: 54px; }
+:root[data-cielo] .link { color: var(--accent); font-weight: 700; text-decoration: none; }
+:root[data-cielo] .link.peligro, :root[data-cielo] .sec.peligro { color: var(--over); }
+:root[data-cielo] .aviso { background: var(--accent-soft); color: var(--ink); border: 0; border-radius: 16px; }
+:root[data-cielo] .aviso.error { background: color-mix(in srgb, var(--over) 16%, transparent); }
+:root[data-cielo] .hint { color: var(--muted); }
+:root[data-cielo] .seg { background: var(--surface); border: 0; border-radius: 16px; padding: 4px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+:root[data-cielo] .seg button { border-radius: 12px; font-weight: 800; color: var(--muted); background: transparent; border: 0; }
+:root[data-cielo] .seg button[aria-pressed="true"] { background: var(--surface-2); color: var(--ink); box-shadow: none; }
+:root[data-cielo] details > summary { color: var(--ink); }
+:root[data-cielo] .barra { background: var(--track); }
+:root[data-cielo] .icob { border: 0; background: var(--surface); border-radius: 21px; color: var(--ink); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+:root[data-cielo] .icob[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+:root[data-cielo] .toast { background: var(--surf-solida); color: var(--ink); border: 0; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3); }
+:root[data-cielo] .info-btn { color: var(--muted); }
+:root[data-cielo] .info-txt { background: var(--surface-2); color: var(--muted); }
+:root[data-cielo] .vacio { color: var(--muted); }
+:root[data-cielo] .switch { background: var(--track); }
+:root[data-cielo] .switch.on { background: var(--ok); }
+

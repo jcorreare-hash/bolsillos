@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<!--@csp-->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuentas Claras</title>
+<meta name="description" content="Sus finanzas al día: gastos por quincena, ingresos, lo que le deben, el ritual de pago, el colchón y las deudas.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cuentas Claras">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#10285A">
+<script>
+/* v16 · Cielo: el fondo sigue la salida y la puesta del sol de Medellín de cada día (cálculo de la NOAA, sin internet).
+   Cinco cielos: madrugada (desde 1 hora antes de que salga el sol hasta 30 min después), día (hasta 25 min después del
+   mediodía solar, hacia las 12:15), sol (el dorado del sol fuerte: hasta 1 hora y cuarto antes de que se oculte, hacia las 4:30 p. m.),
+   atardecer (hasta hora y media después de que se oculte, hacia las 7:15 p. m.) y noche. En Ajustes puede dejarlo siempre de noche o de día. */
+window.ccSol = function (d) {
+  var lat = 6.2442, lon = -75.5812, tz = -5, r = Math.PI / 180;
+  var ini = new Date(d.getFullYear(), 0, 1), n = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - ini) / 864e5) + 1;
+  var g = 2 * Math.PI / 365 * (n - 1);
+  var eqt = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  var dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  var ha = Math.acos(Math.cos(90.833 * r) / (Math.cos(lat * r) * Math.cos(dec)) - Math.tan(lat * r) * Math.tan(dec)) / r;
+  return { sale: 720 - 4 * (lon + ha) - eqt + tz * 60, oculta: 720 - 4 * (lon - ha) - eqt + tz * 60 };
+};
+window.ccCieloDe = function (d) {
+  var s = window.ccSol(d), m = d.getHours() * 60 + d.getMinutes();
+  if (m >= s.sale - 60 && m < s.sale + 30) return 'madrugada';
+  var mediodia = (s.sale + s.oculta) / 2;
+  if (m >= s.sale + 30 && m < mediodia + 25) return 'dia';
+  if (m >= mediodia + 25 && m < s.oculta - 75) return 'sol';
+  if (m >= s.oculta - 75 && m < s.oculta + 90) return 'atardecer';
+  return 'noche';
+};
+window.ccPonerCielo = function () {
+  var pref = 'auto'; try { pref = localStorage.getItem('cc.cielo') || 'auto'; } catch (e) {}
+  var ahora = new Date(), c = pref === 'noche' || pref === 'dia' ? pref : window.ccCieloDe(ahora), h = document.documentElement;
+  if (h.getAttribute('data-cielo') !== c) {
+    var clara = c === 'dia' || c === 'sol';
+    h.setAttribute('data-cielo', c); h.setAttribute('data-luz', clara ? 'clara' : 'oscura'); h.setAttribute('data-tema', clara ? 'claro' : 'oscuro');
+    var tc = { noche: '#10285A', madrugada: '#0A1636', atardecer: '#1C1A4E', dia: '#78B4F2', sol: '#5C9EE8' }[c];
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', tc);
+  }
+  return c;
+};
+(function () {
+  // Estrellas: siempre las mismas (una semilla fija), en una franja que se repite a lo ancho.
+  var s = 7, rnd = function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }, h = '';
+  for (var i = 0; i < 38; i++) { var x = rnd() * 390, y = rnd() * 360, o = 0.15 + rnd() * 0.5, z = rnd() < 0.15 ? 1.6 : 1; h += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + z + '" fill="#fff" opacity="' + o.toFixed(2) + '"/>'; }
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 380">' + h + '</svg>';
+  document.documentElement.style.setProperty('--estrellas', 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")');
+  window.ccPonerCielo();
+})();
+</script>
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<style>
+/*@estilos*/
+</style>
+</head>
+<body>
+
+<!-- CONECTAR -->
+<div class="app" id="pantallaConectar" hidden>
+  <section class="conectar">
+    <img class="logo" src="icons/icon-180.png" alt="">
+    <div>
+      <h1 class="marca">Cuentas <span>Claras</span></h1>
+      <p class="lema">Cuentas claras y el chocolate espeso.</p>
+    </div>
+    <div id="instalar" class="card" hidden>
+      <h2>Instálela como app</h2>
+      <ol>
+        <li>Toque el botón Compartir de Safari (el cuadro con la flecha hacia arriba).</li>
+        <li>Elija <b>Agregar a inicio</b> y luego <b>Agregar</b>.</li>
+        <li>Abra Cuentas Claras desde el ícono nuevo y pegue ahí el código.</li>
+      </ol>
+      <p class="hint">Instálela antes de pegar el código: la app instalada guarda su conexión aparte de Safari.</p>
+      <button type="button" class="link" id="usarNavegador">Prefiero usarla en el navegador</button>
+    </div>
+    <form id="formConectar" class="card" autocomplete="off" novalidate>
+      <h2>Conecte la app con su hoja</h2>
+      <p class="hint">Abra su hoja de Google, pestaña <b>conexion</b>, y copie la celda A2. Si todavía no tiene hoja, abra la guía de abajo.</p>
+      <div><label for="codigo" class="lbl">Código de conexión</label><textarea id="codigo" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Pegue aquí el código"></textarea></div>
+      <p id="conectarError" class="aviso error" hidden></p>
+      <button type="submit" class="primary" id="btnConectar">Conectar</button>
+    </form>
+    <details class="card guia" id="guiaConectar">
+      <summary><b>¿Primera vez? Así crea y conecta su hoja</b></summary>
+      <p class="hint">Unos 10 minutos, mejor desde un computador. Cada persona tiene su propia hoja: sus registros nunca se mezclan con los de nadie.</p>
+      <ol>
+        <li><b>Use su cuenta personal de Google</b>, no la del trabajo: en una cuenta de la empresa, los administradores pueden ver sus archivos.</li>
+        <li>Entre a <b>sheets.new</b> para crear una hoja en blanco y póngale de nombre <b>Cuentas Claras</b>.</li>
+        <li>En el menú de la hoja, <b>Extensiones › Apps Script</b>. Borre lo que aparece, pegue el código del puente y toque <b>Guardar</b>.<br><button type="button" class="sec" data-copiar-guia="puente" style="margin-top:8px">Copiar el código del puente</button></li>
+        <li>Arriba a la derecha, <b>Implementar › Nueva implementación</b>. En el engranaje elija <b>Aplicación web</b>. En "Ejecutar como" deje <b>Yo</b> y en "Quién tiene acceso" elija <b>Cualquier persona</b>. Toque <b>Implementar</b>.</li>
+        <li>Google le pide permiso: <b>Autorizar acceso</b> y elija su cuenta. Si sale "Google no verificó esta app", toque <b>Configuración avanzada › Ir a… › Permitir</b>. Es su propio código, en su propia cuenta.</li>
+        <li>En Apps Script, en la barra de arriba, elija la función <code>crearCodigo</code> y toque <b>Ejecutar</b>. Si le dice que no encontró el enlace, copie la URL de la aplicación web (termina en <code>/exec</code>), péguela en la celda <b>C2</b> de la pestaña <b>conexion</b> de su hoja y vuelva a ejecutar.</li>
+        <li>En su hoja, pestaña <b>conexion</b>, copie la celda <b>A2</b> y péguela arriba, en "Código de conexión". En el celular puede abrirla con la app de Google Sheets.</li>
+      </ol>
+      <p class="hint">Ese código es la llave de sus datos: no se lo pase a nadie.</p>
+      <h3>¿Se enreda? Pídale ayuda a su Claude</h3>
+      <p class="hint">Copie este mensaje y péguelo en Claude: le explica la app y le ayuda paso a paso a conectarla y a armar su plan, sin pedirle claves.</p>
+      <button type="button" class="sec" data-copiar-guia="prompt">Copiar mensaje para Claude</button>
+      <textarea id="guiaCopia" readonly hidden aria-label="Texto para copiar" style="margin-top:8px;min-height:9em"></textarea>
+    </details>
+  </section>
+</div>
+
+<!-- EMPEZAR: la primera vez, con una hoja nueva -->
+<div class="app" id="pantallaInicio" hidden>
+  <section class="conectar" id="inicioBody"></section>
+</div>
+
+<!-- APP -->
+<div class="app" id="pantallaApp" hidden>
+  <header class="top">
+    <div class="izq">
+      <h1 class="marca">Cuentas <span>Claras</span></h1>
+      <button type="button" class="estado" id="estado" aria-live="polite"><i></i><span>Al día</span></button>
+    </div>
+    <div class="der">
+      <nav class="per" id="perNav" aria-label="Cambiar de periodo">
+        <button type="button" class="flecha" id="prev" aria-label="Anterior">‹</button>
+        <button type="button" id="perLabel" class="per-label num" aria-label="Volver al periodo actual">—</button>
+        <button type="button" class="flecha" id="next" aria-label="Siguiente">›</button>
+      </nav>
+      <button type="button" class="icob" id="btnDiscreto" aria-pressed="false" aria-label="Ocultar las cifras"></button>
+      <button type="button" class="icob" id="btnAjustes" aria-pressed="false" aria-label="Ajustes"></button>
+    </div>
+  </header>
+
+  <!-- HOY -->
+  <section id="tab-hoy" class="tab">
+    <div id="escudo"></div>
+    <div id="hero" class="resumen" aria-live="polite">
+      <p class="eyebrow">Le queda esta quincena</p>
+      <p class="big">$ —</p>
+      <p class="meta">Cargando sus cuentas…</p>
+    </div>
+    <div id="barrido" class="card" hidden></div>
+    <div id="cuadre" class="card" hidden></div>
+    <div id="cierre" class="card cierre mini" hidden></div>
+    <section id="proximos"></section>
+    <section id="plataSec">
+      <div id="plataCab"></div>
+      <div id="mosaico" class="mosaico"></div>
+    </section>
+    <section id="movSec">
+      <button type="button" class="fila-card" id="movAbrir" data-mov-ver="1" aria-expanded="false"><span data-ico="lista"></span><span><b>Movimientos</b><small id="movAbrirSub"></small></span><span class="f">›</span></button>
+      <div id="movPanel" class="card" hidden>
+        <div class="cab"><h2>Movimientos</h2><span class="mv-herr"><button type="button" class="icob" id="movBtnBuscar" data-mov-buscar="1" aria-pressed="false" aria-label="Buscar"></button><button type="button" class="icob" id="movBtnFiltro" data-mov-filtrar="1" aria-pressed="false" aria-label="Filtrar por categoría"></button><button type="button" class="icob" data-mov-ocultar="1" aria-label="Cerrar los movimientos"></button></span></div>
+        <div class="mv-buscar" id="movBuscarWrap" hidden><span data-ico="lupa"></span><input id="movQ" type="search" placeholder="Buscar en toda la historia" autocomplete="off" autocapitalize="none" enterkeyhint="search" aria-label="Buscar en los movimientos"><button type="button" id="movQx" aria-label="Borrar la búsqueda" hidden>✕</button></div>
+        <div id="movFiltros" class="mv-filtros" hidden></div>
+        <div id="movDiaNav"></div>
+        <div id="movs"></div>
+        <span id="nMov" hidden></span>
+      </div>
+    </section>
+  </section>
+
+  <!-- PLATA -->
+  <section id="tab-plata" class="tab" hidden>
+    <div id="plataResumen" class="resumen"><p class="eyebrow">Entró extra</p><p class="big">$ —</p></div>
+    <div class="seg" id="plataSeg" role="group" aria-label="Qué quiere registrar">
+      <button type="button" data-platavista="ing" aria-pressed="true">Me entró plata</button>
+      <button type="button" data-platavista="pres" aria-pressed="false">Presté plata</button>
+    </div>
+    <p id="puenteAviso" class="aviso error" hidden>Para guardar ingresos y préstamos falta actualizar el puente de su hoja: vuelva a pegar el código del puente en Apps Script y publique una versión nueva.</p>
+
+    <form id="formIngreso" class="card" autocomplete="off" novalidate>
+      <div id="ingInfoTxt"></div>
+      <div>
+        <div class="cab"><label class="lbl" for="ingTipo">Qué entró</label><span id="ingInfoBtn"></span></div>
+        <select id="ingTipo" class="sel-grande">
+          <option value="negocio">Negocio o venta</option>
+          <option value="extra">Trabajo extra</option>
+          <option value="prestamo">Me pagaron un préstamo</option>
+          <option value="comision">Comisión</option>
+          <option value="reembolso">Reembolso (caja menor, refrigerios)</option>
+          <option value="otro">Otro ingreso</option>
+        </select>
+      </div>
+      <div id="ingPrestamoWrap" hidden>
+        <label class="lbl" for="ingPrestamos">Quién le pagó</label>
+        <select id="ingPrestamos" class="sel-grande"></select>
+      </div>
+      <div class="row2">
+        <div><label for="ingMonto" class="lbl">Valor</label><input id="ingMonto" type="text" inputmode="numeric" placeholder="$ 0"></div>
+        <div><label for="ingFecha" class="lbl">Fecha</label><input id="ingFecha" type="date"></div>
+      </div>
+      <div><label for="ingConcepto" class="lbl">Concepto</label><input id="ingConcepto" type="text" maxlength="60" placeholder="Ej: Reembolso refrigerios" autocapitalize="sentences"></div>
+      <div id="ingCubreWrap" hidden>
+        <span class="lbl">¿Qué adelantos de caja menor cubre?</span>
+        <div class="lista-chk" id="ingCubre"></div>
+      </div>
+      <div id="ingDestinosWrap">
+        <label class="lbl" id="ingDestinoLbl" for="ingDestino">A dónde va</label>
+        <select id="ingDestino" class="sel-grande"></select>
+        <p class="hint" id="ingDestinoSug" style="margin:6px 0 0"></p>
+      </div>
+      <div id="ingReparto" class="reparto" hidden></div>
+      <button type="submit" class="primary" id="ingGuardar">Registrar</button>
+      <p class="hint" id="ingSugerido"></p>
+    </form>
+
+    <form id="formPrestamo" class="card" autocomplete="off" novalidate hidden>
+      <div class="seg" id="presTipoSeg" role="group" aria-label="Tipo de préstamo"><button type="button" data-prestipo="persona" aria-pressed="true">A una persona</button><button type="button" data-prestipo="trabajo" aria-pressed="false">Del trabajo</button></div>
+      <div class="row2">
+        <div><label for="presPersona" class="lbl" id="presPersonaLbl">A quién</label><input id="presPersona" type="text" maxlength="40" list="personasList" autocapitalize="words" placeholder="Nombre"></div>
+        <div><label for="presMonto" class="lbl">Valor</label><input id="presMonto" type="text" inputmode="numeric" placeholder="$ 0"></div>
+      </div>
+      <datalist id="personasList"></datalist>
+      <div class="row2">
+        <div><label for="presNota" class="lbl">Nota</label><input id="presNota" type="text" maxlength="60" placeholder="Opcional" autocapitalize="sentences"></div>
+        <div><label for="presFecha" class="lbl">Fecha</label><input id="presFecha" type="date"></div>
+      </div>
+      <div>
+        <label class="lbl" for="presOrigenes">De dónde salió la plata</label>
+        <select id="presOrigenes" class="sel-grande"></select>
+      </div>
+      <p class="hint" id="presCosto" hidden></p>
+      <button type="submit" class="primary" id="presGuardar">Registrar</button>
+    </form>
+
+    <section class="card" id="meDeben"></section>
+
+    <section class="card" id="ingresosPer"></section>
+  </section>
+
+  <!-- PAGO -->
+  <section id="tab-pago" class="tab" hidden>
+    <div id="pagoBody" class="tab"><p class="vacio">Cargando el plan de pago…</p></div>
+  </section>
+
+  <!-- METAS -->
+  <section id="tab-metas" class="tab" hidden>
+    <div class="seg" id="metasSeg" role="group" aria-label="Vista de metas">
+      <button type="button" data-metasvista="ahorro" aria-pressed="true">Ahorro</button>
+      <button type="button" data-metasvista="deudas" aria-pressed="false">Deudas</button>
+      <button type="button" data-metasvista="planes" aria-pressed="false">Mis planes</button>
+    </div>
+    <div id="metasBody" class="tab"><p class="vacio">Cargando…</p></div>
+  </section>
+
+  <!-- MES -->
+  <section id="tab-mes" class="tab" hidden>
+    <div class="seg" id="mesSeg" role="group" aria-label="Vista del mes">
+      <button type="button" data-mesvista="resumen" aria-pressed="true">Resumen</button>
+      <button type="button" data-mesvista="graficos" aria-pressed="false">Gráficos</button>
+      <button type="button" data-mesvista="viene" aria-pressed="false">Lo que viene</button>
+      <button type="button" data-mesvista="renta" aria-pressed="false">Renta</button>
+    </div>
+    <div id="mesBody" class="tab"><p class="vacio">Cargando…</p></div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section id="tab-ajustes" class="tab" hidden>
+    <div class="aj-head"><button type="button" class="aj-volver" id="ajVolver" aria-label="Volver"><span data-ico="volver"></span>Volver</button></div>
+    <h2 style="margin:0;font-size:1.5rem" id="ajTitulo">Ajustes</h2>
+    <section id="seguridad"></section>
+    <section id="ajustesCard" hidden>
+      <div id="ajustesBody" class="editor" style="margin:0"></div>
+    </section>
+    <section class="card" id="conexionCard" hidden>
+      <h2>Conexión</h2>
+      <p class="hint" id="infoSync">—</p>
+      <div class="botones">
+        <button type="button" class="sec" id="btnSync">Sincronizar ahora</button>
+        <button type="button" class="link peligro" id="btnDesconectar">Desconectar este celular</button>
+      </div>
+      <details id="atajoDatos">
+        <summary>Datos para el atajo de iPhone</summary>
+        <p class="hint">Para el atajo "Anotar gasto" de la app Atajos. Copie cada dato y péguelo en la acción "Obtener contenido de URL" del atajo. No comparta el atajo con nadie: lleva su clave.</p>
+        <div class="botones"><button type="button" class="sec" data-copiar="u">Copiar enlace del puente</button><button type="button" class="sec" data-copiar="k">Copiar clave</button></div>
+        <input type="text" id="atajoCopia" readonly aria-label="Dato copiado" hidden>
+      </details>
+      <details id="cambiarCodigo">
+        <summary>Cambiar código de conexión</summary>
+        <p class="hint">Hágalo si el código se pudo haber visto (una captura, un chat) o si perdió otro celular conectado. En su hoja: <b>Extensiones › Apps Script</b>, elija la función <b>cambiarCodigo</b> y toque Ejecutar. El código viejo deja de funcionar en todos los aparatos. Copie la celda A2 nueva y péguela aquí.</p>
+        <input type="text" id="codigoNuevo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Pegue aquí el código nuevo" aria-label="Código de conexión nuevo">
+        <p class="hint error" id="codigoNuevoError" hidden></p>
+        <div class="botones"><button type="button" class="sec accent" id="btnCodigoNuevo">Usar el código nuevo</button></div>
+      </details>
+      <div class="botones" id="confirmDesc" hidden>
+        <span class="hint">Se borra la copia de este celular; sus datos siguen en la hoja.</span>
+        <button type="button" class="link peligro" id="btnDescSi">Sí, desconectar</button>
+        <button type="button" class="link" id="btnDescNo">No</button>
+      </div>
+    </section>
+    <section class="card" id="aparienciaCard" hidden></section>
+    <section class="card" id="acercaCard" hidden></section>
+  </section>
+</div>
+
+<div id="masMenu" class="mas-menu" hidden>
+  <div class="mas-fondo" aria-hidden="true"></div>
+  <div class="mas-ops" role="menu" aria-label="Más opciones">
+    <button type="button" role="menuitem" data-ir-ingreso="1"><span data-ico="ingreso"></span>Ingreso</button>
+    <button type="button" role="menuitem" data-cc-plata-accion="mover"><span data-ico="flechas"></span>Mover plata</button>
+    <button type="button" role="menuitem" data-abrir-cuadre="1"><span data-ico="cuadre"></span>Cuadre</button>
+  </div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Secciones" hidden>
+  <div class="in">
+    <button type="button" data-tab="hoy" aria-current="page"><span data-ico="hoy"></span>Hoy</button>
+    <button type="button" data-tab="plata"><span data-ico="plata"></span>Plata</button>
+    <button type="button" class="tab-mas" data-qa-abrir="1" aria-label="Anotar un gasto"><span data-ico="mas"></span></button>
+    <button type="button" data-tab="metas"><span data-ico="metas"></span>Metas</button>
+    <button type="button" data-tab="mes"><span data-ico="mes"></span>Mes</button>
+  </div>
+</nav>
+<div id="qaFondo" class="qa-fondo" hidden></div>
+<section id="qa" class="qa" hidden role="dialog" aria-modal="true" aria-label="Anotar un gasto"></section>
+<div id="bloqueo" class="bloqueo" hidden>
+  <div class="bq-arriba">
+    <span class="logo cc-logo" id="bqLogo"><img src="icons/icon-180.png" alt="" style="width:100%;height:100%"></span>
+    <h1 class="marca">Cuentas Claras</h1>
+    <p class="bq-saludo" id="bqSaludo">Protegida con Face ID</p>
+  </div>
+  <button type="button" class="bq-fid" id="btnDesbloquear"><span id="bqCara" aria-hidden="true"></span><b>Toque para entrar con Face ID</b></button>
+  <p id="bloqueoError" class="aviso error" hidden></p>
+  <button type="button" class="link" id="btnSinFaceId">¿No funciona? Entre con su código de conexión</button>
+  <div id="bloqueoCodigo" class="editor" hidden>
+    <textarea id="codigoBloqueo" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Pegue el código de la celda A2"></textarea>
+    <button type="button" class="sec" id="btnCodigoBloqueo">Entrar</button>
+  </div>
+</div>
+<div id="cubierta" class="cubierta" hidden aria-hidden="true"><span class="logo cc-logo" id="cbLogo"><img src="icons/icon-180.png" alt="" style="width:100%;height:100%"></span><p class="marca">Cuentas Claras</p></div>
+<div id="ccHojaFondo" class="cc-hoja-fondo" data-cc-cerrar="1" hidden></div>
+<section id="ccHoja" class="cc-hoja" role="dialog" aria-modal="true" hidden></section>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+/*@app*/
+})();
+</script>
+</body>
+</html>

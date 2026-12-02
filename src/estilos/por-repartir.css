@@ -1,0 +1,18 @@
+/* ===== v15 · Por repartir ===== */
+.dd-cuadre { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700; color: var(--hero-muted); background: var(--hero-line); padding: 4px 10px; border-radius: 999px; width: max-content; }
+.dd-cuadre.ok { color: #BFE6C9; background: rgba(108, 196, 143, 0.18); }
+.dd-stack { display: flex; height: 12px; border-radius: 7px; overflow: hidden; gap: 2px; margin: 10px 0 8px; }
+.dd-stack i { display: block; height: 100%; min-width: 3px; }
+.dd-partes2 { display: grid; gap: 7px; }
+.dd-partes2 > div { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 9px; align-items: center; font-size: 0.92rem; }
+.dd-partes2 .pt { width: 10px; height: 10px; border-radius: 3px; }
+.dd-partes2 .n { color: var(--hero-ink); min-width: 0; }
+.dd-partes2 .n small { display: block; font-size: 0.74rem; color: var(--hero-muted); }
+.dd-partes2 .num { color: var(--hero-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.dd-partes2 .num.neg { color: var(--hero-neg); }
+.paso.esperado { opacity: 0.6; }
+.paso.esperado .paso-nota { font-style: italic; }
+.paso.apartado .check { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.pagar-fila { display: flex; justify-content: flex-end; margin: -2px 0 6px; }
+.pagar-fila .link { padding: 2px 0; min-height: 0; font-size: 0.86rem; }
+.resumen .big.neg { color: var(--hero-neg); }

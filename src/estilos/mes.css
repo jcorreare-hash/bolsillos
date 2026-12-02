@@ -1,0 +1,72 @@
+/* ---------- v16.1 · Mes: líneas en vez de anillo y meses con un toque ---------- */
+.cc-lineas { margin-top: 10px; display: grid; }
+.cc-ln { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.cc-ln:last-child { border-bottom: 0; }
+.cc-ln .pt { width: 10px; height: 10px; border-radius: 4px; flex: none; }
+.cc-ln .t { flex: 1; min-width: 0; display: grid; gap: 6px; font-weight: 700; font-size: 0.88rem; }
+.cc-ln .bar { display: block; height: 4px; border-radius: 2px; background: var(--track); overflow: hidden; }
+.cc-ln .bar i { display: block; height: 100%; border-radius: 2px; }
+.cc-ln .v { font-family: var(--font-num); font-weight: 600; font-size: 0.95rem; letter-spacing: -0.02em; white-space: nowrap; text-align: right; display: grid; }
+.cc-ln .v small { font-family: var(--font-body); font-weight: 700; font-size: 0.72rem; color: var(--muted); letter-spacing: 0; }
+.cc-meses { display: flex; gap: 6px; overflow-x: auto; padding: 4px; border-radius: 16px; background: var(--surface); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); scrollbar-width: none; }
+.cc-meses::-webkit-scrollbar { display: none; }
+.cc-meses button { all: unset; cursor: pointer; flex: 1 0 auto; text-align: center; padding: 9px 12px; border-radius: 12px; font-weight: 800; font-size: 0.86rem; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.cc-meses button small { font-weight: 800; font-size: 0.7rem; padding: 1px 7px; border-radius: 999px; background: var(--track); }
+.cc-meses button[aria-pressed="true"] { background: var(--surface-2); color: var(--ink); }
+.cc-mes-tot { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 0.85rem; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.cc-mes-tot b { color: var(--ink); font-family: var(--font-num); font-weight: 600; }
+button.cc-tot { all: unset; box-sizing: border-box; display: block; cursor: pointer; font-family: var(--font-num); font-weight: 600; font-size: 2.6rem; letter-spacing: -0.045em; line-height: 1; margin-top: 14px; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+button.cc-tot:focus-visible { outline: 2px solid var(--sol); outline-offset: 4px; border-radius: 8px; }
+:root[data-cielo] .dona { display: none; }
+
+/* 16.3 · Deudas pagadas: una línea de vidrio plegada y, abierta, la lista con su último pago */
+:root[data-cielo] .pg-cab > svg { color: var(--ok); }
+.pg-lista { background: var(--surface); border-radius: 22px; padding: 6px 16px; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); margin-top: -4px; }
+.pg-fila { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 0; }
+.pg-fila + .pg-fila, .pg-lista .confirma-quitar + .pg-fila { border-top: 1px solid var(--line); }
+.pg-ic { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; color: var(--ok); background: var(--ok-soft); }
+.pg-t { min-width: 0; display: grid; gap: 2px; }
+.pg-t b { font-weight: 800; font-size: 0.95rem; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-t small { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+.pg-q { border: 0; background: transparent; color: var(--over); font: 700 0.85rem var(--font-body); padding: 6px 2px; cursor: pointer; }
+.pg-lista .confirma-quitar { margin: 0 0 12px; }
+
+/* v16 · Reverso de las tarjetas: dos filas compactas (fechas; tasa y manejo) y la opción "La pago completa". */
+.tc .dorso { gap: 6px; padding-top: 52px; }
+.tc .of { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tc .tcmini { margin-top: 0; white-space: nowrap; }
+.tc .tcmini + .tcmini { margin-top: -1px; }
+.tc .tcmini span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.tc .dd2 > span:first-child { white-space: nowrap; }
+.tc-check { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 16px; background: var(--surface); cursor: pointer; }
+.tc-check input { margin-top: 2px; }
+.tc-check span { display: grid; gap: 2px; }
+.tc-check b { font-weight: 800; font-size: 0.92rem; }
+.tc-check small { font-weight: 600; font-size: 0.78rem; color: var(--muted); }
+/* 16.1.1: en Detalle, el nombre de cada dato no se parte palabra por palabra */
+:root[data-cielo] .kv-dl { grid-template-columns: auto minmax(0, 1fr); }
+:root[data-cielo] .kv-dl dt { white-space: nowrap; }
+:root[data-cielo] .kv-dl dd { overflow-wrap: anywhere; }
+/* 16.2.1 · Detalle de deudas y tarjetas: filas independientes, el valor siempre en una línea. */
+.kv-filas { display: grid; gap: 8px; margin: 0; font-size: 0.9rem; }
+.kv-filas > div { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.kv-filas dt { color: var(--muted); min-width: 0; }
+.kv-filas dd { margin: 0; text-align: right; font-weight: 600; white-space: nowrap; }
+.kv-filas + .hint { padding-top: 10px; border-top: 1px solid var(--line); }
+
+
+/* v17 · Mes: fichas de lo no planeado, lo que se fue sin anotar y lo asumido; su patrón y Mi regla */
+.mes-marcas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 0; }
+.mes-marcas div { border-radius: 18px; padding: 11px 13px; background: var(--accent-soft); }
+.mes-marcas div.r { background: color-mix(in srgb, var(--over) 16%, transparent); }
+.mes-marcas small { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+.mes-marcas b { font-family: var(--font-num); font-size: 1.12rem; }
+.mes-marcas em { display: block; font-style: normal; font-size: 0.74rem; color: var(--muted); }
+.mes-conducta { border-radius: 22px; padding: 14px; background: rgba(255, 255, 255, 0.06); }
+.mes-conducta > small { display: block; font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+.mes-conducta > p { margin: 4px 0 10px; font-size: 0.95rem; font-weight: 700; line-height: 1.4; }
+.mes-regla { border-radius: 14px; padding: 10px 12px; background: rgba(180, 140, 255, 0.14); font-size: 0.9rem; line-height: 1.4; }
+.mes-regla > b { display: block; color: var(--caj-l, #B48CFF); }
+.mes-regla p { margin: 4px 0 0; }
+.mes-regla label { display: grid; gap: 4px; margin-top: 8px; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.mes-regla input { height: 42px; border: 0; border-radius: 12px; padding: 0 12px; background: rgba(255, 255, 255, 0.08); color: var(--ink); font: inherit; }

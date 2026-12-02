@@ -1,0 +1,76 @@
+/* ---------- v16 · Plata: sus cuentas ---------- */
+:root[data-cielo] #plataSeg { display: none; }
+#plataResumen.cc-hub { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0 2px; gap: 0; }
+/* 16.3 · La cifra grande mide lo mismo en Hoy y en Plata; solo se achica si de verdad no cabe (ajustarCifras). */
+.cc-hub .cc-big { cursor: default; }
+.cc-acc3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 16px; padding: 6px; border-radius: 24px; background: var(--surface); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.cc-acc3 button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center; gap: 5px; padding: 10px 0 9px; border-radius: 18px; font-weight: 800; font-size: 0.8rem; color: var(--ink); }
+.cc-acc3 button[aria-pressed="true"] { background: var(--surface-2); }
+.cc-cuenta { border-radius: 24px; background: var(--surface); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); padding: 4px 16px; }
+.cc-cab { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+.cc-cab .t { flex: 1; min-width: 0; display: grid; }
+.cc-cab .t b { font-weight: 800; font-size: 1rem; }
+.cc-cab .t small { font-weight: 600; font-size: 0.76rem; color: var(--muted); }
+.cc-cab .v { font-family: var(--font-num); font-weight: 600; font-size: 1.15rem; letter-spacing: -0.03em; white-space: nowrap; }
+.cc-fc { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 0; border-top: 1px solid var(--line); color: var(--ink); }
+.cc-fc:disabled { cursor: default; opacity: 0.75; }
+.cc-fc .pt { width: 8px; height: 8px; border-radius: 50%; flex: none; margin: 0 4px 0 2px; }
+.cc-fc .t { flex: 1; min-width: 0; display: grid; font-weight: 700; font-size: 0.9rem; }
+.cc-fc .t small { font-weight: 600; font-size: 0.75rem; color: var(--muted); }
+.cc-fc .v { font-family: var(--font-num); font-weight: 600; font-size: 0.98rem; letter-spacing: -0.02em; white-space: nowrap; }
+.cc-cuenta + .cc-cuenta { margin-top: -6px; }
+:root[data-cielo] #meDeben, :root[data-cielo] #ingresosPer { background: var(--surface); }
+:root[data-cielo] .sec-head h2 { font-weight: 800; }
+:root[data-cielo] .avatar { background: color-mix(in srgb, #45D6E8 20%, transparent); color: #45D6E8; border: 0; }
+:root[data-luz="clara"] .avatar { color: #0A7F92; }
+:root[data-cielo] .mov { border-color: var(--line); }
+:root[data-cielo] .mov .valor.mas { color: var(--ok); }
+:root[data-cielo] .mov .det { color: var(--muted); }
+
+/* Mover plata */
+.cc-monto { display: flex; justify-content: center; align-items: flex-start; gap: 4px; margin: 18px 0 6px; }
+.cc-monto small { font-family: var(--font-num); font-size: 1.5rem; opacity: 0.55; margin-top: 10px; }
+.cc-monto input { all: unset; box-sizing: border-box; width: 100%; max-width: 280px; text-align: center; font-family: var(--font-num); font-weight: 600; font-size: 3.2rem; letter-spacing: -0.045em; color: var(--ink); caret-color: var(--sol); }
+.cc-monto input::placeholder { color: var(--muted); }
+.cc-dea { position: relative; display: grid; gap: 6px; margin-top: 10px; padding: 14px; border-radius: 22px; background: var(--surface); }
+.cc-dea .lbl { margin: 0; }
+.cc-dea select { margin-bottom: 4px; }
+.cc-swap { all: unset; cursor: pointer; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 19px; display: grid; place-items: center; background: var(--surf-solida); color: var(--ink); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+.cc-aviso { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; padding: 12px 14px; border-radius: 18px; font-weight: 600; font-size: 0.85rem; line-height: 1.35; }
+.cc-aviso svg { flex: none; margin-top: 1px; }
+.cc-aviso.ok { background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.cc-aviso.ok svg, .cc-aviso.ok b { color: var(--ok); }
+.cc-aviso.mal { background: color-mix(in srgb, var(--sol) 14%, transparent); }
+.cc-aviso.mal svg, .cc-aviso.mal b { color: var(--sol); }
+:root[data-luz="clara"] .cc-aviso.mal svg, :root[data-luz="clara"] .cc-aviso.mal b { color: var(--accent); }
+
+/* Cuadre por cuenta */
+:root[data-cielo] #cuadre { gap: 12px; }
+.cq-caja { border-radius: 20px; background: var(--surface-2); padding: 12px; display: grid; gap: 10px; }
+.cq-cab { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.92rem; }
+.cq-cab .cc-ic { width: 32px; height: 32px; border-radius: 11px; }
+.cq-par { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cq-par > div, .cq-par > label { border-radius: 16px; background: var(--surface); padding: 9px 11px; display: grid; gap: 3px; min-width: 0; }
+.cq-par small { font-weight: 700; font-size: 0.72rem; color: var(--muted); }
+.cq-par .v { font-family: var(--font-num); font-weight: 600; font-size: 1.02rem; letter-spacing: -0.02em; }
+.cq-par input { all: unset; box-sizing: border-box; width: 100%; font-family: var(--font-num); font-weight: 600; font-size: 1.02rem; color: var(--ink); min-height: 24px; }
+.cq-par label:focus-within { box-shadow: inset 0 0 0 1.5px var(--sol); }
+.cq-dif { margin: 0; font-weight: 800; font-size: 0.8rem; }
+.cq-dif:empty { display: none; }
+.cq-dif .ok { color: var(--ok); } .cq-dif .mal { color: var(--over); } .cq-dif .aviso { color: var(--sol); background: none; padding: 0; }
+:root[data-luz="clara"] .cq-dif .aviso { color: var(--accent); }
+:root[data-cielo] .reparto { background: var(--surface-2); border: 0; border-radius: 18px; }
+:root[data-cielo] .reparto .fuerte { color: var(--ok); }
+:root[data-cielo] .reparto .fuerte.mal { color: var(--over); }
+:root[data-cielo] .cc-monto input, :root[data-cielo] .cq-par input { background: transparent; border: 0; padding: 0; min-height: 0; border-radius: 0; box-shadow: none; }
+:root[data-cielo] .cc-monto input { min-height: 60px; }
+
+
+/* v17 · Repartir el pago vive en Plata */
+.cc-pagof { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px; border: 0; border-radius: 18px; padding: 12px 14px; background: rgba(255, 255, 255, 0.07); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.cc-pagof.pend { background: rgba(255, 200, 74, 0.14); }
+.cc-pagof.pend svg { color: var(--sol); }
+.cc-pagof span:not(.ch) { flex: 1; min-width: 0; }
+.cc-pagof b { display: block; font-weight: 800; }
+.cc-pagof small { color: var(--muted); font-size: 0.8rem; }
+.cc-pagof .ch { font-size: 1.3rem; }

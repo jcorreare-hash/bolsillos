@@ -1,0 +1,14 @@
+{
+  "name": "cuentas-claras",
+  "private": true,
+  "description": "Herramientas para armar y probar Cuentas Claras. La app publicada no usa nada de esto.",
+  "scripts": {
+    "armar": "python3 herramientas/armar.py",
+    "revisar": "eslint --no-config-lookup -c herramientas/eslint.config.mjs dist/app.js"
+  },
+  "devDependencies": {
+    "acorn": "^8.14.0",
+    "acorn-walk": "^8.3.4",
+    "eslint": "^9.17.0"
+  }
+}
