@@ -42,7 +42,7 @@
     }).join('') + '</div></div>';
   }
   function interruptorNoPlan(Q) {
-    return '<button type="button" class="qa-noplan" data-qa-noplan="1" role="switch" aria-checked="' + !!Q.noPlan + '"><span><b>No estaba planeado</b><small>Para ver después qué compras fueron de impulso</small></span><span class="switch' + (Q.noPlan ? ' on' : '') + '" aria-hidden="true"><i></i></span></button>';
+    return '<button type="button" class="chip qa-np" data-qa-noplan="1" role="switch" aria-checked="' + !!Q.noPlan + '" aria-pressed="' + !!Q.noPlan + '">' + (Q.noPlan ? '✓ ' : '') + 'No estaba planeado</button>';
   }
 
   /* La pausa después del pago: un gusto grande en las horas siguientes a que entra la plata hace que la app pregunte,
@@ -134,6 +134,7 @@
   document.addEventListener('click', function (e) {
     var t = e.target, b; if (!t.closest) return;
     var Q = S.qa;
+    if (t.closest('[data-plan-abrir]')) { S.planAbierto = !S.planAbierto; var yPl = window.scrollY; render(); window.scrollTo(0, yPl); return; }
     if (Q && t.closest('[data-qa-noplan]')) { leerQA(); Q.noPlan = !Q.noPlan; renderQA(); return; }
     if (Q && t.closest('[data-pausa-igual]')) { leerQA(); Q.pausaVista = true; Q.pausa = null; guardarQA(); return; }
     if (Q && t.closest('[data-deseo-agregar]')) {

@@ -39,7 +39,7 @@
       var cf = cierreFondoPendiente(); if (!cf) return;
       if (cfb.getAttribute('data-cierre-fondo') === 'pasar') { var paC = catPorAsignar(), fz = hoy(); if (paC) guardar('ingresos', nuevoId(), { fecha: fz, mes: mesDe(fz), monto: cf.monto, tipo: 'mover', origen: 'bol:' + cf.c.id, destino: 'bol:' + paC.id, concepto: 'Sobró de ' + cf.c.nombre + ' en ' + MESES[+cf.mes.slice(5) - 1], creado: ahoraISO() }); }
       planCon(function (pl) { pl.cierresFondo = pl.cierresFondo || {}; pl.cierresFondo[cf.c.id + ':' + cf.mes] = true; });
-      toast(cfb.getAttribute('data-cierre-fondo') === 'pasar' ? fmt(cf.monto) + ' pasaron a ' + nombrePR() : 'Se queda en el fondo'); render(); return;
+      toast(cfb.getAttribute('data-cierre-fondo') === 'pasar' ? fmt(cf.monto) + ' pasaron a ' + nombrePR() : 'Se queda en el bolsillo'); render(); return;
     }
     if ((b = t.closest('[data-deficit-ok]'))) { marcar(b.getAttribute('data-deficit-ok'), 'deficit', { visto: true }); return; }
     if (t.closest('[data-cc-cerrar]')) { cerrarHoja(); return; }
@@ -116,7 +116,6 @@
       }
       toast(cat.nombre + ': ' + fmt(real)); return;
     }
-    if (t.closest('[data-plan-abrir]')) { S.planAbierto = !S.planAbierto; var yPl = window.scrollY; render(); window.scrollTo(0, yPl); return; }
     if (t.closest('[data-qa-guardar]')) { guardarQA(); return; }
   });
 

@@ -110,17 +110,21 @@
       h += seccionPlanFondo(saldo, mc);
       if (saldo >= mc) { var sig = escalera().filter(function (x) { return x.id !== 'colchon' && !x.listo; })[0]; h += '<p class="ah-nota">Llegó a la meta. ' + (saldo > mc ? 'Los ' + fmt(saldo - mc) + ' de más van a: ' + esc(sig ? sig.nombre : 'sus planes') + '.' : 'Lo que entre de más va a: ' + esc(sig ? sig.nombre : 'sus planes') + '.') + '</p>'; }
     } else {
-      var rm = tz ? crecerT(saldo, 30, tz) - saldo : 0, mv = movsCajDet('cajita').slice(0, 6);
+      var rm = tz ? crecerT(saldo, 30, tz) - saldo : 0, todos = movsCajDet('cajita'), mv = todos.slice(0, 3), mesH = mesDe(hoy());
+      var delMes = todos.filter(function (x) { return mesDe(x.f) === mesH; }), entM = sum(delMes.filter(function (x) { return x.v > 0; }), function (x) { return x.v; }), salM = sum(delMes.filter(function (x) { return x.v < 0; }), function (x) { return -x.v; });
       var rt = rendTotal('cajita');
       h += '<div class="ah-dentro"><p class="cab">Rendimientos</p>' +
         (rt != null ? '<div class="f"><span>Desde que creó la Cajita</span><b class="up num">+ ' + fmt(rt) + '</b></div>' :
           (ec.desde ? '<div class="f"><span>Desde el ' + fCorta(ec.desde) + '</span><b class="up num">+ ' + fmt(ec.rend) + '</b></div>' : '')) +
         '<div class="f"><span>En un mes, al ritmo de hoy</span><b class="num">≈ ' + fmt(rm) + '</b></div>' +
-        '<p class="cab">Últimos movimientos</p>' + (mv.length ? mv.map(filaMovAh).join('') : '<p class="ah-nota">Todavía no hay movimientos desde el último saldo real.</p>') + '</div>';
+        '<p class="cab">Este mes</p><div class="cj-mes"><div><small>Entró</small><b class="up">+ ' + fmt(entM) + '</b></div><div><small>Salió</small><b>' + (salM ? '− ' + fmt(salM) : fmt(0)) + '</b></div></div>' +
+        '<p class="cab">Últimos movimientos</p>' + (mv.length ? mv.map(filaMovAh).join('') : '<p class="ah-nota">Todavía no hay movimientos desde el último saldo real.</p>') +
+        (todos.length > 3 ? '<button type="button" class="cj-hist" data-caj-hist="1"><span>Ver historial</span><span>' + todos.length + ' ›</span></button>' : '') + '</div>';
     }
-    h += '</section><div class="ah-acs">' + botonCirc('agregar', 'Agregar', 'data-ah-hoja="agregar|cajita"', true) + botonCirc('retirar', 'Retirar', 'data-ah-hoja="retirar|cajita"') +
+    h += '<div class="ah-acs">' + botonCirc('agregar', 'Agregar', 'data-ah-hoja="agregar|cajita"', true) + botonCirc('retirar', 'Retirar', 'data-ah-hoja="retirar|cajita"') +
       botonCirc('meta', 'Meta', 'data-cajp="cajita|meta"', false, panelCaj('cajita') === 'meta') + botonCirc('mas', 'Más', 'data-ah-mas="cajita"', false, S.ahMas === 'cajita') + '</div>';
     if (S.ahMas === 'cajita') h += '<div class="ah-menu"><button type="button" data-cajp="cajita|editar">Editar datos</button><button type="button" data-cc-mover="cajita">Mover a otra cuenta</button><button type="button" data-cajp="cajita|corregir">Corregir saldo o tasa</button><button type="button" data-cajp="cajita|saque">Anotar un gasto pagado desde la Cajita</button></div>';
+    h += '</section>';
     return h + panelCajita();
   }
   /* Los editores de siempre (Meta, Corregir, gasto desde la Cajita), debajo de la ficha. */
@@ -173,8 +177,9 @@
         (ec.tasa ? '<p class="ah-gana"><i></i>Gana ≈ ' + fmt(ganaDia(saldo, ec.tasa)) + ' al día · ' + tasaCajTxt(ec.tasa) + ' % E.A.</p>' : '');
       acs = botonCirc('agregar', tp === 'efectivo' ? 'Guardé' : 'Agregar', 'data-ah-hoja="agregar|' + key + '"', true) + botonCirc('retirar', tp === 'efectivo' ? 'Saqué' : 'Retirar', 'data-ah-hoja="retirar|' + key + '"') + botonCirc('mas', 'Más', 'data-ah-mas="' + id + '"', false, S.ahMas === cj.id);
     }
-    h += '<p class="ah-big2 num">' + fmt(saldo) + '</p>' + linea + sub + '</section><div class="ah-acs' + (tp === 'cdt' ? ' dos' : '') + '">' + acs + '</div>';
+    h += '<p class="ah-big2 num">' + fmt(saldo) + '</p>' + linea + sub + '<div class="ah-acs' + (tp === 'cdt' ? ' dos' : '') + '">' + acs + '</div>';
     if (S.ahMas === cj.id) h += '<div class="ah-menu">' + (tp !== 'cdt' ? '<button type="button" data-cc-mover="' + esc(key) + '">Mover a otra cuenta</button>' : '') + '<button type="button" data-cajp="' + esc(key) + '|editar">Editar</button><button type="button" data-ce-quitar="' + id + '">Quitar</button></div>';
+    h += '</section>';
     var pn = panelCaj(key), panel = '';
     if (S.confirmCaj === cj.id) panel = '<div class="confirma-quitar"><span>¿Quitar <b>' + esc(cj.nombre) + '</b>?' + (Math.round(saldo) > 0 ? ' Aún tiene ' + fmt(saldo) + ': muévalos antes o dejan de contarse.' : '') + '</span><div class="botones"><button type="button" class="sec peligro" data-ce-quitar-si="' + id + '">Sí, quitarlo</button><button type="button" class="sec" data-ce-cancelar="1">No</button></div></div>';
     else if (pn === 'editar') panel = '<div class="editor e-margin-0" ><div class="row2"><div><label class="lbl" for="ceNombre">Nombre</label><input id="ceNombre" type="text" maxlength="30" autocapitalize="words" value="' + esc(cj.nombre) + '"></div>' +
@@ -221,7 +226,7 @@
       ['cajita', 'natillera', 'cdt', 'efectivo'].map(function (k) { return '<button type="button" data-ah-nuevo="' + k + '"><i class="ah-t-' + TIPOS_AH[k].c + '">' + (k === 'cajita' ? cajitaSvg(46, false, 'mini') : icoAh(k, 26)) + '</i>' + esc(k === 'efectivo' ? 'Efectivo' : TIPOS_AH[k].n) + '</button>'; }).join('') + '</div></section>';
   }
   function vistaAhorro() {
-    return resumenAhorro() + fichaCajita() + ahActivas().map(fichaExtra).join('') + fichaRespaldo() + tarjetaAgregarAhorro() + tarjetaPatrimonio() + tarjetaAnuales();
+    return resumenAhorro() + fichaCajita() + ahActivas().map(fichaExtra).join('') + fichaRespaldo() + tarjetaAgregarAhorro() + (planL('anuales').length ? tarjetaAnuales() : '');
   }
 
   /* ---------- Los centavos de la Cajita suben en vivo (lo que gana en el día, repartido segundo a segundo) ---------- */

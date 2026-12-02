@@ -80,10 +80,12 @@
       h += '<p class="cc-k">' + esc(nombreBolsa()) + '<span>· hasta el ' + parseF(sig).getDate() + '</span></p>' +
         '<button type="button" class="cc-big' + (queda < 0 ? ' neg' : '') + '" data-dd="1" aria-label="Ver su plata hoy">' + (queda < 0 ? '−' : '') + '<small>$</small>' + cifra(queda) + '</button>' +
         '<div class="cc-pie"><span>Hoy puede gastar <b>' + fmt(Math.max(0, queda) / rest) + '</b></span>' + (er ? '<span class="cc-estado ' + er.cls + '"><i></i>' + er.txt + '</span>' : '') + '</div>';
+      var gus = (S.cats || []).filter(function (c) { return grupoDe({ c: c }) === 'gustos' && activo(c); })[0];
+      if (gus) { var gv = saldoApartado(gus); h += '<button type="button" class="cc-gus" data-baldosa="' + esc(gus.id) + '">' + icoC(estiloCat(gus).i, estiloCat(gus).c) + '<span class="t"><small>Para mis gustos</small><b>' + fmt(gv) + '</b></span><span class="s">' + (deseoDeCat(gus.id) ? esc('Próximo: ' + lineaDeseo(gus, gv)) : (gus.tope ? 'Se acumula hasta ' + fmt(gus.tope) : '')) + '</span></button>'; }
       var sh = saldoHoy(), nb = banco() || 'Banco', sc = saldoCajita();
       var cel = [['banco', nb, sh.disponible, '#FDDA24', 'data-dd-donde="1"'], sh.aps.length ? ['plata', 'Bolsillos', sh.bolsillos, '#45D6E8', 'data-dd-donde="1"'] : null,
         ['billete', 'Efectivo', sh.efectivo, '#A6E36B', 'data-dd-donde="1"'], ['cajita', nombreAhorro(), sc + saldoNuExtra(), MORADO, 'data-ir="metas"']].filter(Boolean);
-      h += '<div class="cc-saldos">' + cel.map(function (c) { return '<button type="button" class="cc-sd" ' + c[4] + '>' + icoC(c[0], c[3], 16) + '<span class="t"><small>' + esc(c[1]) + '</small><b>' + fmt(c[2]) + '</b></span></button>'; }).join('') + '</div>';
+      if (false) h += '<div class="cc-saldos">' + cel.map(function (c) { return '<button type="button" class="cc-sd" ' + c[4] + '>' + icoC(c[0], c[3], 16) + '<span class="t"><small>' + esc(c[1]) + '</small><b>' + fmt(c[2]) + '</b></span></button>'; }).join('') + '</div>';
       if (b.pres > 0) h += '<div class="cc-marea" data-marea="' + esc(p.inicio) + '">' + mareaSVG(p, b) + '<p class="ayuda">La línea es cómo debería bajar su plata del día. Deslice el dedo para ver cada día.</p></div>';
       return h;
     }
@@ -129,6 +131,7 @@
       if (deben || reemb) h += '<p class="cc-nota">Le deben ' + fmt(deben + reemb) + ': ya salió, vuelve cuando le paguen.</p>';
     } else {
       h += '<div class="cc-cta"><div class="c1">' + icoC('banco', '#FDDA24') + '<span class="t">Disponible ' + esc(nb) + '<small>Lo que ve en la app del banco</small></span><span class="v">' + fmt(sh.disponible) + '</span></div>';
+      if (sh.dentro.length) h += '<div class="s3 tit"><span>De eso es de</span><b>' + fmt(sh.enDisp) + '</b></div>' + sh.dentro.map(function (c) { return '<div class="s3"><span>' + esc(c.nombre) + '</span><b>' + fmt(saldoApartado(c)) + '</b></div>'; }).join('');
       if (sh.aps.length) {
         h += '<div class="s3 tit"><span>Bolsillos</span><b>' + fmt(sh.bolsillos) + '</b></div>' +
           sh.aps.map(function (c) { var v = saldoApartado(c); return '<div class="s3"><span>' + esc(c.nombre) + (v < 0 && tipoDe(c) === 'fondo' ? ' · le deben' : '') + '</span><b>' + fmt(v) + '</b></div>'; }).join('');
@@ -186,24 +189,49 @@
     if (x.nombre === 'Para pagar') { var pf = v15() ? paraPagarFijos() : [], tj = v15() ? tarjetasPP().filter(function (y) { return y.apartado > 0; }) : []; return pf.map(function (y) { return y.nombre; }).concat(tj.map(function (y) { return corto(y.d).replace(/^(la|el) /, ''); })).join(' · ') || 'Apartado para pagar'; }
     if (x.total != null) return 'De ' + fmt(x.total) + ' esta quincena';
     if (m) return 'Meta ' + fmt(m) + (c.meta && c.meta.nota ? ' · ' + c.meta.nota : '');
-    if (esApartado(c)) return 'Bolsillo ' + (banco() || 'del banco');
+    if (esApartado(c)) return sobreDisp(c) ? '' : 'Bolsillo ' + (banco() || 'del banco');
     return '';
   }
   function renderSuPlata(p, q) {
     var l = baldosas(p, q), pa = catPorAsignar(), rep = '', html = '';
+    var grupos = {};
     l.forEach(function (x) {
       if (pa && x.c && x.c.id === pa.id) {
         rep = '<div class="cc-rep">' + icoC('asignar', '#D8E1F7') + '<span class="t"><small>' + esc(pa.nombre) + '</small><b class="' + (x.val < 0 ? 'neg' : '') + '">' + fmt(x.val) + '</b></span>' +
           '<button type="button" class="cc-btn" data-cc-mover="bol:' + esc(pa.id) + '">Repartir</button></div>';
         return;
       }
+      if (x.billetera) return; // el efectivo es una cuenta (dónde está), no un para qué
       x.sub = subPlata(x, p);
-      html += filaPlata(x, x.attr || (x.billetera ? 'data-billetera="1"' : 'data-baldosa="' + esc(x.c.id) + '"'));
+      if (x.nombre === 'Para pagar') x.sub = (x.sub ? x.sub + ' · ' : '') + 'cubierto';
+      var g = grupoDe(x); (grupos[g] = grupos[g] || []).push(x);
     });
+    var bd = bolsaDia(p), cp = catPrincipal();
+    if (cp) (grupos.dia = grupos.dia || []).unshift({ c: cp, val: bd.queda, total: bd.pres, pct: bd.pres > 0 ? Math.max(0, bd.queda) / bd.pres : null, sub: 'Hasta el ' + parseF(p.fin).getDate(), attr: 'data-baldosa="' + esc(cp.id) + '"' });
     var sc = saldoCajita(), mc = metaColchon();
     var caj = '<button type="button" class="cc-caj" data-ir="metas">' + icoC('cajita', MORADO) + '<span class="t"><b>' + esc(nombreAhorro()) + '</b><small>' + (function () { var cu = huecoCubierto(); return cu && sc >= cu.monto ? txtCubierto(cu, sc) + ' · respaldo ' + fmt(sc - cu.monto) : 'Fondo de ahorro · meta ' + fmt(mc); })() + '</small></span><span class="v">' + fmt(sc) + '</span></button>';
     cajitasExtra().forEach(function (cj) { var v = saldoCaj('caj:' + cj.id), mt = Number(cj.meta) || 0; caj += '<button type="button" class="cc-caj' + (esNuTipo(cj) ? '' : ' fuera') + '" data-ir="metas" style="--tono:' + esc(colorTipo(cj.tipo || 'cajita')) + '">' + icoTipo(cj.tipo) + '<span class="t"><b>' + esc(cj.nombre) + '</b><small>' + esc(subTipo(cj)) + '</small></span><span class="v">' + fmt(v) + '</span></button>'; });
-    setHTML($('plataCab'), rep + '<div class="cc-sec" style="margin-top:' + (rep ? '18px' : '4px') + '"><h2>Su plata</h2><span>Toque una bolsa para anotar ahí</span></div>');
+    /* v17.1 · Los grupos como una lista agrupada de iPhone: una fila por grupo con su total y lo que tiene adentro en una
+       línea; arriba, una barra con cuánto pesa cada grupo. Un toque abre el grupo (o anota, si es de una sola bolsa). */
+    var COL = { pagar: '#FF7A66', ahorro: '#9B4DFF', guardado: '#45D6E8', gustos: '#FF8FC7', dia: '#3DDC97' };
+    var ICO = { pagar: 'tarjeta', ahorro: 'cajita', guardado: 'archivo', gustos: 'control', dia: 'billete' };
+    var tot = {}, filas = [];
+    GRUPOS.forEach(function (gr) {
+      var g = gr[0], it = grupos[g] || [];
+      var items = g === 'ahorro' ? [{ n: nombreAhorro(), v: sc }].concat(cajitasExtra().map(function (cj) { return { n: cj.nombre, v: saldoCaj('caj:' + cj.id) }; })) : it.map(function (x) { return { n: x.c && x.c.nombre || x.nombre, v: x.val }; });
+      if (!items.length) return;
+      var t = sum(items, function (x) { return x.v; }); tot[g] = Math.max(0, t);
+      var uno = g !== 'ahorro' && it.length === 1, abierto = !uno && !!(S.grpAbierto || {})[g];
+      var resumen = uno ? (g === 'dia' ? 'Hasta el ' + parseF(p.fin).getDate() : (it[0].sub || gr[2])) : items.map(function (x) { return x.n; }).join(' · ');
+      var attr = uno ? (it[0].attr || 'data-baldosa="' + esc(it[0].c.id) + '"') : 'data-grp="' + g + '"';
+      var f = '<button type="button" class="gr-fila' + (abierto ? ' abierta' : '') + '" ' + attr + '>' + icoC(ICO[g], COL[g], 18) + '<span class="t"><b>' + gr[1] + '</b><small>' + esc(resumen) + '</small></span><span class="v">' + fmt(t) + '</span><span class="ch">' + (uno ? '›' : (abierto ? '⌃' : '⌄')) + '</span></button>';
+      if (abierto) f += '<div class="gr-dentro">' + (g === 'ahorro' ? caj : it.map(function (x) { return filaPlata(x, x.attr || 'data-baldosa="' + esc(x.c.id) + '"'); }).join('')) + '</div>';
+      filas.push(f);
+    });
+    html += '<div class="gr-lista">' + filas.join('') + '</div>';
+    if (grupos.trabajo) html += '<div class="gr-lista fuera">' + grupos.trabajo.map(function (x) { return filaPlata(x, x.attr || 'data-baldosa="' + esc(x.c.id) + '"'); }).join('') + '</div>';
+    caj = '';
+    setHTML($('plataCab'), rep + '<div class="cc-sec" style="margin-top:' + (rep ? '18px' : '4px') + '"><h2>Su plata, para qué es</h2><span>Toque una para anotar ahí</span></div>');
     setHTML($('mosaico'), html);
     var mz = $('mosaico'), cx = $('ccCajitas');
     if (!cx) { cx = document.createElement('div'); cx.id = 'ccCajitas'; mz.parentNode.insertBefore(cx, mz.nextSibling); }

@@ -101,3 +101,7 @@
 :root[data-cielo] .chip-oro { background: var(--accent-soft); color: var(--accent); }
 :root[data-cielo] .fecha-item, :root[data-cielo] .lista-mini .item { border-color: var(--line); }
 
+
+/* v17.1 · El "⋯" de la tarjeta abre el mismo menú flotante que el del Fondo */
+.tc-accw { position: relative; }
+.tc-wrap .menu-mas.flota { position: absolute; right: 0; top: 48px; z-index: 6; min-width: 260px; margin: 0; padding: 4px 12px; border-radius: 18px; background: var(--hoja-bg, #13234D); border: 1px solid rgba(255, 255, 255, 0.10); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35); -webkit-backdrop-filter: none; backdrop-filter: none; }

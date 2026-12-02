@@ -40,7 +40,7 @@ window.ccPonerCielo = function () {
   if (h.getAttribute('data-cielo') !== c) {
     var clara = c === 'dia' || c === 'sol';
     h.setAttribute('data-cielo', c); h.setAttribute('data-luz', clara ? 'clara' : 'oscura'); h.setAttribute('data-tema', clara ? 'claro' : 'oscuro');
-    var tc = { noche: '#10285A', madrugada: '#0A1636', atardecer: '#1C1A4E', dia: '#78B4F2', sol: '#5C9EE8' }[c];
+    var tc = { noche: '#000000', madrugada: '#0A1636', atardecer: '#1C1A4E', dia: '#78B4F2', sol: '#5C9EE8' }[c];
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', tc);
   }
   return c;

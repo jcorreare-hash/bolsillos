@@ -67,15 +67,17 @@
       h += '<div class="qa-head"><h2>' + (Q.editId ? 'Editar gasto' : 'Anotar gasto') + '</h2><button type="button" class="icob" data-qa-cerrar="1" aria-label="Cerrar">' + svg('cerrar', 18) + '</button></div>';
     }
     if (esEfectivo(c)) { box.innerHTML = h + '<p class="hint">La reserva en efectivo no es una categoría de gasto: si usa esos billetes, anote el gasto en su categoría (por ejemplo, Alimentación con Efectivo) y reponga en el cajero.</p>'; return; }
+    h += '<div class="qa-cifra">';
     h += '<p class="qa-monto' + (n ? '' : ' cero') + '" aria-live="polite">$ ' + (n ? n.toLocaleString('es-CO') : '0') + '</p>';
     var qq = quedaQA(c, n, Q); if (qq) h += '<p class="qa-queda">' + qq + '</p>';
+    h += '</div>';
     if (!Q.desdeBaldosa || Q.editId || Q.bolsa) {
       var vis = Q.bolsa && !Q.editId ? etiquetasBolsa(mes) : catsParaAnotar(mes); if (c && vis.indexOf(c) < 0) vis = vis.concat([c]);
       h += '<div class="qa-cats">' + vis.map(function (x) { var s = estiloCat(x); return '<button type="button" class="qa-cat" style="--c:' + s.c + '" data-qa-cat="' + esc(x.id) + '" aria-pressed="' + (x.id === Q.cat) + '"><span>' + svg(s.i, 22) + '</span><em>' + esc(x.nombre) + '</em></button>'; }).join('') + '</div>';
     }
-    h += '<div class="chips">' + MEDIOS.map(function (m) { return '<button type="button" class="chip" data-qa-medio="' + m.id + '" aria-pressed="' + (m.id === Q.medio) + '">' + esc(m.nombre) + '</button>'; }).join('') + '</div>';
+    h += '<div class="chips">' + MEDIOS.map(function (m) { return '<button type="button" class="chip" data-qa-medio="' + m.id + '" aria-pressed="' + (m.id === Q.medio) + '">' + esc(m.nombre) + '</button>'; }).join('') + interruptorNoPlan(Q) + '</div>';
     h += '<div class="qa-extra"><input id="qaNota" type="text" maxlength="80" list="notasList" placeholder="Nota (opcional)" value="' + esc(Q.nota || '') + '" autocapitalize="sentences" aria-label="Nota"><input id="qaFecha" type="date" value="' + esc(Q.fecha || hoy()) + '" aria-label="Fecha"></div>';
-    h += interruptorNoPlan(Q) + filaLoDeSiempre(Q);
+    h += filaLoDeSiempre(Q);
     h += '<div class="teclado">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', '000', '0', 'x'].map(function (k) { return '<button type="button" data-k="' + k + '"' + (k === 'x' ? ' aria-label="Borrar"' : '') + '>' + (k === 'x' ? svg('borrar', 24) : k) + '</button>'; }).join('') + '</div>';
     if (Q.pausa) h += cajaPausa(Q); else h += '<button type="button" class="primary" data-qa-guardar="1"' + (n && c ? '' : ' disabled') + '>' + (Q.editId ? 'Guardar cambios' : (n && c ? 'Anotar ' + fmt(n) + ' en ' + esc(c.nombre) : 'Anotar gasto')) + '</button>';
     h += '<datalist id="notasList">' + notasLista.map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>';

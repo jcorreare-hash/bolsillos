@@ -70,6 +70,10 @@ async def main():
                 errores.append('PRUEBA: no encontré el ancla para el gancho de pruebas')
             t = t.replace(ancla, '  window.__cc = { S: S, render: render, abrirQA: abrirQA, renderQA: renderQA, guardarQA: guardarQA, pintarMasMenu: pintarMasMenu };\n' + ancla, 1)
             t = re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>', '', t)  # el gancho cambia el script: sin CSP aquí
+            if os.environ.get('CC_IPHONE'):  # iPhone 14 Pro Max: Dynamic Island arriba (59 px) y rayita de inicio abajo (34 px)
+                t = re.sub(r'env\(safe-area-inset-top(, ?0px)?\)', '59px', t)
+                t = re.sub(r'env\(safe-area-inset-bottom(, ?0px)?\)', '34px', t)
+                t = t.replace('</body>', '<div style="position:fixed;left:0;right:0;top:0;height:54px;z-index:9999;pointer-events:none;font:600 17px -apple-system,Manrope,sans-serif;color:#fff"><span style="position:absolute;left:44px;top:17px">9:41</span><span style="position:absolute;left:50%;top:11px;width:126px;height:37px;margin-left:-63px;border-radius:20px;background:#000"></span><span style="position:absolute;right:30px;top:19px;width:27px;height:13px;border:1.5px solid rgba(255,255,255,.5);border-radius:4px"><i style="position:absolute;inset:1.5px;right:5px;background:#fff;border-radius:2px"></i></span></div><div style="position:fixed;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#fff;z-index:9999;pointer-events:none"></div></body>', 1)
             await route.fulfill(response=r, body=t, headers={**r.headers, 'content-type': 'text/html; charset=utf-8'})
         await ctx.route(lambda u: 'prueba=1' in u, pagina)
 
@@ -98,7 +102,7 @@ async def main():
                 txt = await pg.evaluate("(()=>{var a=document.getElementById('pantallaApp');return a?a.innerText:document.body.innerText})()")
                 open(os.path.join(OUT, 'texto', nombre + '.txt'), 'w').write(txt)
                 if FOTOS:
-                    await pg.screenshot(path=os.path.join(OUT, 'img', nombre + '.png'), full_page=True)
+                    await pg.screenshot(path=os.path.join(OUT, 'img', nombre + '.png'), full_page=not os.environ.get('CC_PANTALLA'))
             except Exception as e:  # una pantalla que falla queda anotada, no detiene las demás
                 errores.append('%s: %s' % (nombre, e))
         await b.close()

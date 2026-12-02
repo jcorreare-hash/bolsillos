@@ -20,13 +20,14 @@
   }
   function cortoNum(n) { if (S.discreto) return '•••'; var a = Math.abs(n), s = n < 0 ? '−' : ''; return s + (a >= 1e6 ? (Math.round(a / 1e5) / 10).toString().replace('.', ',') + ' M' : Math.round(a / 1000) + ' mil'); }
   function renderMes() {
-    var box = $('mesBody'), graf = S.mesVista === 'graficos';
+    var box = $('mesBody'), graf = false, seg = $('mesSeg'); if (seg) seg.hidden = true;
+    if (S.mesVista !== 'renta') S.mesVista = 'resumen';
     document.querySelectorAll('[data-mesvista]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mesvista') === S.mesVista)); });
     var m = S.mes, a = m + '-01', b = m + '-' + pad(diasMes(m)), gs = gastosEntre(a, b), cats = S.cats || [];
     var u = usoEntre(a, b);
     if (graf) { setHTML(box, graficosMes(m, a, b, gs, u)); return; }
     if (S.mesVista === 'viene') { setHTML(box, htmlViene()); return; }
-    if (S.mesVista === 'renta') { setHTML(box, htmlRenta()); return; }
+    if (S.mesVista === 'renta') { setHTML(box, '<button type="button" class="aj-volver mes-volver" data-mesvista="resumen">' + svg('volver', 18) + 'Mes</button>' + htmlRenta()); return; }
     var pres = sum(cats.filter(function (c) { return !c.reembolsable; }), function (c) { return presMes(c, m) + extraEntre(c.id, a, b) - salidaEntre(c.id, a, b); });
     var ingresos = 0, aCajita = 0;
     Object.keys(S.pagos).forEach(function (k) {
@@ -66,13 +67,14 @@
         return '<div class="cat-fila ' + cls + (sub ? ' sub' : '') + '"><span class="ico-cat" style="--c:' + e.c + '">' + svg(e.i, 17) + '</span><span class="e-min-width-0"><span class="e-display-block-overflow-hidden-text-overflow-elli">' + esc(c.nombre) + '</span>' +
           (sub ? '<small class="hint e-margin-0" >dentro de ' + esc(nombreBolsa()) + '</small>' : '<span class="barra"><i style="width:' + pc + '%;background:' + e.c + '"></i></span>') + '</span><b>' + fmt(g) + (pr > 0 && !sub ? '<small class="hint e-display-block-text-align-right-margin-0-font-wei" >de ' + cortoNum(pr) + '</small>' : '') + '</b></div>';
       };
-      html += '<section class="card e-gap-0" ><div class="cab e-margin-bottom-6px" ><h2>Categorías</h2><button type="button" class="link e-padding-0-min-height-0" data-mesvista="graficos" >Ver gráficos ›</button></div>' + vis.map(function (c) {
+      html += '<section class="card e-gap-0" ><div class="cab e-margin-bottom-6px" ><h2>Categorías</h2></div>' + vis.map(function (c) {
         if (deBolsa(c)) return fila(c, u.porCat[c.id] || 0, 0, true);
         if (conBolsa && c === pcM) return fila(c, sum(cats.filter(function (x) { return x === pcM || deBolsa(x); }), function (x) { return u.porCat[x.id] || 0; }), prM(c));
         return fila(c, u.porCat[c.id] || 0, prM(c));
       }).join('') + '</section>';
       html += '<button type="button" class="link e-justify-self-center" data-exportar="1" >' + svg('tabla', 18) + ' Descargar ' + mesLabel(m) + ' para Excel</button>';
     }
+    html += graficosMes(m, a, b, gs, u) + '<button type="button" class="fila-card" data-mesvista="renta">' + svg('factura', 22) + '<span><b>Renta ' + m.slice(0, 4) + '</b><small>Ingresos, PILA y patrimonio para la DIAN</small></span><span class="f">›</span></button>';
     setHTML(box, html);
   }
   /* v15 · Lo que viene: la plata esperada (en gris hasta que llegue), lo que toca pagar y apartar, hasta el fin del mes
@@ -174,8 +176,7 @@
   function graficosMes(m, a, b, gs, u) {
     var html = '';
     if (gs.length) {
-      var rows = Object.keys(u.porCat).map(function (k) { var c = catPorId(k); return { k: c ? c.nombre : 'Sin categoría', v: u.porCat[k], c: estiloCat(c || { color: '#6E6A62', icono: 'etiqueta' }).c }; }).filter(function (x) { return x.v > 0; }).sort(function (x, y) { return y.v - x.v; });
-      html += '<section class="card"><h2>En qué se fue ' + mesLabel(m).split(' ')[0] + '</h2>' + dona(rows) + '</section>';
+      /* v17.1 · Sin la dona "En qué se fue": las Categorías de arriba ya muestran cada bolsa con su barra. */
 
       var sem = semanas(m).map(function (w) { var v = sum(gs.filter(function (g) { return g.fecha >= w.a && g.fecha <= w.b; }), function (g) { return g.monto; }); return { k: fCorta(w.a).split(' ')[0] + '–' + fCorta(w.b).split(' ')[0], v: v, t: v ? cortoNum(v) : '' }; });
       html += '<section class="card"><h2>Semana a semana</h2>' + columnas(sem) + '</section>';
@@ -211,9 +212,7 @@
     var hist = meses.map(function (k) { var e = h[k]; var v = (Number(e.tiene) || 0) - (Number(e.debe) || 0); return { k: MESES[+k.slice(5) - 1].slice(0, 3), v: v, t: cortoNum(v) }; });
     html += '<section class="card">' + cab('Patrimonio mes a mes', 'grafPat') + infoTxt('grafPat', 'Una foto por mes: la Cajita, sus bolsillos y la plata del día, menos las deudas registradas en la app. Hoy: tiene ' + fmt(pt.tiene) + ' y debe ' + fmt(pt.debe) + '.') +
       (hist.length ? columnas(hist) + (hist.length < 2 ? '<p class="hint">Cada mes se suma una barra.</p>' : '') : '<p class="vacio">La primera foto se guarda al sincronizar.</p>') + '</section>';
-    html += graficoFinDeudas();
     var pj = proyeccionCajita(8);
-    if (pj.length) html += '<section class="card"><h2>La Cajita si sigue el plan</h2>' + columnas(pj.map(function (x) { return { k: fCorta(x.fecha).replace(' ', ' '), v: x.saldo, t: cortoNum(x.saldo) }; })) + '</section>';
     return html;
   }
   /* Seguridad: modo discreto y Face ID */

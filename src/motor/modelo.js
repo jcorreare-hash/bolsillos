@@ -288,6 +288,20 @@
     trabajo: { nombre: 'Del trabajo', que: 'No es suya: se gasta en el trabajo y se cobra o se rinde.' },
     repartir: { nombre: 'Por repartir', que: 'Donde cae lo que entra, antes de darle un trabajo.' }
   };
+  /* v17.1 · Bolsas que viven dentro del disponible (sobres solo en la app, como en YNAB): la plata no se mueve en el
+     banco; la app lleva cuánto del disponible es de cada bolsa. Las demás que acumulan son bolsillos reales del banco. */
+  function sobreDisp(c) { return !!(c && c.enDisponible); }
+  /* v17.1 · Los cinco grupos de "para qué es" la plata, en el orden en que se llenan al llegar el pago. */
+  var GRUPOS = [['pagar', 'Para pagar', 'Fijos y tarjetas: ya está apartado'], ['ahorro', 'Ahorro', 'No se toca'], ['guardado', 'Guardado', 'Para lo que llega cada tanto'],
+    ['gustos', 'Para mis gustos', 'Sin culpa, hasta el tope'], ['dia', 'Para el día', 'Comida, transporte y casa']];
+  function grupoDe(x) {
+    if (x.nombre === 'Para pagar') return 'pagar';
+    var c = x.c || {}, t = tipoBolsa(c); if (c.grupo) return c.grupo;
+    if (t === 'trabajo') return 'trabajo';
+    if (t === 'acumula') return c.pausa ? 'gustos' : 'guardado';
+    if (t === 'pagar') return 'pagar';
+    return 'dia';
+  }
   function tipoBolsa(c) {
     if (!c) return null;
     if (c.id === 'por-asignar' || (esReserva(c) && !c.efectivo)) return 'repartir';

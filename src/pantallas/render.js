@@ -14,7 +14,9 @@
     $('perLabel').textContent = S.tab === 'mes' ? mesLabel(S.mes) : perLabel(S.per);
     var tit = { metas: 'Metas', ajustes: '', pago: 'Repartir el pago' }[S.tab], mh = document.querySelector('#pantallaApp .top .marca');
     document.querySelector('#pantallaApp .top').classList.toggle('titulo', tit != null);
-    if (mh) mh.textContent = tit != null ? tit : saludo();
+    if (mh) { if (S.tab === 'ajustes') mh.innerHTML = '<button type="button" class="aj-salir" data-aj-salir="1" aria-label="Volver">‹</button>Ajustes'; else mh.textContent = tit != null ? tit : saludo(); }
+    // v17.1 · Ajustes no es una pestaña: se abre encima, sin la barra de abajo, y se cierra con ‹ o la rueda.
+    $('tabbar').hidden = S.tab === 'ajustes';
     indexarFechas(); calcFrecuentes();
     if (S.tab === 'hoy') renderHoy();
     else if (S.tab === 'plata') renderPlata();
@@ -51,11 +53,12 @@
     return v;
   }
   function saldoHoy() {
-    var e = esperadoDia(), aps = apartadosVisibles(), bols = sum(aps, saldoApartado), lleva = efectivoHoy();
+    var e = esperadoDia(), todos = apartadosVisibles(), aps = todos.filter(function (c) { return !sobreDisp(c); }), dentro = todos.filter(sobreDisp);
+    var bols = sum(aps, saldoApartado), dd = sum(dentro, saldoApartado), lleva = efectivoHoy();
     var efe = lleva != null ? lleva : sum((S.cats || []).filter(function (c) { return esReserva(c) && esEfectivo(c); }), saldoReserva);
     var falta = lleva != null && lleva < 0 ? -lleva : 0;
     efe = Math.max(0, efe);
-    return { e: e, aps: aps, bolsillos: bols, efectivo: efe, contado: lleva != null, falta: falta, disponible: e.total - efe, banco: e.total - efe + bols, total: e.total + bols };
+    return { e: e, aps: aps, dentro: dentro, enDisp: dd, bolsillos: bols, efectivo: efe, contado: lleva != null, falta: falta, disponible: e.total - efe + dd, banco: e.total - efe + dd + bols, total: e.total + dd + bols };
   }
   function formCajero() {
     var m = S.cajeroAbierto, ret = m === 'retiro';
@@ -77,7 +80,7 @@
     if (e.paraPagar) out.push({ n: 'Para pagar', sub: pf.map(function (x) { return x.nombre; }).concat(tj.map(function (x) { return corto(x.d).replace(/^(la|el) /, ''); })).join(' · '), v: e.paraPagar, c: '#D0604F' });
     if (e.pend) out.push({ n: 'Pagos de la quincena sin marcar', v: e.pend, c: '#D0604F' });
     (S.cats || []).filter(esReserva).forEach(function (c) { var v = saldoReserva(c); if (Math.round(v)) out.push({ n: c.nombre + (esEfectivo(c) ? ' (en efectivo)' : ''), v: v, c: estiloCat(c).c }); });
-    sh.aps.forEach(function (c) { out.push({ n: c.nombre, v: saldoApartado(c), c: estiloCat(c).c, bol: true }); });
+    sh.dentro.concat(sh.aps).forEach(function (c) { out.push({ n: c.nombre, v: saldoApartado(c), c: estiloCat(c).c, bol: !sobreDisp(c) }); });
     return out;
   }
   function detalleDia(b, p) {
@@ -248,7 +251,7 @@
       el.hidden = false;
       setHTML(el, cab(cf.c.nombre + ' de ' + MESES[+cf.mes.slice(5) - 1] + ': sobraron ' + fmt(cf.monto), 'cierreFondo') +
         infoTxt('cierreFondo', 'Es lo que quedó del reembolso después de los gastos del mes. Es suyo: páselo a ' + nombrePR() + '. El fondo arranca el mes de nuevo.') +
-        '<div class="chips"><button type="button" class="chip" data-cierre-fondo="pasar">Pasar a ' + esc(nombrePR()) + '</button><button type="button" class="chip" data-cierre-fondo="dejar">Dejarlo en el fondo</button></div>');
+        '<div class="chips"><button type="button" class="chip" data-cierre-fondo="pasar">Pasar a ' + esc(nombrePR()) + '</button><button type="button" class="chip" data-cierre-fondo="dejar">Dejarlo en el bolsillo</button></div>');
       return;
     }
     var df = actual && !b ? deficitPendiente() : null;

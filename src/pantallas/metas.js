@@ -116,7 +116,7 @@
     if (pn === 'editar') return panelEditar(d, est.saldo);
     if (pn === 'quitar') return panelQuitar(d);
     if (pn === 'pagos') return panelPagos(d);
-    if (pn === 'mas') return panelMas(d, est);
+    if (pn === 'mas') return S.masVista || !d.tarjeta ? panelMas(d, est) : '';
     return '';
   }
   /* Tarjeta de crédito (v14, opción A): pago del mes en grande, barra del cupo con lo que debe y lo libre, cuatro botones y,

@@ -84,3 +84,35 @@
 .cc-escudo .b .primary { background: var(--sol); color: #1A1206; }
 .cc-escudo-mini { display: flex; justify-content: space-between; align-items: center; width: 100%; border: 0; border-radius: 16px; padding: 11px 14px; background: rgba(255, 200, 74, 0.12); color: var(--ink); font: 800 0.88rem var(--font-body); text-align: left; cursor: pointer; }
 .cc-escudo-mini span { font-size: 1.2rem; color: var(--sol); }
+
+/* v17.1 · Su plata por grupos y el segundo número de Hoy */
+.cc-grp { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin: 16px 4px 6px; }
+.cc-grp b { display: block; font-size: 1rem; font-weight: 800; }
+.cc-grp small { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+.cc-grp .v { font-family: var(--font-num); font-weight: 700; color: var(--muted); }
+.cc-grp.fuera b { color: var(--muted); }
+.cc-gus { display: flex; align-items: center; gap: 12px; width: 100%; margin: 12px 0 4px; border: 0; border-radius: 18px; padding: 10px 14px; background: rgba(212, 83, 126, 0.16); color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.cc-gus .t { flex: 0 0 auto; }
+.cc-gus small { display: block; font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+.cc-gus b { font-family: var(--font-num); font-size: 1.25rem; font-weight: 700; }
+.cc-gus .s { flex: 1; text-align: right; font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+.cc-grp.solo { margin: 10px 0 0; }
+
+/* v17.1 · Su plata como lista agrupada de iPhone */
+.gr-barra { display: flex; gap: 3px; height: 8px; margin: 4px 2px 12px; border-radius: 4px; overflow: hidden; }
+.gr-barra i { display: block; min-width: 4px; }
+.gr-lista { border-radius: 22px; background: var(--surface); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); overflow: hidden; }
+.gr-lista.fuera { margin-top: 14px; background: rgba(255, 255, 255, 0.04); }
+.gr-tit { margin: 12px 16px 0; font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+.gr-fila { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 62px; border: 0; padding: 10px 14px; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.gr-fila + .gr-fila, .gr-dentro + .gr-fila { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.gr-fila .t { flex: 1; min-width: 0; }
+.gr-fila b { display: block; font-size: 0.98rem; font-weight: 800; }
+.gr-fila small { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gr-fila .v { font-family: var(--font-num); font-weight: 700; font-size: 1.02rem; }
+.gr-fila .ch { width: 14px; text-align: center; color: var(--muted); font-size: 0.95rem; }
+.gr-fila.abierta { background: rgba(255, 255, 255, 0.05); }
+.gr-dentro { padding: 2px 10px 10px 50px; background: rgba(255, 255, 255, 0.05); }
+.gr-dentro .cc-it { padding-left: 0; }
+:root[data-cielo] .mosaico:has(.gr-lista) { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; box-shadow: none; }
+.gr-lista.fuera .cc-it { padding-left: 14px; padding-right: 14px; }

@@ -24,12 +24,14 @@
     }).join('') + '</section>';
     return h;
   }
+  /* v17.1 · Metas responde "¿hacia dónde voy?": una sola pantalla, sin pestañas. Las tarjetas y deudas se manejan en Plata;
+     aquí queda solo "Salir de deudas" (cuánto falta, en qué orden y cuánto cuestan al mes). */
   function renderMetas() {
-    var box = $('metasBody'), vista = S.metasVista === 'deudas' || S.metasVista === 'planes' ? S.metasVista : 'ahorro', html = '';
-    document.querySelectorAll('[data-metasvista]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-metasvista') === vista)); });
-    if (vista === 'ahorro') html = vistaAhorro();
-    else if (vista === 'planes') html = vistaPlanes() + seccionDeseos();
-    else {
+    var box = $('metasBody'), seg = $('metasSeg'); if (seg) seg.hidden = true;
+    setHTML(box, vistaAhorro() + fichaSalirDeudas() + vistaPlanes() + seccionDeseos());
+  }
+  function vistaDeudas() {
+    var html = '';
       var activas = S.deudas.filter(function (d) { return saldoDeuda(d) > 0; });
       var totalD = sum(S.deudas, function (d) { return Math.max(0, saldoDeuda(d)); }), cuotas = sum(activas, function (d) { return d.tarjeta && diaCorte(d) ? cuotaDe(d) : (Number(d.cuota) || 0); });
       var intMes = sum(activas, function (d) { return interesDeuda(d, saldoDeuda(d)).v; });
@@ -46,7 +48,22 @@
       html += '<button type="button" class="fila-card" data-abre-toggle="susGen" aria-expanded="' + ab + '">' + svg('play', 22) + '<span><b>Suscripciones</b><small>' + sus.length + ' · ' + fmt(sum(sus, function (x) { return precioSus(x, hoy()); })) + ' al mes</small></span><span class="f">' + (ab ? '⌃' : '›') + '</span></button>';
       if (ab) html += tarjetaSuscripciones();
       var deben = totalMeDeben();
-      if (deben) html += '<button type="button" class="fila-card" data-ir-plata="1">' + svg('personas', 22) + '<span><b>Le deben</b><small>Ver en Plata</small></span><span class="f num">' + fmt(deben) + ' ›</span></button>';
-    }
-    setHTML(box, html);
+      if (deben && S.tab !== 'plata') html += '<button type="button" class="fila-card" data-ir-plata="1">' + svg('personas', 22) + '<span><b>Le deben</b><small>Ver en Plata</small></span><span class="f num">' + fmt(deben) + ' ›</span></button>';
+    return html;
   }
+  /* v17.1 · "Libre de deudas": una meta de acercamiento (ir hacia algo), con la fecha en que llega. */
+  function fichaSalirDeudas() {
+    var activas = S.deudas.filter(function (d) { return saldoDeuda(d) > 0; }); if (!activas.length) return '';
+    var totalD = sum(activas, function (d) { return saldoDeuda(d); }), cuotas = sum(activas, function (d) { return d.tarjeta && diaCorte(d) ? cuotaDe(d) : (Number(d.cuota) || 0); });
+    var intMes = sum(activas, function (d) { return interesDeuda(d, saldoDeuda(d)).v; });
+    var ult = activas.map(finDeuda).filter(function (x) { return x && x.meses; }).reduce(function (a, x) { return !a || x.fin > a ? x.fin : a; }, '');
+    var sinTasa = activas.filter(function (d) { return !d.tarjeta && !(d.interesMes != null && d.interesMes !== '') && !tasaInteres(d) && Number(d.cuota) > 0; }).map(nombreDeuda);
+    return '<section class="ah-v sd-ficha"><p class="ah-nm">Libre de deudas</p><p class="ah-big">' + (ult ? 'en ' + mesCorto(ult) : 'Sin fecha todavía') + '</p>' +
+      '<p class="sd-sub">Le faltan <b class="num">' + fmt(totalD) + '</b></p>' +
+      '<div class="sd-mini"><span><small>Cuotas del mes</small><b>' + fmt(cuotas) + '</b></span><span><small>Intereses al mes</small><b>≈ ' + fmt(intMes) + '</b></span></div>' +
+      (sinTasa.length ? '<p class="sd-nota">Falta la tasa de ' + esc(sinTasa.join(' y ')) + ' para calcular sus intereses.</p>' : '') +
+      graficoFinDeudas().replace('<section class="card">', '<div class="sd-fin">').replace(/<\/section>$/, '</div>') +
+      '<div class="ah-acs"><button type="button" class="ah-ac pri" data-ir-plata="1"><i>' + svg('tarjeta', 17) + '</i>Ver y pagar en Plata</button></div></section>';
+  }
+
+

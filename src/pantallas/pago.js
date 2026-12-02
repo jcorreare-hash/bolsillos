@@ -26,7 +26,7 @@
     var delDia = it.bol.filter(enDisponible), aps = it.bol.filter(esApartado);
     var tDia = sum(delDia, function (c) { return presPer(c, p); }), tAps = sum(aps, function (c) { return presPer(c, p); });
     var tEf = sum(delDia.filter(esEfectivo), function (c) { return presPer(c, p); });
-    var secAps = aps.map(function (c) { var k = 'bol:' + c.id, v = presPer(c, p); return paso(k, c.nombre, 'Al bolsillo ' + enBanco(), v, h(k, v)); }).join('');
+    var secAps = aps.map(function (c) { var k = 'bol:' + c.id, v = presPer(c, p); return paso(k, c.nombre, sobreDisp(c) ? 'Se aparta en el disponible' : 'Al bolsillo ' + enBanco(), v, h(k, v)); }).join('');
     var secDia = delDia.length ? '<div class="paso sin-check"><div class="paso-txt"><span class="paso-nombre">' + esc(nombreBolsa()) + '</span><span class="paso-nota">Se queda en el disponible, hasta el ' + fCorta(p.fin) + (tEf ? ' · ' + fmt(tEf) + ' en efectivo' : '') + '</span></div><b class="num e-text-align-right" >' + fmt(tDia) + '</b></div>' +
       '<details data-abre="dia-' + p.inicio + '"' + (S.abiertos['dia-' + p.inicio] ? ' open' : '') + '><summary class="e-font-size-0p92rem">Ajustar por categoría</summary>' +
       delDia.map(function (c) { var k = 'bol:' + c.id; return '<div class="paso sin-check"><div class="paso-txt"><span class="paso-nombre">' + esc(c.nombre) + '</span><span class="paso-nota">' + (esEfectivo(c) ? 'Billetes para la billetera' : esReserva(c) ? 'Acumula' : 'Esta quincena') + '</span></div>' +
@@ -87,7 +87,7 @@
     var delDia = it.bol.filter(enDisponible), aps = it.bol.filter(esApartado);
     var tDia = sum(delDia, function (c) { return presPer(c, p); }), tAps = sum(aps, function (c) { return presPer(c, p); });
     var tEf = sum(delDia.filter(esEfectivo), function (c) { return presPer(c, p); });
-    var secAps = aps.map(function (c) { var k = 'bol:' + c.id, v0 = presPer(c, p), v = aporteConTope(c, p); return paso(k, c.nombre, v < v0 ? (v ? 'Llega al techo de ' + fmt(c.tope) + '; lo demás queda en ' + nombrePR() : 'Ya está en su techo de ' + fmt(c.tope) + '; queda en ' + nombrePR()) : 'Pasar al bolsillo ' + enBanco(), v, h(k)); }).join('');
+    var secAps = aps.map(function (c) { var k = 'bol:' + c.id, v0 = presPer(c, p), v = aporteConTope(c, p); return paso(k, c.nombre, v < v0 ? (v ? 'Llega al techo de ' + fmt(c.tope) + '; lo demás queda en ' + nombrePR() : 'Ya está en su techo de ' + fmt(c.tope) + '; queda en ' + nombrePR()) : (sobreDisp(c) ? 'Se aparta en el disponible' : 'Pasar al bolsillo ' + enBanco()), v, h(k)); }).join('');
     var arr = arrancoPer(p);
     var secDia = delDia.length ? '<div class="paso con-check' + (arr ? ' hecho' : '') + '"><span class="check" aria-hidden="true" style="' + (arr ? 'background:var(--ok);border-color:var(--ok);color:var(--surface);cursor:default' : 'opacity:.4;cursor:default') + '">✓</span><div class="paso-txt"><span class="paso-nombre">' + esc(nombreBolsa()) + ' y vida social</span><span class="paso-nota">' + (arr ? 'Repartida · ' : 'Se reparte sola al empezar la quincena · ') + fCorta(p.desde) + ' – ' + fCorta(p.fin) + (tEf ? ' · ' + fmt(tEf) + ' en efectivo' : '') + '</span></div><b class="num e-text-align-right" >' + fmt(tDia) + '</b></div>' +
       '<details data-abre="dia-' + p.inicio + '"' + (S.abiertos['dia-' + p.inicio] ? ' open' : '') + '><summary class="e-font-size-0p92rem">Ajustar por categoría</summary>' +

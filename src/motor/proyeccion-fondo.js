@@ -145,13 +145,13 @@
     }
     var est = cajAlDia() ? '<span class="ok">● Al día</span>' : '<span class="av">● Falta marcar el aporte en Pago</span>';
     if (!S.planAbierto) {
-      var linea = lEsc ? (vuelve ? 'Si un ingreso así arranca el ' + fMes(sc.ini) + ', vuelve a la meta el ' + fMes(vuelve) : nota) : 'Vea cómo va el fondo pago a pago';
-      return '<button type="button" class="ah-plan pf-cerrado" data-plan-abrir="1"><div class="t"><b>Si sigue el plan</b>' + est + '</div><p class="pf-res"><span>' + esc(linea) + '</span><span class="pf-ch">›</span></p></button>';
+      /* v17.1 · Plegado solo dice qué es y cómo va; el texto del supuesto vive adentro, junto a la línea amarilla. */
+      return '<button type="button" class="ah-plan pf-cerrado" data-plan-abrir="1"><div class="t"><b>Si sigue el plan</b><span class="pf-der">' + est + '<span class="pf-ch">›</span></span></div></button>';
     }
     var cos = sc && sc.ref.costos.length ? sc.ref.costos.map(function (f) { return primeraPalabra(f.nombre).toUpperCase() === 'PILA' ? 'PILA' : f.nombre; }).join(', ') : '';
     var h = '<div class="ah-plan"><div class="t"><b>Si sigue el plan</b>' + est + '<button type="button" class="pf-cerrar" data-plan-abrir="1" aria-label="Ocultar la gráfica">⌃</button></div>' +
       graficoCajita(base, saldo, mc, { esc: lEsc, nota: nota, ley: cos ? 'Escenario (con ' + cos + ')' : 'Escenario', mk: sc ? sc.ini : null, mkDesde: sc ? sc.hueco : null, mkHasta: sc ? sc.lim : null });
-    if (sc) h += '<p class="pf-hint">Deslice la línea amarilla: ¿y si un ingreso como ' + esc(sc.ref.nombre) + ' arranca ese día? Es solo un supuesto; no se suma al plan.</p>';
+    if (sc) h += '<p class="pf-hint">Deslice la línea amarilla al día en que arrancaría un ingreso como ' + esc(sc.ref.nombre) + '.</p>';
     return h + '</div>';
   }
   function mesesHorizonte(ag) { return Math.round(diasEntre(hoy(), ag.horizonte) / 30) + ' meses'; }

@@ -15,7 +15,8 @@ const ARCHIVOS = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
+  // El cielo de noche se guarda aparte: si falta, la app se instala igual (la noche queda negra, sin nebulosa).
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS).then(() => c.add('./fondos/noche.webp').catch(() => {}))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {

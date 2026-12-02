@@ -41,3 +41,8 @@
 .pf-ch { font-size: 1.3rem; color: var(--ink); }
 .pf-cerrar { margin-left: auto; border: 0; background: rgba(255, 255, 255, 0.08); color: var(--ink); width: 30px; height: 30px; border-radius: 15px; font: 800 0.9rem var(--font-body); }
 .ah-plan .t { gap: 10px; }
+
+/* v17.1 · Si sigue el plan, plegado: una sola fila (título · estado · ›) */
+.ah-plan.pf-cerrado .t { margin-bottom: 0; padding-bottom: 14px; }
+.pf-der { display: inline-flex; align-items: center; gap: 10px; }
+.pf-cerrado .pf-ch { line-height: 1; color: var(--muted); }

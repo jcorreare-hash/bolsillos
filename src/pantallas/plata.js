@@ -40,14 +40,7 @@
     var be = baseEfectivo();
     h += '<section class="cc-cuenta"><div class="cc-cab e-cursor-pointer" data-dd-donde="1" data-ir-hoy="1" >' + icoC('billete', '#A6E36B') + '<span class="t"><b>Efectivo</b><small>' + (be ? 'Contado el ' + fCorta(be.fechaBase) : 'Sin contar todavía') + '</small></span><span class="v">' + fmt(sh.efectivo) + '</span></div></section>';
     h += '<button type="button" class="cc-fila-ver e-margin-top-0" data-abrir-cuadre="1" >' + svg('cuadre', 18) + ' Cuadrar cada cuenta con el banco ›</button>';
-    var tcs = S.deudas.filter(function (d) { return d.tarjeta; });
-    if (tcs.length) {
-      var deben = sum(tcs, function (d) { return Math.max(0, saldoDeuda(d)); });
-      h += '<div class="cc-sec"><h2>Tarjetas de crédito</h2><span>Deben ' + fmt(deben) + '</span></div><section class="cc-cuenta">' + tcs.map(function (d) {
-        var pp = diaCorte(d) ? proximoPago(d) : null, col = { oro: '#D9B45A', morada: '#9B4DFF', negra: '#8A7A62', azul: '#4C7DFF', verde: '#16B88F' }[colorTC(d)] || '#D9B45A';
-        return filaCta(col, nombreTC(d), pp ? 'Pago el ' + fCorta(pp.e.pago) + ' · ≈ ' + fmt(pp.falta) : '', saldoDeuda(d), 'data-ir="deudas"');
-      }).join('') + '</section>';
-    }
+    h += '<div class="cc-sec"><h2>Deudas</h2></div>' + vistaDeudas();
     setHTML(cont, h);
   }
 
@@ -56,7 +49,7 @@
   function lugaresPlata() {
     var pa = catPorAsignar(), l = [];
     if (pa) l.push({ v: 'bol:' + pa.id, n: 'Disponible ' + (banco() || 'del banco'), sub: pa.nombre, s: porRepartirHoy(), banco: true });
-    apartadosVisibles().forEach(function (c) { l.push({ v: 'bol:' + c.id, n: 'Bolsillo ' + c.nombre, s: saldoApartado(c), banco: true }); });
+    apartadosVisibles().forEach(function (c) { l.push({ v: 'bol:' + c.id, n: (sobreDisp(c) ? 'Bolsa ' : 'Bolsillo ') + c.nombre, s: saldoApartado(c), banco: true }); });
     l.push({ v: 'cajita', n: nombreAhorro(), s: saldoCajita(), nu: true });
     cajitasExtra().forEach(function (c) { var tp = c.tipo || 'cajita'; l.push({ v: 'caj:' + c.id, n: c.nombre, s: saldoCaj('caj:' + c.id), nu: tp === 'cajita' || tp === 'cdt', ah: tp }); });
     l.push({ v: 'efectivo', n: 'Efectivo', s: saldoHoy().efectivo, efe: true });
@@ -146,7 +139,7 @@
         '<button type="button" class="cc-btn sol" data-abrir-cuadre="1">Cuadrar</button></div>');
       return;
     }
-    var shC = saldoHoy(), e = shC.e, vis = apartadosVisibles(), nb = banco() || 'el banco';
+    var shC = saldoHoy(), e = shC.e, vis = apartadosVisibles().filter(function (c) { return !sobreDisp(c); }), nb = banco() || 'el banco';
     var h = '<div class="h1 e-display-flex-justify-content-space-between-align" ><h2 class="e-margin-0">Cuadre por cuenta</h2><button type="button" class="cc-cerrar" data-cuadre-cancelar="1" aria-label="Cerrar">' + svg('cerrar', 16) + '</button></div>' +
       '<p class="hint e-margin-0" >Abra cada app y escriba lo que dice hoy. Lo que deje en blanco no se cambia.</p>' +
       (e.diaPago ? '<p class="aviso">Hoy es día de pago. Si ya le entró la plata, haga primero el ritual en Pago y vuelva al cuadre; si todavía no entra, siga normal.</p>' : avisoPagoCerca()) +

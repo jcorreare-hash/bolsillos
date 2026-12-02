@@ -128,3 +128,16 @@
 :root[data-cielo] .switch { background: var(--track); }
 :root[data-cielo] .switch.on { background: var(--ok); }
 
+
+/* v17.1 · Noche: negro de universo con nebulosa (fondos/noche.webp, hecho con herramientas/cielo-noche.py).
+   El vidrio de las tarjetas pasa a neutro para que el color de la nebulosa se asome por detrás. */
+:root[data-cielo="noche"] {
+  --bg: #000; --surface: rgba(30, 26, 44, 0.5); --surface-2: rgba(46, 40, 66, 0.64); --surf-solida: #17141F;
+  --tab-bg: rgba(20, 17, 28, 0.76); --hero-bg: rgba(30, 26, 44, 0.5);
+  --hoja-bg: linear-gradient(180deg, #1B1726 0%, #110E18 55%, #09080D 100%);
+  --cielo-fondo: url("fondos/noche.webp") center top / cover no-repeat, #000;
+}
+/* Unas pocas estrellas encima, que titilan lento; quietas si el iPhone tiene «Reducir movimiento». */
+:root[data-cielo="noche"] body::after { opacity: 0.85; height: 100vh; background: var(--estrellas, none) top center / 390px 380px repeat; animation: cc-titilar 5s ease-in-out infinite alternate; }
+@keyframes cc-titilar { from { opacity: 0.2; } to { opacity: 0.85; } }
+@media (prefers-reduced-motion: reduce) { :root[data-cielo="noche"] body::after { animation: none; opacity: 0.55; } }

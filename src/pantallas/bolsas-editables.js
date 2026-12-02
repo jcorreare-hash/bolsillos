@@ -23,7 +23,8 @@
   }
   function camposBolsa(c, i) {
     var mt = c.meta || {}, tb = TIPOS_BOLSA[tipoBolsa(c)];
-    return (tb ? '<p class="e-tipo">Tipo: <b>' + tb.nombre + '</b> · ' + tb.que + (c.tope ? ' Techo: ' + fmt(c.tope) + '.' : '') + '</p>' : '') + '<label class="mini">Meta<input type="text" id="bc-mm-' + i + '" class="e-meta-m" inputmode="numeric" value="' + (mt.monto ? miles(mt.monto) : '') + '" placeholder="Sin meta"></label>' +
+    var donde = tipoDe(c) === 'apartado' ? '<label class="mini ancho">Dónde está la plata<select class="e-donde"><option value="disp"' + (sobreDisp(c) ? ' selected' : '') + '>Dentro del disponible (solo en la app)</option><option value="bolsillo"' + (sobreDisp(c) ? '' : ' selected') + '>En un bolsillo de ' + esc(banco() || 'su banco') + '</option></select></label>' : '';
+    return (tb ? '<p class="e-tipo">Tipo: <b>' + tb.nombre + '</b> · ' + tb.que + (c.tope ? ' Techo: ' + fmt(c.tope) + '.' : '') + '</p>' : '') + donde + '<label class="mini">Meta<input type="text" id="bc-mm-' + i + '" class="e-meta-m" inputmode="numeric" value="' + (mt.monto ? miles(mt.monto) : '') + '" placeholder="Sin meta"></label>' +
       '<label class="mini">Para cuándo<input type="date" id="bc-mf-' + i + '" class="e-meta-f" value="' + esc(mt.fecha || '') + '"></label>' +
       '<label class="mini ancho">Para qué<input type="text" id="bc-mt-' + i + '" class="e-meta-t" maxlength="60" value="' + esc(mt.texto || '') + '" placeholder="Opcional"></label>' +
       '<label class="mini">Hasta<select id="bc-h-' + i + '" class="e-hasta-c">' + opcMesAj(c.hasta, 'Sin fin') + '</select></label>' +
@@ -36,6 +37,13 @@
     else delete c.meta;
     var eh = (f.querySelector('.e-hasta-c') || {}).value || ''; if (eh) c.hasta = eh; else delete c.hasta;
     var pq = f.querySelector('.e-pormes-quitar'); if (pq && pq.checked) delete c.porMes;
+    // v17.1 · Dónde vive la plata de la bolsa. Si cambia, la app recuerda moverla una vez en el banco.
+    var ed = f.querySelector('.e-donde');
+    if (ed) {
+      var antes = sobreDisp(prev), ahora = ed.value === 'disp';
+      if (ahora) c.enDisponible = true; else delete c.enDisponible;
+      if (antes !== ahora) { var sv = Math.round(saldoApartado(prev)); setTimeout(function () { toast(sv > 0 ? (ahora ? 'En el banco, pase ' + fmt(sv) + ' del bolsillo ' + c.nombre + ' al disponible' : 'En el banco, cree el bolsillo ' + c.nombre + ' y pase ' + fmt(sv)) : (ahora ? c.nombre + ' queda dentro del disponible' : 'Cree el bolsillo ' + c.nombre + ' en el banco')); }, 400); }
+    }
   }
   // Abrir Mi plan en la fila de un bolsillo.
   function editarBolsa(id) {

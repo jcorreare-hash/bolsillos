@@ -74,11 +74,11 @@
       caja('dia', 'plata', 'El día a día', tp.dia, esc(nombreBolsa()) + ' y lo que va aparte con su tope.',
         '<div id="edDia" class="ed-cats">' + filasCats(cDia) + '</div>',
         '<div class="botones"><button type="button" class="sec" data-agregar="cat-dia">Agregar categoría</button></div>') +
-      caja('gua', 'cajita', 'Lo que guardo', tp.bols, 'Bolsillos ' + esc(delBanco()) + ' y Por repartir. La ' + esc(nombreAhorro()) + ' va en Metas.',
+      caja('gua', 'cajita', 'Lo que guardo', tp.bols, 'Bolsas que acumulan, el bolsillo del trabajo y Por repartir. La ' + esc(nombreAhorro()) + ' va en Metas.',
         '<div id="edGuarda" class="ed-cats">' + filasCats(cGuarda) + '</div>',
         '<div class="botones"><button type="button" class="sec" data-agregar="cat-guarda">Agregar bolsillo</button></div>') + '</div>' +
       '<section class="resumen"><p class="eyebrow">Queda para guardar · ' + esc(mesLabel(mes)) + '</p><p class="big num' + (tp.queda < 0 ? ' neg' : '') + '" style="font-size:2rem">' + fmt(tp.queda) + '</p>' +
-      (tp.queda > 0 ? '<div class="hero-bar dos" role="img" aria-label="Bolsillos ' + pB + '%"><i style="width:' + pB + '%"></i></div><div class="hero-pie"><span>Bolsillos <b class="num">' + fmt(tp.bols) + '</b></span><span>' + esc(nombreAhorro()) + ' <b class="num">' + fmt(tp.queda - tp.bols) + '</b></span></div>' : '<p class="meta">Lo fijo y el día a día pasan lo que entra.</p>') + '</section>' +
+      (tp.queda > 0 ? '<div class="hero-bar dos" role="img" aria-label="Bolsillos ' + pB + '%"><i style="width:' + pB + '%"></i></div><div class="hero-pie"><span>Bolsas <b class="num">' + fmt(tp.bols) + '</b></span><span>' + esc(nombreAhorro()) + ' <b class="num">' + fmt(tp.queda - tp.bols) + '</b></span></div>' : '<p class="meta">Lo fijo y el día a día pasan lo que entra.</p>') + '</section>' +
       '<button type="button" class="primary" id="guardarAjustes">Guardar mi plan</button>';
   }
   function slug(s) { var b = s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 30); return (b || 'item') + '-' + Math.random().toString(36).slice(2, 6); }

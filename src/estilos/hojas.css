@@ -97,3 +97,15 @@ body.cc-hoja-abierta { overflow: hidden; }
 .e-extender span { font-weight: 700; margin-right: 2px; }
 .e-tipo { grid-column: 1 / -1; margin: 0 0 2px; font-size: 0.8rem; color: var(--muted); }
 .e-tipo b { color: var(--ink); }
+
+/* v17.1 · Anotar quieto y corto: la hoja no se mueve de lado, la cifra queda arriba y "Anotar" abajo siempre a la vista */
+.qa { overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; }
+.qa > * { min-width: 0; max-width: 100%; }
+body.qa-abierta { position: fixed; left: 0; right: 0; width: 100%; }
+.qa-cifra { position: sticky; top: -10px; z-index: 2; margin: 0 -16px; padding: 6px 16px 8px; background: var(--surface); }
+.qa-cifra .qa-queda { margin: 2px 0 0; }
+.qa > .primary, .qa > .qa-pausa { position: sticky; bottom: calc(-16px - env(safe-area-inset-bottom, 0px)); z-index: 2; box-shadow: 0 -14px 18px var(--surface); }
+.qa > .qa-pausa { background: color-mix(in srgb, var(--sol) 14%, var(--surface)); }
+.qa .chips .qa-np { border-style: dashed; }
+.qa .chips .qa-np[aria-pressed="true"] { border-style: solid; background: var(--sol); color: #1A1206; }
+.qa-siempre p { display: none; }

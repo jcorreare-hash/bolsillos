@@ -33,7 +33,7 @@
     var gastar = lugaresActivos().filter(enDisponible).map(function (c) { return { v: 'bol:' + c.id, n: c.nombre }; });
     if (gastar.length) g.push(['Para gastar (saldo disponible)', gastar]);
     var bols = lugaresActivos().filter(esApartado).map(function (c) { return { v: 'bol:' + c.id, n: c.nombre }; });
-    if (bols.length) g.push(['Bolsillos ' + delBanco(), bols]);
+    if (bols.length) g.push(['Bolsas y bolsillo', bols]);
     var deu = S.deudas.filter(function (d) { return saldoDeuda(d) > 0; }).map(function (d) { return { v: 'deuda:' + d.id, n: 'Abonar a ' + corto(d) }; });
     if (deu.length) g.push(['Abonar a una deuda', deu]);
     return g;

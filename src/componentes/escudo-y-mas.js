@@ -93,3 +93,24 @@
     });
     toast(nom + ' actualizado');
   });
+  /* v17.1 · El menú "⋯" de una cuenta se cierra al tocar fuera de él. */
+  document.addEventListener('click', function (e) {
+    if (!S.ahMas || !e.target.closest) return;
+    if (e.target.closest('[data-ah-mas]')) return;
+    var dentro = e.target.closest('.ah-menu');
+    S.ahMas = null;
+    if (!dentro) { var y = window.scrollY; render(); window.scrollTo(0, y); }
+  });
+  /* El menú flotante de una tarjeta también se cierra al tocar fuera. */
+  document.addEventListener('click', function (e) {
+    if (!S.masDeuda || S.masVista || !e.target.closest) return;
+    if (e.target.closest('[data-deuda-mas]') || e.target.closest('.menu-mas')) return;
+    S.masDeuda = null; var y = window.scrollY; render(); window.scrollTo(0, y);
+  });
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-aj-salir]')) irA(S.tabPrevio || 'hoy'); });
+  /* v17.1 · Abrir o cerrar un grupo de "Su plata". */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-grp]'); if (!b) return;
+    var g = b.getAttribute('data-grp'); S.grpAbierto = S.grpAbierto || {}; S.grpAbierto[g] = !S.grpAbierto[g];
+    var y = window.scrollY; render(); window.scrollTo(0, y);
+  });

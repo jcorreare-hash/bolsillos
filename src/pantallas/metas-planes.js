@@ -49,8 +49,9 @@
         (cal != null ? '<div class="ah-cal" id="simC-' + id + '">' + ['Cómoda', 'Manejable', 'Apretada', 'No alcanza'].map(function (x, i) { return '<span' + (i === cal ? ' class="on"' : '') + '>' + x + '</span>'; }).join('') + '</div>' : '') +
         (pl.fecha ? '<p class="ah-lt1">Para ' + esc(mesLabel(pl.fecha)) + ' necesitaría ' + fmt(a.falta / Math.max(1, mesesHasta(pl.fecha))) + ' al mes desde hoy.</p>' : '') + '</div>';
     } else h += '<p class="ah-nota">¡Plan completo!</p>';
-    h += '</section><div class="ah-acs dos"><button type="button" class="ah-ac" data-plan-hoja="' + id + '"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></i>Editar</button>' + botonCirc('mas', 'Más', 'data-ah-mas="plan-' + id + '"', false, S.ahMas === 'plan-' + pl.id) + '</div>';
+    h += '<div class="ah-acs dos"><button type="button" class="ah-ac" data-plan-hoja="' + id + '"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></i>Editar</button>' + botonCirc('mas', 'Más', 'data-ah-mas="plan-' + id + '"', false, S.ahMas === 'plan-' + pl.id) + '</div>';
     if (S.ahMas === 'plan-' + pl.id) h += '<div class="ah-menu"><button type="button" data-plan-quitar="' + id + '">Quitar el plan</button></div>';
+    h += '</section>';
     if (S.confirmPlan === pl.id) h += '<div class="confirma-quitar"><span>¿Quitar el plan <b>' + esc(pl.nombre) + '</b>? La plata de su Cajita no se toca.</span><div class="botones"><button type="button" class="sec peligro" data-plan-quitar-si="' + id + '">Sí, quitarlo</button><button type="button" class="sec" data-plan-cancelar="1">No</button></div></div>';
     return h;
   }
@@ -128,10 +129,12 @@
   function hojaExtra2(h) {
     if (h.indexOf('plan:') === 0) return hojaPlan(h.slice(5));
     if (h === 'ayuda') return hojaAyuda();
+    if (h === 'cajhist') return hojaHistCaj();
     return '';
   }
   document.addEventListener('click', function (e) {
     var t = e.target, b; if (!t.closest) return;
+    if (t.closest('[data-caj-hist]')) { S.hoja = 'cajhist'; renderHoja(); return; }
     if ((b = t.closest('[data-plan-hoja]'))) { S.plE = null; S.ahMas = null; S.hoja = 'plan:' + b.getAttribute('data-plan-hoja'); renderHoja(); return; }
     if ((b = t.closest('[data-pe-ico]'))) { leerPE().icono = b.getAttribute('data-pe-ico'); renderHoja(); return; }
     if ((b = t.closest('[data-pe-modo]'))) { leerPE().modo = b.getAttribute('data-pe-modo'); renderHoja(); return; }
@@ -173,10 +176,20 @@
     planCon(function (pl) { pl.planes = lista; if (nuevaCaj) pl.cajitas = (pl.cajitas || []).concat([nuevaCaj]); if (pl.cajita) delete pl.cajita.moto; });
     toast('Plan guardado');
   }
+  /* v17.1 · Historial de la Cajita: un mes por fila, plegado (solo el mes actual abierto). La ficha no crece. */
+  function hojaHistCaj() {
+    var por = {}; movsCajDet('cajita').forEach(function (x) { var k = mesDe(x.f); (por[k] = por[k] || []).push(x); });
+    var meses = Object.keys(por).sort().reverse();
+    return '<div class="asa"></div><div class="h1">Historial · ' + esc(nombreAhorro()) + '<button type="button" class="cc-cerrar" data-cc-cerrar="1" aria-label="Cerrar">' + svg('cerrar', 16) + '</button></div>' +
+      (meses.length ? meses.map(function (k, ix) {
+        var l = por[k], neto = sum(l, function (x) { return x.v; });
+        return '<details class="hj-mes"' + (ix === 0 ? ' open' : '') + '><summary><span>' + esc(mesLabel(k)) + '<small>' + l.length + (l.length === 1 ? ' movimiento' : ' movimientos') + '</small></span><b class="num' + (neto >= 0 ? ' up' : '') + '">' + (neto >= 0 ? '+ ' : '− ') + fmt(Math.abs(neto)) + '</b></summary>' + l.map(filaMovAh).join('') + '</details>';
+      }).join('') : '<p class="ah-nota">Todavía no hay movimientos.</p>');
+  }
   function hojaAyuda() {
-    var sec = [['Hoy', 'Cuánto le queda para el día a día hasta el próximo pago. Anote cada gasto con el botón +.'], ['Plata', 'Lo que le entra por fuera de los honorarios, lo que presta y lo que mueve entre cuentas.'],
-      ['Pago', 'El ritual del 15 y del 30: marque cada pago fijo y lo que va a la Cajita cuando entre la plata.'], ['Metas', 'Sus ahorros, sus deudas y sus planes. Toque la cajita para ver lo ganado y los movimientos.'],
-      ['Mes', 'Cómo le fue en el mes y lo que viene.'], ['Cuadre', 'Una vez por semana, compare lo que dice la app con lo que dice el banco; la app ajusta las diferencias pequeñas.'], ['El ojo', 'Oculta todas las cifras con un toque, para cuando alguien mira la pantalla.']];
+    var sec = [['Hoy', 'Cuánto le queda para el día a día hasta el próximo pago. Anote cada gasto con el botón +.'], ['Plata', 'Dónde está su plata y qué debe: cuentas, tarjetas, deudas, lo que presta y lo que mueve entre cuentas.'],
+      ['Pago', 'El ritual del 15 y del 30: marque cada pago fijo y lo que va a la Cajita cuando entre la plata.'], ['Metas', 'Hacia dónde va: su fondo, sus planes y cuándo queda libre de deudas. Toque la cajita para ver lo ganado y los movimientos.'],
+      ['Mes', 'Cómo le fue en el mes, con sus gráficos.'], ['Cuadre', 'Una vez por semana, compare lo que dice la app con lo que dice el banco; la app ajusta las diferencias pequeñas.'], ['El ojo', 'Oculta todas las cifras con un toque, para cuando alguien mira la pantalla.']];
     return '<div class="asa"></div><div class="h1">Primeros pasos<button type="button" class="cc-cerrar" data-cc-cerrar="1" aria-label="Cerrar">' + svg('cerrar', 16) + '</button></div>' +
       sec.map(function (x) { return '<div class="ah-ayu"><b>' + esc(x[0]) + '</b><p>' + esc(x[1]) + '</p></div>'; }).join('');
   }
